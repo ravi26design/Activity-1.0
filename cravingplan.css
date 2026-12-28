@@ -1097,3 +1097,10 @@ html[data-opt="3"] .cp-layer .cpt-s.cur b{color:#2B4C78!important;font-weight:80
 html[data-opt="3"] .cp-layer .cpt-s.done b{color:#2E9E62!important}
 html[data-opt="3"] .cp-layer .cpt-s.cur i{box-shadow:0 0 0 5px rgba(62,99,147,.16)!important}
 html[data-opt="3"] .cp-layer .cpt{margin:8px 0 16px!important;width:auto!important;box-sizing:border-box}
+
+/* Education page: audio + video buttons, top right */
+.cpi-layer .fin-head{display:flex;align-items:center;justify-content:space-between}
+.cpi-media{display:flex;gap:10px;margin-left:auto}
+.cpi-mb{width:42px;height:42px;border-radius:50%;border:1.5px solid #D3E0F0;background:#fff;color:#3E6393;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(62,99,147,.12);cursor:pointer;padding:0}
+.cpi-mb:active{transform:scale(.94)}
+.cpi-mb svg{width:20px;height:20px}

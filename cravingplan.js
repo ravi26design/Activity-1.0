@@ -365,7 +365,7 @@
   }
   const introPaint = () => { const b = $('.cp-body', INTRO.layer); const k = INTRO.layer.scrollTop; b.innerHTML = introHTML(); INTRO.layer.scrollTop = k; };
   function openIntro() {
-    INTRO.opened = Object.assign({}, S.cpOpened || {}); INTRO.layer = pushLayer(`${mdHead('')}<div class="layer-body md-body cp-body"></div>`, 'md-layer cp-layer cpi-layer'); introPaint();
+    INTRO.opened = Object.assign({}, S.cpOpened || {}); INTRO.layer = pushLayer(`${mdHead('')}<div class="layer-body md-body cp-body"></div>`, 'md-layer cp-layer cpi-layer'); const sp = $('.md-sp', INTRO.layer); if (sp) sp.outerHTML = `<span class="cpi-media"><button type="button" class="cpi-mb" data-act="cp-media" data-k="audio" aria-label="Listen">${ic('speaker', 20, 1.8)}</button><button type="button" class="cpi-mb" data-act="cp-media" data-k="video" aria-label="Watch">${ic('play', 20, 1.8)}</button></span>`; introPaint();
   }
   function closeTopic() { const sh = INTRO.sheet; if (!sh) return; INTRO.sheet = null; sh.classList.remove('in'); setTimeout(() => sh.remove(), 280); }
   function openTopic(l) {   // full text in a bottom sheet over the list
@@ -444,6 +444,7 @@
     'cp-start': () => openIntro(),
     'fpr-go': el => { const l = layerOf(el); if (l) popLayer(l); setTimeout(openIntro, 250); },      // the result screen and the "one more step" sheet open the same cravings flow
     'focus-open': () => openIntro(),
+    'cp-media': el => toast(el.dataset.k === 'audio' ? 'Audio version coming soon' : 'Video version coming soon'),
     'cp-itopic': el => {
       if (document.documentElement.dataset.opt !== '2') return openTopic(lessonOf(el.dataset.id));
       const it = el.closest('.cpi-item'), was = it.classList.contains('open');   // expand / collapse in place (one open at a time)
