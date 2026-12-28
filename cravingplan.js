@@ -246,8 +246,10 @@
   const backBtn = () => { const i = VIS.findIndex(a => a.id === CP.act.id); return i > 0 ? `<button class="btn ghost" data-act="cp-prevact">Back</button>` : `<button class="btn ghost" data-act="cp-cancel-ask">Cancel</button>`; };
   const saveLabel = () => nextAct(CP.act.id) ? 'Continue' : 'Save and Finish';
   const STEPNAME_ = { 'craving-plan': 'Craving plan', triggers: 'Triggers', track: 'Track' };
-  const stepBar = () => `<div class="cpt" role="tablist" aria-label="Steps">${VIS.map((a, n) => { const d = nb().slice(S.cpBase || 0).some(e => e.type === a.id), cur = CP.act && CP.act.id === a.id, ok = unlocked(a.id);
+  const stepBar = () => `<div class="cpt" role="tablist" aria-label="Steps">${VIS.map((a, n) => { const dr = drafts()[a.id], live = CP.act && CP.act.id === a.id ? CP.a : (dr && dr.a), d = nb().slice(S.cpBase || 0).some(e => e.type === a.id) || !!(live && fieldsOf(a).some(f => { const v = live[f.k]; if (f.def && v === f.def()) return false; return Array.isArray(v) ? v.length : v; })), cur = CP.act && CP.act.id === a.id, ok = unlocked(a.id);
     return `<button type="button" class="cpt-s${d ? ' done' : ''}${cur ? ' cur' : ''}${ok ? '' : ' lock'}" role="tab" aria-selected="${cur}" data-act="cp-tab" data-id="${a.id}"${ok ? '' : ' disabled'}><i></i><b>${STEPNAME_[a.id] || a.t}</b></button>`; }).join('')}</div>`;
+  const refreshBar = () => { try { const bar = document.querySelector('.cp-layer .cpt'); if (!bar || !CP.act) return; const tmp = document.createElement('div'); tmp.innerHTML = stepBar(); const nb2 = tmp.firstElementChild; if (nb2 && nb2.innerHTML !== bar.innerHTML) bar.innerHTML = nb2.innerHTML; } catch (e) { } };
+  ['click', 'input', 'change'].forEach(ev => document.addEventListener(ev, () => setTimeout(refreshBar, 60), true));
   function switchAct(act) {
     if (CP.act && hasAny(CP.a) && !CP.reward) draft();
     CP.lesson = null; CP.act = act; CP.a = blank(act); CP.step = 0; CP.editId = null; CP.intro = false; CP.guided = false; CP.reward = null;
