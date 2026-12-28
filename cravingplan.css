@@ -963,3 +963,7 @@ html[data-opt="3"] .cp-layer .cpl-sec{border:0;border-left:4px solid #5A88BA;bor
 html[data-opt="3"] .cp-layer .cpl-n{background:#3E6393!important;color:#fff!important}
 html[data-opt="3"] .cp-layer .cpl-ck{border-radius:8px!important}
 html[data-opt="3"] .cp-layer .cp-nav .btn:not(.ghost),html[data-opt="3"] .cpi-layer .cpi-cta .btn,html[data-opt="3"] .cps-foot .btn:not(.ok),html[data-opt="3"] .cpd .btn:not(.ghost){background:#3E6393!important;border-color:#3E6393!important;color:#fff!important}
+/* home logo: centred on the whole header, not on the profile-button box */
+.oh-top .oh-lead{position:static!important}
+.oh-top .oh-ttl{left:50%!important;transform:translate(-50%,-50%)!important}
+.oh-top .oh-ttl{top:76px!important}
