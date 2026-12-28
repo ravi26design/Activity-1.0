@@ -986,3 +986,8 @@ html[data-opt="2"] #v-home .oh-next .rr-next .btn,html[data-opt="2"] #v-home .oh
 html[data-opt="2"] .cp-layer .cp-nav .btn:not(.ghost),html[data-opt="2"] .cp-layer .cp-nav .btn:not(.ghost) *,html[data-opt="2"] .cpi-layer .cpi-cta .btn,html[data-opt="2"] .cps-foot .btn:not(.ok),html[data-opt="2"] .cpd .btn:not(.ghost),html[data-opt="2"] .cpd .btn:not(.ghost) *{color:#fff!important}
 html[data-opt="3"] .cp-layer .cp-nav .btn:not(.ghost),html[data-opt="3"] .cp-layer .cp-nav .btn:not(.ghost) *,html[data-opt="3"] .cpi-layer .cpi-cta .btn,html[data-opt="3"] .cps-foot .btn:not(.ok),html[data-opt="3"] .cpd .btn:not(.ghost),html[data-opt="3"] .cpd .btn:not(.ghost) *{color:#fff!important}
 html[data-opt="3"] .cp-layer .cpl-n,html[data-opt="3"] .cp-layer .cpt-s.cur i,html[data-opt="3"] .cpi-layer .cpi-num,html[data-opt="3"] .cpi-layer .cpi-num svg{color:#fff!important}
+
+/* option 2 step switcher: three equal segments, labels centred */
+html[data-opt="2"] .cp-layer .cpt{display:grid!important;grid-template-columns:repeat(3,1fr);gap:4px}
+html[data-opt="2"] .cp-layer .cpt-s{width:100%!important;min-width:0;flex:none;display:flex;align-items:center;justify-content:center;text-align:center;height:40px;padding:0 6px!important}
+html[data-opt="2"] .cp-layer .cpt-s b{display:block;width:100%;text-align:center;white-space:nowrap;line-height:1}
