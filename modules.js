@@ -905,7 +905,7 @@ function renderScore(root) {
 
 /* ═════════ HOME - Today's focus card + guided activity page ═════════ */
 const FOCUS = {
-  cravings: { name: 'Craving', icon: 'wave', tone: 'r', line: 'Cravings look like the biggest challenge today.', cta: 'Start Managing Cravings', mins: 4, page: 'Managing Cravings', hero: 'life', why: 'Surf the urge until it passes',
+  cravings: { name: 'Craving', icon: 'wave', tone: 'r', line: 'Cravings look like the biggest challenge today.', cta: 'Start Managing Cravings', mins: 4, page: 'Make a Craving Plan', hero: 'life', why: 'Surf the urge until it passes',
     steps: [['Name it and rate it', 'Say it plainly: “I’m having a craving.” Rate it 1–10. Naming it moves it from the driver’s seat to the passenger seat - you’re observing it now, not obeying it.'],
       ['Delay - set a 15-minute deal', 'You don’t have to promise forever, just 15 minutes. Tell yourself “I can revisit this in 15 minutes” and set an actual timer. Almost every craving loses its grip inside that window.'],
       ['Distance - change your surroundings', 'Leave the room, step outside, put physical space between you and the cue. Cravings feed on cues; starve this one.'],
