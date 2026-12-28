@@ -1104,3 +1104,10 @@ html[data-opt="3"] .cp-layer .cpt{margin:8px 0 16px!important;width:auto!importa
 .cpi-mb{width:42px;height:42px;border-radius:50%;border:1.5px solid #D3E0F0;background:#fff;color:#3E6393;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(62,99,147,.12);cursor:pointer;padding:0}
 .cpi-mb:active{transform:scale(.94)}
 .cpi-mb svg{width:20px;height:20px}
+
+/* Option 1 step bar: completed = green, everything else = blue */
+html:not([data-opt="2"]):not([data-opt="3"]) .cpl .cpt-s i,
+html:not([data-opt="2"]):not([data-opt="3"]) .cpl .cpt-s.cur i{background:#3E6393!important}
+html:not([data-opt="2"]):not([data-opt="3"]) .cpl .cpt-s.done i,
+html:not([data-opt="2"]):not([data-opt="3"]) .cpl .cpt-s.done.cur i{background:#2E9E62!important}
+html:not([data-opt="2"]):not([data-opt="3"]) .cpl .cpt-s.done b{color:#1E7A4B!important}
