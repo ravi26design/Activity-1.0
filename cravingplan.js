@@ -20,6 +20,7 @@
   const step = (t, d, fields, info) => ({ t, d, fields, info });
   const L_ = { sb: ['a:square-breathing', 'Square Breathing'], da: ['a:distract', 'My Distracting Activities'], ss: ['a:support', 'Reaching for Social Support'], us: ['a:urge-surfing', 'Ride the Wave with Urge Surfing'], gb: ['a:good-bad', 'Remembering the Good and the Bad'], cp: ['a:craving-plan', 'Make a Craving Plan'], tr: ['a:triggers', 'What Are My Triggers?'], tt: ['a:track', 'Track My Triggers'] };
 
+  const freshRun = () => { if (!S.cpPos && !Object.keys(S.cpDrafts || {}).length && !Object.keys(S.cpOpened || {}).length) { S.cpBase = nb().length; save(); } };
   const ACTS = [
     { id: 'craving-plan', custom: 'plan', t: 'Make a Craving Plan', ic: 'target', mins: 4, intro: 'Cravings can come when you least expect them, so it is a good idea to be prepared. Name your plan, pick two or three coping strategies, and say how you will put them into practice. Your plan is saved in Journaling, and you can update it or make a new one any time.',
       steps: [
@@ -443,9 +444,9 @@
   const lastEntry = () => nb().find(x => x.id === CP.editId) || entries(CP.act.id).pop();
 
   Object.assign(ACT, {
-    'cp-start': () => openIntro(),
+    'cp-start': () => { freshRun(); openIntro(); },
     'fpr-go': el => { const l = layerOf(el); if (l) popLayer(l); setTimeout(openIntro, 250); },      // the result screen and the "one more step" sheet open the same cravings flow
-    'focus-open': () => openIntro(),
+    'focus-open': () => { freshRun(); openIntro(); },
     'cp-media': el => toast(el.dataset.k === 'audio' ? 'Audio version coming soon' : 'Video version coming soon'),
     'cp-itopic': el => {
       if (document.documentElement.dataset.opt !== '2') return openTopic(lessonOf(el.dataset.id));
@@ -527,6 +528,7 @@
       if (nx && CP.act.custom) {   // Save and Continue: straight on to the next step, no extra screen
         done(); save(); repaintPicker(); if (tab === 'home') renderHome(); toast('Saved to Journaling'); switchAct(nx); return;
       }
+      if (!nx) { S.cpOpened = {}; S.cpPos = null; S.cpDrafts = {}; S.cpBase = nb().length; INTRO.opened = {}; INTRO.exp = null; save(); }
       paint(savedScreen(first)); celebrate(); repaintPicker();
     },
     'cp-nextact': el => {   // straight on to the next step; the day's first activity still counts
