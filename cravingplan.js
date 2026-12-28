@@ -360,7 +360,7 @@
   function introHTML() {
     const n = LESSONS.length, got = LESSONS.filter(l => INTRO.opened[l.id]).length;
     return `<div class="cp-wrap cpi"><div class="cpi-hero"><span class="cpi-wave">${ic('wave', 24, 1.8)}</span><h2>Understand cravings first</h2>${WAVES}</div>
-      <div class="cpi-list">${LESSONS.map((l, k) => `<button class="cpi-card cpi-t${k}${INTRO.opened[l.id] ? ' done' : ''}" data-act="cp-itopic" data-id="${l.id}"><span class="cpi-num">${ic(MICON[l.id], 22, 1.8)}${INTRO.opened[l.id] ? `<i class="cpi-ok">${ic('check', 11, 3.4)}</i>` : ''}</span><span class="cpi-tx"><b>${SHORT[l.id][0]}</b><small>${SHORT[l.id][1]}</small></span><span class="cpi-go">${ic('chev', 16, 2.2)}</span></button>`).join('')}</div>
+      <div class="cpi-list">${LESSONS.map((l, k) => `<div class="cpi-item${INTRO.exp === l.id ? ' open' : ''}"><button class="cpi-card cpi-t${k}${INTRO.opened[l.id] ? ' done' : ''}" data-act="cp-itopic" data-id="${l.id}" aria-expanded="${INTRO.exp === l.id}"><span class="cpi-num">${ic(MICON[l.id], 22, 1.8)}${INTRO.opened[l.id] ? `<i class="cpi-ok">${ic('check', 11, 3.4)}</i>` : ''}</span><span class="cpi-tx"><b>${SHORT[l.id][0]}</b><small>${SHORT[l.id][1]}</small></span><span class="cpi-go">${ic('chev', 16, 2.2)}</span></button><div class="cpi-panel"><div class="cpi-panel-in"><div class="cpi-body">${l.blocks.map(blockHTML).join('')}</div><button class="btn cpi-got${INTRO.opened[l.id] ? ' ok' : ''}" data-act="cp-iacc-done" data-id="${l.id}">${INTRO.opened[l.id] ? 'Marked as done' : 'Got it'}</button></div></div></div>`).join('')}</div>
       <div class="cpi-cta"><button class="btn cp-go" data-act="cp-istart">Let’s start</button></div></div>`;
   }
   const introPaint = () => { const b = $('.cp-body', INTRO.layer); const k = INTRO.layer.scrollTop; b.innerHTML = introHTML(); INTRO.layer.scrollTop = k; };
@@ -444,7 +444,19 @@
     'cp-start': () => openIntro(),
     'fpr-go': el => { const l = layerOf(el); if (l) popLayer(l); setTimeout(openIntro, 250); },      // the result screen and the "one more step" sheet open the same cravings flow
     'focus-open': () => openIntro(),
-    'cp-itopic': el => openTopic(lessonOf(el.dataset.id)),
+    'cp-itopic': el => {
+      if (document.documentElement.dataset.opt !== '2') return openTopic(lessonOf(el.dataset.id));
+      const it = el.closest('.cpi-item'), was = it.classList.contains('open');   // expand / collapse in place (one open at a time)
+      $$('.cpi-item.open', INTRO.layer).forEach(x => { x.classList.remove('open'); $('.cpi-card', x).setAttribute('aria-expanded', 'false'); });
+      INTRO.exp = was ? null : el.dataset.id;
+      if (!was) { it.classList.add('open'); el.setAttribute('aria-expanded', 'true'); setTimeout(() => it.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 260); }
+    },
+    'cp-iacc-done': el => {
+      const id = el.dataset.id; if (!INTRO.opened[id]) { INTRO.opened[id] = 1; (S.cpOpened = S.cpOpened || {})[id] = 1; save(); }
+      const it = el.closest('.cpi-item'); it.classList.remove('open'); INTRO.exp = null; el.classList.add('ok'); el.textContent = 'Marked as done';
+      const card = $('.cpi-card', it); card.classList.add('done'); card.setAttribute('aria-expanded', 'false'); const nm = $('.cpi-num', card);
+      if (nm && !$('.cpi-ok', nm)) nm.insertAdjacentHTML('beforeend', `<i class="cpi-ok">${ic('check', 11, 3.4)}</i>`);
+    },
     'cp-itclose': () => closeTopic(),
     'cp-itgot': el => {   // ring draws round the button, then a tick draws in, then "Marked as done"
       if (el.classList.contains('seen')) { closeTopic(); return; }
