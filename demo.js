@@ -18,6 +18,8 @@ window.addEventListener('DOMContentLoaded', function () { try { ['me-logout', 'm
   var bar=document.createElement('div'); bar.className='opt-bar'; bar.setAttribute('role','tablist');
   bar.innerHTML=[1,2,3].map(function(n){return '<button type="button" role="tab" data-o="'+n+'">Option '+n+'</button>'}).join('');
   function paint(){ var c=d.getAttribute('data-opt'); [].forEach.call(bar.children,function(b){b.setAttribute('aria-selected',b.dataset.o===c)}) }
-  bar.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return; d.setAttribute('data-opt',b.dataset.o); try{localStorage.setItem(KEY,b.dataset.o)}catch(x){} paint()});
+  bar.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return; d.setAttribute('data-opt',b.dataset.o); try{localStorage.setItem(KEY,b.dataset.o)}catch(x){} paint();
+    /* every option starts from the Home page */
+    try{ [].slice.call(document.querySelectorAll('.layer')).forEach(function(l){popLayer(l)}); S.cpPos=null; save(); go('home'); }catch(x){} });
   document.body.appendChild(bar); paint();
 })();
