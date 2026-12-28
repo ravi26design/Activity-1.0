@@ -246,7 +246,7 @@
   const backBtn = () => { const i = VIS.findIndex(a => a.id === CP.act.id); return i > 0 ? `<button class="btn ghost" data-act="cp-prevact">Back</button>` : `<button class="btn ghost" data-act="cp-cancel-ask">Cancel</button>`; };
   const saveLabel = () => nextAct(CP.act.id) ? 'Continue' : 'Save and Finish';
   const STEPNAME_ = { 'craving-plan': 'Craving plan', triggers: 'Triggers', track: 'Track' };
-  const stepBar = () => `<div class="cpt" role="tablist" aria-label="Steps">${VIS.map((a, n) => { const d = entries(a.id).length > 0, cur = CP.act && CP.act.id === a.id, ok = unlocked(a.id);
+  const stepBar = () => `<div class="cpt" role="tablist" aria-label="Steps">${VIS.map((a, n) => { const d = nb().slice(S.cpBase || 0).some(e => e.type === a.id), cur = CP.act && CP.act.id === a.id, ok = unlocked(a.id);
     return `<button type="button" class="cpt-s${d ? ' done' : ''}${cur ? ' cur' : ''}${ok ? '' : ' lock'}" role="tab" aria-selected="${cur}" data-act="cp-tab" data-id="${a.id}"${ok ? '' : ' disabled'}><i></i><b>${STEPNAME_[a.id] || a.t}</b></button>`; }).join('')}</div>`;
   function switchAct(act) {
     if (CP.act && hasAny(CP.a) && !CP.reward) draft();
@@ -319,7 +319,7 @@
     const bar = $('.cq-bar i', CP.layer); if (bar) setTimeout(() => { bar.style.width = bar.dataset.to + '%'; }, 120);
     if (r.gain > 0 || r.badges.length) confetti();
   }
-  const savedScreen = first => `<div class="cp-wrap cps-saved"><span class="cp-tick">${ic('check', 34, 2.8)}</span><h2>Saved to your Notebook</h2>
+  const savedScreen = first => `<div class="cp-wrap cps-saved"><span class="cp-tick">${ic('check', 34, 2.8)}</span><h2>Saved to Journaling</h2>
     <p class="cp-sub">${CP.reward ? 'Nice work. You can come back to change or repeat it any time.' : 'Your changes are saved.'}</p>${rewardHTML()}
     <div class="cp-card"><div class="cp-ch"><span class="cp-chi">${ic(CP.act.ic, 20, 1.7)}</span><div><small class="cp-cs">Saved to Journaling</small><b>${CP.act.t}</b></div></div>${summary(CP.act, CP.a)}</div>
     ${nextAct(CP.act.id) ? `<button class="btn" data-act="cp-nextact" data-id="${nextAct(CP.act.id).id}">Next: ${nextAct(CP.act.id).t}</button><button class="btn ghost" data-act="cp-done">Back to home</button>` : `<button class="btn" data-act="cp-done">Back to home</button>${CP.act.id === 'track' ? '<button class="btn ghost" data-act="cp-new">Add another entry</button>' : ''}`}<button class="btn ghost" data-act="cp-edit">Edit</button></div>`;
@@ -523,7 +523,7 @@
       delete drafts()[CP.act.id]; save();
       const nx = nextAct(CP.act.id);
       if (nx && CP.act.custom) {   // Save and Continue: straight on to the next step, no extra screen
-        done(); save(); repaintPicker(); if (tab === 'home') renderHome(); toast('Saved to your Notebook'); switchAct(nx); return;
+        done(); save(); repaintPicker(); if (tab === 'home') renderHome(); toast('Saved to Journaling'); switchAct(nx); return;
       }
       paint(savedScreen(first)); celebrate(); repaintPicker();
     },
@@ -533,7 +533,7 @@
     },
     'cp-done': el => {
       stopGuide(); popLayer(layerOf(el)); if (CP.lesson) { CP.lesson = null; repaintPicker(); return; }
-      const earned = done(); save(); repaintPicker();
+      const earned = done(); S.cpOpened = {}; S.cpPos = null; S.cpDrafts = {}; S.cpBase = nb().length; INTRO.opened = {}; INTRO.exp = null; save(); repaintPicker();
       if (CP.picker && CP.picker.isConnected) popLayer(CP.picker);
       if (tab === 'home') renderHome(); if (earned) setTimeout(claimPopup, 450);
     }
