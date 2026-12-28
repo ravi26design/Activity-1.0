@@ -1041,3 +1041,12 @@ html[data-opt="2"] .cpl .cpl-s.on{background:linear-gradient(180deg,#F2F7FD 0%,#
 html[data-opt="2"] .cpl .cpl-s.on .cpl-ck{background:#2E9E62!important;border-color:#2E9E62!important;color:#fff}
 html[data-opt="2"] .cpl .cpl-s:last-child{min-height:0!important;padding:14px 56px 14px 14px!important}
 html[data-opt="2"] .cpl .cpl-sh b{font-size:17.5px}
+
+/* fix: only equalise tiles within each row; wide last tile stays compact */
+html[data-opt="2"] .cpl .cpl-grid{grid-auto-rows:auto!important;align-items:stretch}
+html[data-opt="2"] .cpl .cpl-sec .cpl-s:last-child,html[data-opt="2"] .cpl .cpl-s:last-child{align-self:start;height:auto!important;min-height:0!important;align-content:center}
+html[data-opt="2"] .cpl .cpl-s:last-child b{align-self:end}
+html[data-opt="2"] .cpl .cpl-s:last-child small{align-self:start}
+/* fix: content no longer slides under the status bar */
+html[data-opt="2"] .statusbar{background:#FFF1E6!important;z-index:60}
+html[data-opt="3"] .statusbar{background:#E3EDF8!important;z-index:60}
