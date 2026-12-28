@@ -875,3 +875,28 @@ html[data-opt="3"] #v-home .oh-next .rr-next{background:linear-gradient(135deg,#
 html[data-opt="3"] #v-home .oh-next .rr-next h2,html[data-opt="3"] #v-home .oh-next .rr-next p,html[data-opt="3"] #v-home .oh-next .rr-next .rr-why{color:#fff!important}
 html[data-opt="3"] #v-home .oh-next .rr-next .btn{background:#fff!important;color:#3E6393!important;border-color:#fff!important}
 html[data-opt="3"] #v-home .oh-next .rr-nic{background:rgba(255,255,255,.2)!important;color:#fff!important}
+
+/* ===== polish: each option is a full theme that starts on the Home page ===== */
+/* OPTION 2 — calm & clean: white canvas, hairline cards */
+html[data-opt="2"] .phone,html[data-opt="2"] #v-home{background:linear-gradient(#F1F6FC 0%,#FAFBFD 28%,#FFFFFF 100%)!important}
+html[data-opt="2"] #v-home .oh-score:not(.oh-next){background:#fff!important;border:1px solid #E3E9F0!important;box-shadow:none!important;border-radius:20px!important}
+html[data-opt="2"] #nav{background:#fff!important;border-top:1px solid #E6EBF1!important;box-shadow:none!important}
+html[data-opt="2"] .cp-layer,html[data-opt="2"] .cpi-layer{background:linear-gradient(#F1F6FC 0%,#FAFBFD 24%,#FFFFFF 100%)!important}
+html[data-opt="2"] .oh-pastlink{color:#4F7BB0}
+html[data-opt="2"] .cp-layer .cpl-s .cpl-ck{border-color:#CBD5E1}
+html[data-opt="2"] #v-home .oh-next .rr-next .btn{background:#EAF1FA!important;color:#3E6393!important;border:0!important;box-shadow:none!important}
+/* OPTION 3 — bold & confident: blue canvas, white cards, navy tab bar */
+html[data-opt="3"] .phone,html[data-opt="3"] #v-home{background:linear-gradient(#DCE8F7 0%,#EDF2F9 34%,#F6F8FB 100%)!important}
+html[data-opt="3"] #v-home .oh-score:not(.oh-next){background:#fff!important;border:0!important;border-radius:26px!important;box-shadow:0 10px 26px rgba(62,99,147,.14)!important}
+html[data-opt="3"] .oh-hey{color:#1F2A37}
+html[data-opt="3"] #nav{background:#1F2A37!important;border-top:0!important;box-shadow:0 -6px 20px rgba(31,42,55,.18)!important}
+html[data-opt="3"] #nav button:not(.nav-help){color:#93A3B8!important}
+html[data-opt="3"] #nav button.on{color:#fff!important}
+html[data-opt="3"] #nav button.on svg{color:#fff!important}
+html[data-opt="3"] .nav .nav-help{border-color:#1F2A37!important}
+html[data-opt="3"] .cp-layer,html[data-opt="3"] .cpi-layer{background:linear-gradient(#DCE8F7 0%,#EDF2F9 30%,#F6F8FB 100%)!important}
+html[data-opt="3"] .oh-pastlink{color:#3E6393;font-weight:600}
+html[data-opt="3"] .cp-layer .cpl-sec{box-shadow:0 8px 20px rgba(62,99,147,.10)}
+html[data-opt="3"] .cpi-layer .cpi-card{box-shadow:0 6px 16px rgba(62,99,147,.12)!important}
+html[data-opt="2"] .statusbar,html[data-opt="2"] .oh-top,html[data-opt="3"] .statusbar,html[data-opt="3"] .oh-top{background:transparent!important}
+html[data-opt="2"] #v-home .oh-top,html[data-opt="3"] #v-home .oh-top,html[data-opt="2"] .view .oh-top,html[data-opt="3"] .view .oh-top{background:transparent!important;background-color:transparent!important}
