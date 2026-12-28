@@ -1065,3 +1065,5 @@ html[data-opt="2"] #v-home .oh-score:not(.oh-next){border-radius:28px!important;
 html[data-opt="2"] #v-home .rr-num{color:#3E6393}
 html[data-opt="2"] #v-home .rr-ttl{font-size:19px}
 html[data-opt="2"] #v-home .oh-sub{color:#6B7886}
+/* Option 2 Home: outline on the Managing Cravings card */
+html[data-opt="2"] #v-home .oh-next .rr-next{border:1.5px solid #B9CFE8!important}
