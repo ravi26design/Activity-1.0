@@ -978,3 +978,11 @@ html[data-opt="3"] #v-home .oh-next .rr-nic svg{width:26px;height:26px}
 html[data-opt="3"] #v-home .oh-next .rr-nh h2{font-family:'Manrope',system-ui,sans-serif!important;font-weight:800!important;font-size:18px!important;letter-spacing:-.02em;margin:0 0 3px!important}
 html[data-opt="3"] #v-home .oh-next .rr-why{font-size:13.5px!important;line-height:1.3;opacity:.9;margin:0!important}
 html[data-opt="3"] #v-home .oh-next .rr-next .btn{flex:0 0 48px!important;width:48px!important;height:48px!important;min-width:48px;box-shadow:0 6px 14px rgba(20,40,70,.25)!important}
+
+/* white text on every blue surface (options 2 & 3) */
+html[data-opt="2"] .cp-layer .cpt-s.cur b,html[data-opt="2"] .cp-layer .cpt-s.cur{color:#fff!important}
+html[data-opt="2"] .cp-layer .cpt .cpt-s.cur b{color:#fff!important}
+html[data-opt="2"] #v-home .oh-next .rr-next .btn,html[data-opt="2"] #v-home .oh-next .rr-next .btn *{color:#fff!important}
+html[data-opt="2"] .cp-layer .cp-nav .btn:not(.ghost),html[data-opt="2"] .cp-layer .cp-nav .btn:not(.ghost) *,html[data-opt="2"] .cpi-layer .cpi-cta .btn,html[data-opt="2"] .cps-foot .btn:not(.ok),html[data-opt="2"] .cpd .btn:not(.ghost),html[data-opt="2"] .cpd .btn:not(.ghost) *{color:#fff!important}
+html[data-opt="3"] .cp-layer .cp-nav .btn:not(.ghost),html[data-opt="3"] .cp-layer .cp-nav .btn:not(.ghost) *,html[data-opt="3"] .cpi-layer .cpi-cta .btn,html[data-opt="3"] .cps-foot .btn:not(.ok),html[data-opt="3"] .cpd .btn:not(.ghost),html[data-opt="3"] .cpd .btn:not(.ghost) *{color:#fff!important}
+html[data-opt="3"] .cp-layer .cpl-n,html[data-opt="3"] .cp-layer .cpt-s.cur i,html[data-opt="3"] .cpi-layer .cpi-num,html[data-opt="3"] .cpi-layer .cpi-num svg{color:#fff!important}
