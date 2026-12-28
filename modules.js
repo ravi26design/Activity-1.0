@@ -160,7 +160,7 @@ const POSTS = [
   mk(8, 'tidewalker', 'blue', 'community', '38m ago', 'Anyone else awake at 2am white-knuckling it? Just needed to say it somewhere.', 27, 8, [{ user: 'riverbend', text: 'Here. Not going anywhere. What’s the loudest thought right now?' }]),
   mk(104, 'stepbystep', 'blue', 'community', '40m ago', '90 days today. Working Step 4 with my sponsor this week - the searching-and-fearless part is no joke. Anyone got a gentle way to think about the resentment list?', 52, 31, [{ user: 'Marcus T.', text: 'Recovery coach here - a lot of people write the resentment first and the “my part” column last, on a different day. You don’t have to do it all in one sitting.' }]),
   mk(7, 'Denise R.', 'blue', 'community', '1h ago', 'Question from a few of you this week: yes, it’s normal for cravings to spike around custody visits. It’s a trigger, not a setback. Plan the hour before and the hour after, not just the visit itself.', 63, 22),
-  mk(103, 'toolbox', 'gold', 'community', '1h ago', 'Used the SMART cost-benefit worksheet on my 5pm craving instead of just white-knuckling. Writing down what using would actually cost me tomorrow killed most of the urge.', 38, 16),
+  mk(103, 'toolbox', 'gold', 'community', '1h ago', 'Used the SMART cost-benefit journaling on my 5pm craving instead of just white-knuckling. Writing down what using would actually cost me tomorrow killed most of the urge.', 38, 16),
   mk(6, 'emberly', 'coral', 'community', '2h ago', 'Does buprenorphine make anyone else feel foggy in the mornings, or is that just me still adjusting?', 9, 4, [{ user: 'James O.', text: 'Common in the first few weeks - worth mentioning your dose timing to your prescriber. Mine moved mine to bedtime and it helped a lot.' }]),
   mk(102, 'stillwater', 'sage', 'community', '2h ago', 'Reminder for anyone sitting with a craving right now: you can watch it rise and pass without acting on it. It’s a wave, not a command. Ten slow breaths - I’ll sit with you.', 74, 29),
   mk(5, 'quietpine', 'sage', 'community', '3h ago', 'Took my kid to school again this morning. Eight years ago I couldn’t have named her teacher. Small, but it’s mine.', 118, 54),
@@ -716,7 +716,7 @@ function renderMe() {
   if (PF_APPTS) { pkApptScreen(top); return; }
   if (PF_HELP) {
     const faq = [
-      ['How do I earn rewards?', 'Finish your daily reflection and your activity. The amount for each is shown at the top of Home.'],
+      ['How do I earn rewards?', 'Finish your daily reflection and your skill practice. The amount for each is shown at the top of Home.'],
       ['Can I change my reminder time?', 'Yes. Open My Profile, then Settings, and pick a new reminder time.'],
       ['How do I add someone I trust?', 'Open My Profile, choose My People, then tap “Add a person”.'],
       ['Who can see my reflections?', 'Your care team. Open Privacy &amp; Data Sharing to see who can see what.'],
@@ -739,7 +739,7 @@ function renderMe() {
     $('#v-me').innerHTML = `${top('Privacy & Data', 'data-act="me-back"')}
     <div class="pf-card pv-intro"><span class="pf-ic blue">${ic('shield', 22, 1.8)}</span><div><b>Your information is protected</b><p>Your treatment records are protected under 42 CFR Part 2 and HIPAA. You control what is shared.</p></div></div>
     ${lab('Who can see my information')}<div class="pf-card">
-      ${row('sage', 'user', 'Care team', 'Reflections, activities and medication, to support your treatment')}
+      ${row('sage', 'user', 'Care team', 'Reflections, skill practice and medication, to support your treatment')}
       ${row('amber', 'users', 'My People', 'Only what you allow when you add them')}
       ${row('blue', 'chat', 'Community', 'Your first name and the posts you choose to share')}</div>
     ${lab('Your choices')}<div class="pf-card pv-choices">
@@ -881,7 +881,7 @@ function renderScore(root) {
   const A = Math.PI * 70, off = A * (1 - clamp(overall / 100, 0, 1));
   root.innerHTML = `<div class="rd-welcome rd-result"><div class="rd-pad">
     <div class="rd-top rd-hdr"><span class="rd-wk">Week ${Math.ceil(day / 7)} · Day ${dIn}</span><button class="rd-help" data-act="help">Help</button></div>
-    <div class="rd-prog"><div class="seg"><i class="on"></i><i></i></div><div class="lbl"><span class="ok">Reflection <b>+${usd(10)}</b></span><span>Activity <b>+${usd(20)}</b></span></div></div>
+    <div class="rd-prog"><div class="seg"><i class="on"></i><i></i></div><div class="lbl"><span class="ok">Reflection <b>+${usd(10)}</b></span><span>Skill practice <b>+${usd(20)}</b></span></div></div>
     <h1 class="rd-h1 rr-h1">${first && !prev ? 'Your first reflection is done.' : 'Your reflection is done.'}</h1>
     <div class="rr-score"><h3 class="rr-ttl">Recovery Health</h3><div class="rr-arc"><svg viewBox="0 0 180 100" aria-hidden="true"><defs><linearGradient id="rrg" x1="0" x2="1"><stop offset="0" stop-color="#BBD0E6"/><stop offset="1" stop-color="#4F82B0"/></linearGradient></defs>
         <path d="M20 90A70 70 0 0 1 160 90" fill="none" stroke="#E8EDF3" stroke-width="14" stroke-linecap="round"/>
@@ -893,7 +893,7 @@ function renderScore(root) {
     ${e.base ? `<div class="rr-earn"><span class="rr-eic">${ic('check', 18, 2.8)}</span><div><b>Reflection complete</b></div><strong>+${usd(e.base)}</strong></div>` : ''}
     <div class="rd-card rr-next"><div class="rr-nh"><span class="rr-nic t-${f.tone}">${ic(f.icon, 32, 1.7)}</span><div><h2>${f.page}</h2><p class="rr-why">${f.why}.</p></div></div>
       <div class="rr-meta"><span>${ic('check', 14, 2.4)}${f.steps.length} short steps</span></div>
-      <button class="btn" data-act="${fin ? 'ci-later' : 'fpr-go'}" data-k="${focusKey({ vals })}">${fin ? 'Back to Home' : 'Start activity'} ${ic('next', 18, 2.4)}</button></div></div></div>`;
+      <button class="btn" data-act="${fin ? 'ci-later' : 'fpr-go'}" data-k="${focusKey({ vals })}">${fin ? 'Back to Home' : 'Start skill practice'} ${ic('next', 18, 2.4)}</button></div></div></div>`;
   setTimeout(() => {
     const p = $('.rr-fill', root); if (p) { p.style.transition = 'stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)'; p.style.strokeDashoffset = p.dataset.off; }
     const n = $('#g-num', root); if (n) countUp(n, overall, 1200, 0);
@@ -939,7 +939,7 @@ function focusKey(h) { const q = Q.map(x => [x.k, h.vals[x.k]]).sort((a, b) => a
 function focusCard() {
   const last = S.history[S.history.length - 1], dn = checkedInToday() && last;
   if (!dn) return `<div class="fc-card"><div class="fc-top"><span class="fc-ic t-r">${ic('bolt', 26, 1.7)}</span><div><small>Today’s focus</small><b class="muted">Not ready yet</b></div></div>
-    <p class="fc-note">Your focus and recovery activity for today show here after your daily reflection.</p>
+    <p class="fc-note">Your focus and recovery skill practice for today show here after your daily reflection.</p>
     <button class="fc-btn" data-act="checkin">Complete today’s reflection ${ic('next', 18, 2.4)}</button><span class="fc-cap">About 1 minute · unlocks today’s score</span></div>`;
   const k = focusKey(last), f = FOCUS[k], fin = S.focusDone === today();
   return `<div class="fc-card"><div class="fc-top"><span class="fc-ic t-${f.tone}">${ic(f.icon, 26, 1.7)}</span><div><small>Today’s focus</small><b>${f.name}</b></div></div>
@@ -950,8 +950,8 @@ function focusPrompt() {
   const last = S.history[S.history.length - 1]; if (!last || S.focusDone === today() || $$('.layer').length) return;
   const k = focusKey(last), f = FOCUS[k];
   const l = pushLayer(`<div class="sheet cx-sheet fpr-sheet"><span class="grab"></span><span class="fpr-ic t-${f.tone}">${ic(f.icon, 28, 1.7)}</span>
-    <h2>One more step for today</h2><p>Complete today’s personalized activity, <b>${f.page}</b>, to earn <b>${usd(20)}</b>.</p>
-    <button class="btn" data-act="fpr-go" data-k="${k}">Start activity</button><button class="btn ghost" data-act="close-layer">Maybe later</button></div>`, 'sheet-wrap');
+    <h2>One more step for today</h2><p>Complete today’s personalized skill practice, <b>${f.page}</b>, to earn <b>${usd(20)}</b>.</p>
+    <button class="btn" data-act="fpr-go" data-k="${k}">Start skill practice</button><button class="btn ghost" data-act="close-layer">Maybe later</button></div>`, 'sheet-wrap');
   l.addEventListener('click', e => { if (e.target === l) popLayer(l); });
 }
 const FP_MIN = 3;   // seconds each step stays locked, so the activity can't be tapped through
@@ -1036,7 +1036,7 @@ function fpTick() {
   const b = $('#fp-next'); if (!b) return;
   const fin = S.focusDone === today(), left = fin || FP.step < FP.max ? 0 : Math.max(0, Math.ceil(FP_MIN - (Date.now() - FP.t0) / 1000)), f = FOCUS[b.dataset.k], last = FP.step === f.steps.length - 1;
   const locked = !fin && FP.step === FP.max;
-  b.style.setProperty('--p', Math.min(100, (Date.now() - FP.t0) / (FP_MIN * 10)) + '%'); b.disabled = left > 0; b.textContent = left > 0 ? 'Next step · ' + left + 's' : last ? (fin ? 'Done' : FP.step === FP.max ? 'Finish activity' : 'Next step') : 'Next step';
+  b.style.setProperty('--p', Math.min(100, (Date.now() - FP.t0) / (FP_MIN * 10)) + '%'); b.disabled = left > 0; b.textContent = left > 0 ? 'Next step · ' + left + 's' : last ? (fin ? 'Done' : FP.step === FP.max ? 'Finish skill practice' : 'Next step') : 'Next step';
   const t = $('#fp-timer'); if (t) { const s = Math.floor((Date.now() - FP.t00) / 1000); t.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
 }
 function focusPage(k) {
@@ -1044,7 +1044,7 @@ function focusPage(k) {
   S.inAct = fin ? null : k; save();
   FP.max = fin ? f.steps.length : (S.fpProg && S.fpProg.d === today() && S.fpProg.k === k ? S.fpProg.n : 0); FP.step = fin ? 0 : FP.max; FP.t0 = FP.t00 = Date.now();
   const day = Math.max(1, S.day || 1), dIn = ((day - 1) % 7) + 1;
-  const l = pushLayer(`<div class="fx-wrap"><div class="fx-top"><button class="fx-x" data-act="close-layer" aria-label="Close">${ic('x', 20, 2.2)}</button><span class="fx-wk">Week ${Math.ceil(day / 7)} · Day ${dIn} · Activity</span><button class="fx-help" data-act="help">Help</button></div>
+  const l = pushLayer(`<div class="fx-wrap"><div class="fx-top"><button class="fx-x" data-act="close-layer" aria-label="Close">${ic('x', 20, 2.2)}</button><span class="fx-wk">Week ${Math.ceil(day / 7)} · Day ${dIn} · Skill practice</span><button class="fx-help" data-act="help">Help</button></div>
     <h1 class="fx-title">${f.page}</h1><div id="fp-steps">${fpSteps(k)}</div></div>`, 'fx-layer');
   const t = setInterval(fpTick, 500); l._cleanup = () => clearInterval(t); fpTick();
 }
@@ -1058,14 +1058,14 @@ function claimPopup() {
   const wk = S.txns.filter(x => /^Activity/.test(x.t) && now - new Date(x.d).getTime() < 8 * 864e5).length, n = Math.min(wk, 6);
   const today$ = 10 + 20;   // reflection $1.00 + activity $2.00
   const day = Math.max(1, S.day || 1), dIn = ((day - 1) % 7) + 1;
-  const bonusLine = wk >= 6 ? 'Weekly bonus unlocked · ' + usd(15) + ' added' : (6 - wk) + ' more ' + (6 - wk === 1 ? 'activity' : 'activities') + ' this week for the ' + usd(15) + ' bonus';
+  const bonusLine = wk >= 6 ? 'Weekly bonus unlocked · ' + usd(15) + ' added' : (6 - wk) + ' more ' + (6 - wk === 1 ? 'skill practice' : 'skill practices') + ' this week for the ' + usd(15) + ' bonus';
   pushLayer(`<div class="fx-wrap fx-done"><div class="fx-top"><span class="fx-wk">Week ${Math.ceil(day / 7)} · Day ${dIn} · Complete</span><button class="fx-help" data-act="help">Help</button></div>
-    <div class="fx-steps2"><div><i></i><span>${ic('check', 14, 2.8)}Reflection done</span></div><div><i></i><span>${ic('check', 14, 2.8)}Activity done</span></div></div>
+    <div class="fx-steps2"><div><i></i><span>${ic('check', 14, 2.8)}Reflection done</span></div><div><i></i><span>${ic('check', 14, 2.8)}Skill practice done</span></div></div>
     <div class="fx-card2"><div class="fx-hero"><svg viewBox="0 0 220 150" aria-hidden="true"><circle cx="110" cy="75" r="72" fill="#E4EEE6"/><circle cx="110" cy="75" r="54" fill="#D3E4D7"/><circle class="fx-halo2" cx="110" cy="75" r="40" fill="#fff" opacity=".85"/><circle cx="110" cy="75" r="34" fill="#fff"/>
       <g transform="translate(84 49) scale(2.17)" fill="none" stroke="#17784C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${P.checkc}</g>
       <g fill="#E0B454"><path d="M26 34l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" opacity=".9"/><path d="M190 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".8"/><circle cx="184" cy="112" r="4" opacity=".7"/><circle cx="34" cy="108" r="3" opacity=".6"/></g></svg>
-      <h1 class="fx-title">${k === 'cravings' ? 'You rode it out.' : 'Well done.'}</h1><p class="fx-sub">Today’s reflection and activity are complete.</p></div>
-    <div class="fx-tiles"><div class="fx-tile"><span class="fx-tic">${ic('bolt', 18, 2)}</span><b>+${usd(20)}</b><span>Activity earnings</span></div></div></div>
+      <h1 class="fx-title">${k === 'cravings' ? 'You rode it out.' : 'Well done.'}</h1><p class="fx-sub">Today’s reflection and skill practice are complete.</p></div>
+    <div class="fx-tiles"><div class="fx-tile"><span class="fx-tic">${ic('bolt', 18, 2)}</span><b>+${usd(20)}</b><span>Skill practice earnings</span></div></div></div>
     <div class="fx-bonus">${ic('coin', 16, 2)}<span>${bonusLine}</span></div>
     <button class="btn fx-next" data-act="fx-wallet">Go to Rewards</button></div>`, 'fx-layer');
   setTimeout(confetti, 300);
@@ -1089,7 +1089,7 @@ function weekCard() {
   const chip = WK.back ? (need ? '' : '<span class="wk-chip">+1 Bonus</span>') : `<span class="wk-chip">${need ? need + ' to bonus' : '+1 Bonus'}</span>`;
   return `<div class="sec"><div class="wk-head"><div class="eyebrow">${weekLabel()}</div><div class="wk-nav"><button data-act="wk-nav" data-d="1" aria-label="Previous week">${ic('back', 16, 2.4)}</button><button data-act="wk-nav" data-d="-1" aria-label="Next week" ${WK.back ? '' : 'disabled'}>${ic('next', 16, 2.4)}</button></div></div><div class="wk-card">
     <div class="wk-tile"><small>Reflections</small><b>${n} of 7</b>${chip}</div>
-    <div class="wk-tile"><small>Activities</small><b>${WK.back ? Math.max(n - 1, 0) : n + 2}</b></div>
+    <div class="wk-tile"><small>Skill practice</small><b>${WK.back ? Math.max(n - 1, 0) : n + 2}</b></div>
     <div class="wk-tile"><small>Earned</small><b class="g">+${usd(earned)}</b></div></div></div>`;
 }
 
@@ -1216,7 +1216,7 @@ function triggerSheet() {
   pushLayer(`<div class="rd-welcome"><div class="rd-pad">
     <div class="rd-top rd-hdr"><span class="rd-wk">Week ${Math.ceil(day / 7)} · Day ${dIn}</span><button class="rd-help" data-act="help">Help</button></div>
     <div class="rd-prog"><div class="seg"><i></i><i></i></div>
-      <div class="lbl"><span>Reflection <b>+${usd(10)}</b></span><span>Activity <b>+${usd(20)}</b></span></div></div>
+      <div class="lbl"><span>Reflection <b>+${usd(10)}</b></span><span>Skill practice <b>+${usd(20)}</b></span></div></div>
     <h1 class="rd-h1"><span class="g">${first ? 'Welcome,' : greeting() + ','}</span> ${esc(S.name || 'friend')}</h1>
     <p class="rd-p">${first ? 'Your first week starts today.' : 'One minute for you, then one small step.'}</p>
         <div class="rd-card rd-cicard" data-act="trigger-go" role="button" tabindex="0" aria-label="Start reflection">
@@ -1360,8 +1360,8 @@ Object.assign(ACT, {
     /* demo content: fill the list with earlier activities so the screen shows how it looks over time */
     const names = Object.values(FOCUS).map(f => f.page); let n = 0;
     while (rows.length < 8) { rows.push({ t: 'Activity: ' + names[n % names.length], d: daysAgo(n + 1) }); n++; }
-    const items = (rows.map((x, i) => ({ st: i === 2 || i === 5 ? 'pend' : 'done', name: x.t.replace(/^Activity:\s*/, '') || 'Activity', when: x.d === today() ? 'Today' : x.d === daysAgo(1) ? 'Yesterday' : fmtD(x.d) })));
-    const l = pushLayer(`<div class="layer-top"><button class="icon-btn" data-act="close-layer" aria-label="Back">${ic('back', 20)}</button></div><div class="pad"><div class="wal-top" style="padding:0 0 14px"><h1>Past activities</h1></div>
+    const items = (rows.map((x, i) => ({ st: i === 2 || i === 5 ? 'pend' : 'done', name: x.t.replace(/^Activity:\s*/, '') || 'Skill practice', when: x.d === today() ? 'Today' : x.d === daysAgo(1) ? 'Yesterday' : fmtD(x.d) })));
+    const l = pushLayer(`<div class="layer-top"><button class="icon-btn" data-act="close-layer" aria-label="Back">${ic('back', 20)}</button></div><div class="pad"><div class="wal-top" style="padding:0 0 14px"><h1>Past skill practice</h1></div>
       <div class="pa-filter" role="tablist">${[['all', 'All'], ['done', 'Completed'], ['pend', 'Pending']].map(([k, t], i) => `<button class="pa-f ${i ? '' : 'on'}" data-f="${k}" role="tab">${t}</button>`).join('')}</div>
       <div class="pg-list pa-all">${items.map(x => `<div class="pg-row" data-st="${x.st}"><span class="pg-ic ${x.st === 'pend' ? 'pend' : ''}">${ic(x.st === 'pend' ? 'clock' : 'check', 18, 2.2)}</span><div><b>${esc(x.name)}</b><small>${x.when}</small></div><span class="pa-st ${x.st}">${x.st === 'pend' ? 'Pending' : 'Completed'}</span></div>`).join('')}</div></div>`, 'pa-layer');
     l.addEventListener('click', e => { const b = e.target.closest('.pa-f'); if (!b) return; $$('.pa-f', l).forEach(x => x.classList.toggle('on', x === b)); $$('.pa-all .pg-row', l).forEach(r => r.hidden = b.dataset.f !== 'all' && r.dataset.st !== b.dataset.f); });

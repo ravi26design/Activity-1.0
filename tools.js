@@ -278,7 +278,7 @@ function walletRows() {
     if (x.t === 'Weekly bonus') { lastBonus = day(x.d); return; }
     if (!/^Activity/.test(x.t)) return;
     seen.push(day(x.d)); seen = seen.filter(v => day(x.d) - v < 7);
-    if (seen.length >= 6 && day(x.d) - lastBonus >= 7) { res.push({ t: 'Weekly bonus', n: '6 activities this week', amt: 15, d: x.d }); lastBonus = day(x.d); seen = []; }
+    if (seen.length >= 6 && day(x.d) - lastBonus >= 7) { res.push({ t: 'Weekly bonus', n: '6 skill practices this week', amt: 15, d: x.d }); lastBonus = day(x.d); seen = []; }
   });
   return res.reverse();
 }
@@ -290,10 +290,10 @@ function rwCards() {
   const loaded = S.loaded || 0, nowI = days.findIndex(x => x.now);
   return `<div class="rw-visa"><div class="rw-vt"><b>Insights</b></div><small>Total Rewards Earned</small><div class="rw-amt">${usd(loaded || S.bucks + 120)}</div>
       ${loaded ? `<div class="rw-vb"><span>Last load ${usd(loaded)}</span></div>` : ''}<div class="rw-vchip">Weekly earnings loaded every Monday</div></div>
-    <div class="rw-tiles"><div class="rw-t g"><small>Earned today</small><b>${usd(todayAmt)}</b><span>Reflection + activity</span></div><div class="rw-t b"><small>Earned this week</small><b>${usd(weekAmt)}</b><span>Up to ${usd(250)} with the bonus</span></div></div>
+    <div class="rw-tiles"><div class="rw-t g"><small>Earned today</small><b>${usd(todayAmt)}</b><span>Reflection + skill practice</span></div><div class="rw-t b"><small>Earned this week</small><b>${usd(weekAmt)}</b><span>Up to ${usd(250)} with the bonus</span></div></div>
     <div class="rw-week"><div class="rw-wh"><b>This week</b><span>${fulls} of 7 days</span></div>
       <div class="rw-dots">${st.map((x, i) => { const k = i > nowI || (i === nowI && !x.full && !x.half) ? 'future' : x.full ? 'full' : x.half ? 'half' : 'miss'; return `<div><i class="${k}">${k === 'full' && i === nowI ? ic('check', 18, 3) : ''}</i><span>${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][i]}</span></div>`; }).join('')}</div>
-      <p>Blue: reflection + activity · Half: reflection only · Grey: not done · Dotted: still to come</p></div>`;
+      <p>Blue: reflection + skill practice · Half: reflection only · Grey: not done · Dotted: still to come</p></div>`;
 }
 function renderWallet() {
   const nr = nextReward();
@@ -375,7 +375,7 @@ function viewInsight() {
   const focus = done ? focusArea(last) : 'Craving', days = done ? (S.streak || 1) : 47;
   const lo = done ? Q.map(q => ({ ...q, v: last.vals[q.k] })).sort((a, b) => a.v - b.v)[0] : null;
   const take = `Today's recovery health score is <b>${v}</b>. That puts it <b>${word.toLowerCase()}</b>. ${trend}`;
-  const more = `<p>${focus === 'Craving' ? 'Cravings look like the biggest challenge today. Cravings are a normal part of this process, and they don\'t take away from the progress already made.' : `${esc(focus)} looks like the biggest challenge today. That is a normal part of this process, and it doesn\'t take away from the progress already made.`} A short activity is ready on the activities page. This one focuses on stress relief, and it only takes a few minutes. Today could be a good day to fit it in.</p><p>Now for the big news. <b>${days} days</b> in recovery without non-medical opioid use. <b>${days} days</b> in a row taking Suboxone. That kind of consistency takes real effort, one day at a time. Nobody gets to ${days} days by luck. The same skills that built this streak are the ones that will keep it going. Keep at it. <b>This is what capable looks like.</b></p>`;
+  const more = `<p>${focus === 'Craving' ? 'Cravings look like the biggest challenge today. Cravings are a normal part of this process, and they don\'t take away from the progress already made.' : `${esc(focus)} looks like the biggest challenge today. That is a normal part of this process, and it doesn\'t take away from the progress already made.`} A short skill practice is ready on the Skill practice page. This one focuses on stress relief, and it only takes a few minutes. Today could be a good day to fit it in.</p><p>Now for the big news. <b>${days} days</b> in recovery without non-medical opioid use. <b>${days} days</b> in a row taking Suboxone. That kind of consistency takes real effort, one day at a time. Nobody gets to ${days} days by luck. The same skills that built this streak are the ones that will keep it going. Keep at it. <b>This is what capable looks like.</b></p>`;
   const reviewed = S.insightDate === today();
   const l = pushLayer(`<div class="layer-top fin-head"><button class="plain-btn" data-act="close-layer" aria-label="Back">${ic('back', 22)}</button><span class="fh-t">Daily Insight</span><button class="plain-btn" data-act="insight-speak" aria-label="Read this screen aloud">${ic('speaker', 22)}</button></div>
     <div class="layer-body in-body">
@@ -457,7 +457,7 @@ function triggerSheet() {
   const l = pushLayer(`<div class="sheet trig"><span class="grab"></span>
     <span class="trig-ic">${ic('checkc', 32, 1.6)}</span>
     <h2>Time for your reflection</h2>
-    <p class="trig-p">Take a calm minute for yourself to complete your reflection and activity.${last ? ` Last time you scored ${last.overall}.` : ''}</p>
+    <p class="trig-p">Take a calm minute for yourself to complete your reflection and skill practice.${last ? ` Last time you scored ${last.overall}.` : ''}</p>
     <div class="trig-earn"><div><small>You can earn today</small><b>${usd(15)}</b></div></div>
     <button class="btn" data-act="trigger-go">Start reflection</button><button class="btn ghost" data-act="close-layer">Maybe later</button></div>`, 'sheet-wrap');
   l.addEventListener('click', e => { if (e.target === l) popLayer(l); });

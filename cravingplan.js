@@ -21,7 +21,7 @@
   const L_ = { sb: ['a:square-breathing', 'Square Breathing'], da: ['a:distract', 'My Distracting Activities'], ss: ['a:support', 'Reaching for Social Support'], us: ['a:urge-surfing', 'Ride the Wave with Urge Surfing'], gb: ['a:good-bad', 'Remembering the Good and the Bad'], cp: ['a:craving-plan', 'Make a Craving Plan'], tr: ['a:triggers', 'What Are My Triggers?'], tt: ['a:track', 'Track My Triggers'] };
 
   const ACTS = [
-    { id: 'craving-plan', custom: 'plan', t: 'Make a Craving Plan', ic: 'target', mins: 4, intro: 'Cravings can come when you least expect them, so it is a good idea to be prepared. Name your plan, pick two or three coping strategies, and say how you will put them into practice. Your plan is saved in the Notebook, and you can update it or make a new one any time.',
+    { id: 'craving-plan', custom: 'plan', t: 'Make a Craving Plan', ic: 'target', mins: 4, intro: 'Cravings can come when you least expect them, so it is a good idea to be prepared. Name your plan, pick two or three coping strategies, and say how you will put them into practice. Your plan is saved in Journaling, and you can update it or make a new one any time.',
       steps: [
         step('Name my plan', 'Give it a name you will recognise.', [T('name', 'Name for my Dealing with Craving Plan', 'e.g. My evening plan', { rows: 1 }), I('<b>Coping strategies to choose from</b><ul><li>Pause and breathe</li><li>Get involved in a distracting activity</li><li>Talk it through</li><li>Urge surf</li><li>Challenge your thoughts</li></ul><p>Want to try one first?</p>'), LK([L_.sb, L_.da, L_.ss, L_.us, L_.gb])]),
         step('Coping activity #1', 'Pick a strategy and say how you will do it.', [C('c1', 'Coping activity #1', STRAT, { single: true }), T('n1', 'What do I need to do to make this happen?', 'Where will I do it? Is it available wherever I am? Do I need to prepare anything?')]),
@@ -100,7 +100,7 @@
       ['p', 'The good news is most individual cravings last only a short time, from 3 to 30 minutes. Most urges peak and subside like a wave within a few minutes, although some context triggered cravings may last longer. Overall, cravings are short-lived, predictable, and controllable. It’s possible to do things that reduce the frequency of craving episodes and to learn strategies that improve your ability to tolerate uncomfortable feelings until the urge to use passes. With practice, your coping skills will get stronger while the cravings will get weaker, and you’ll feel more confident in handling them when they pop up.'],
       ['p', '<b>So, what can you do about cravings and urges?</b>']] },
     { id: 'm2', t: 'What Cravings Can Look Like', mins: 3, practice: [['l:m3', 'Next lesson: Identifying Triggers']], blocks: [
-      ['p', 'In the first module we talked about how a craving is a powerful feeling that pushes you toward using substances, even when you don’t want to. It can feel like a strong mental or physical need to use the drug. Cravings happen because a person used substances over a longer period of time and then stopped. It takes time for the brain and body to adjust to sobriety, and during that period of adjustment, cravings happen. Craving can happen during all stages of recovery and last for some time after you become sober. But don’t worry: cravings are a normal part of recovery and there are strategies you can learn to help you cope and stay successful. Let’s take a look at some facts about craving.'],
+      ['p', 'In the first Education topic we talked about how a craving is a powerful feeling that pushes you toward using substances, even when you don’t want to. It can feel like a strong mental or physical need to use the drug. Cravings happen because a person used substances over a longer period of time and then stopped. It takes time for the brain and body to adjust to sobriety, and during that period of adjustment, cravings happen. Craving can happen during all stages of recovery and last for some time after you become sober. But don’t worry: cravings are a normal part of recovery and there are strategies you can learn to help you cope and stay successful. Let’s take a look at some facts about craving.'],
       ['p', '<b>Cravings look different for everyone.</b> Here are some ways cravings might show up for you:'],
       ['ul', ['<b>Physical feelings:</b> You might feel shaky, sweaty, or have a racing heart.', '<b>Thoughts:</b> You might think, “I want to use,” or “It would be fun to get high.”', '<b>Emotions:</b> Cravings can come with feelings like anxiety, frustration, or sadness.', '<b>Behaviors:</b> You might find yourself lingering near places where you’ve used substances before, or spending time with others who are still using.']],
       ['p', '<b>Cravings are predictable.</b> They are frequently triggered by exposure to certain things, which we call triggers. Triggers can be internal (like your thoughts, emotions, and physical sensations in your body) or external (like the people, places, events, and objects around you). Building awareness of your craving triggers can help you avoid or manage them.'],
@@ -142,15 +142,15 @@
   const lvInfo = x => { let i = 0; LEVELS.forEach((l, n) => { if (x >= l[0]) i = n; }); const cur = LEVELS[i][0], nxt = LEVELS[i + 1] ? LEVELS[i + 1][0] : null; return { i, name: LEVELS[i][1], cur, nxt, pct: nxt ? Math.round((x - cur) / (nxt - cur) * 100) : 100 }; };
   const types = () => new Set((S.notebook || []).map(e => e.type));
   const BADGES = [
-    { id: 'first', n: 'First Step', d: 'Save any activity', ic: 'check', ok: () => (S.notebook || []).length >= 1 },
+    { id: 'first', n: 'First Step', d: 'Save any skill practice', ic: 'check', ok: () => (S.notebook || []).length >= 1 },
     { id: 'plan', n: 'Plan Maker', d: 'Make a craving plan', ic: 'target', ok: () => types().has('craving-plan') },
     { id: 'surf', hide: true, n: 'Wave Rider', d: 'Ride the wave', ic: 'wave', ok: () => types().has('urge-surfing') },
     { id: 'calm', hide: true, n: 'Calm Breather', d: 'Try square breathing', ic: 'wind', ok: () => types().has('square-breathing') },
     { id: 'reach', hide: true, n: 'Reaching Out', d: 'Plan your support', ic: 'phone', ok: () => types().has('support') },
-    { id: 'explorer', hide: true, n: 'Explorer', d: 'Try 5 different activities', ic: 'compass', ok: () => types().size >= 5 },
+    { id: 'explorer', hide: true, n: 'Explorer', d: 'Try 5 different skill practices', ic: 'compass', ok: () => types().size >= 5 },
     { id: 'habit', n: 'Habit Builder', d: 'Save 10 times', ic: 'book', ok: () => (S.notebook || []).length >= 10 },
     { id: 'streak3', n: '3-Day Streak', d: 'Practice 3 days in a row', ic: 'clock', ok: () => ((S.cpStreak || {}).n || 0) >= 3 },
-    { id: 'all', n: 'All Three', d: 'Try every activity', ic: 'flag', ok: () => types().size >= VIS.length },
+    { id: 'all', n: 'All Three', d: 'Try every skill practice', ic: 'flag', ok: () => types().size >= VIS.length },
     { id: 'learn1', n: 'Curious Mind', d: 'Finish your first lesson', ic: 'eye', ok: () => Object.keys(S.lessonsRead || {}).length >= 1 },
     { id: 'learn5', n: 'Cravings Scholar', d: 'Finish all 5 lessons', ic: 'heart', ok: () => Object.keys(S.lessonsRead || {}).length >= LESSONS.length }
   ];
@@ -167,7 +167,7 @@
     const before = S.cpXP || 0, notes = [], day = (S.cpXPDay = S.cpXPDay || {});
     let gain = 0;
     if (day[act.id] !== today()) {
-      const firstTime = !entries(act.id).length; gain = firstTime ? 30 : 15; notes.push(firstTime ? 'New activity +30' : 'Practice again +15');
+      const firstTime = !entries(act.id).length; gain = firstTime ? 30 : 15; notes.push(firstTime ? 'New skill practice +30' : 'Practice again +15');
       if (CP.guided) { gain += 10; notes.push('Guided practice +10'); }
       if (challenge().id === act.id) { gain *= 2; notes.push('Daily challenge ×2'); }
       day[act.id] = today();
@@ -260,7 +260,7 @@
     const a = CP.a, sel = selected(), n = sel.length, done = entries('craving-plan').length, idx = VIS.findIndex(x => x.id === 'craving-plan');
     return `<div class="cp-wrap cpl">${stepBar()}
       <div class="cpl-hero">${PLAN_ART}<h2>Make a Craving Plan</h2><p>Pick a few coping strategies and write how you will use each one when a craving hits.</p>
-        <div class="cpl-meta"><span>${ic('clock', 16, 1.8)}5–10 minutes</span><span>${ic('book', 16, 1.8)}Saved in your Notebook</span></div></div>
+        <div class="cpl-meta"><span>${ic('clock', 16, 1.8)}5–10 minutes</span><span>${ic('book', 16, 1.8)}Saved in your Journaling</span></div></div>
       <section class="cpl-sec"><div class="cpl-sh"><span class="cpl-n">1</span><div><b>Choose 2 or 3 coping strategies</b><small>Pick the ones you want in your plan.</small></div></div>
       <div class="cpl-grid">${STRATS.map(x => { const on = sel.includes(x.n); return `<button type="button" class="cpl-s ${x.tone}${on ? ' on' : ''}" data-act="cp-strat" data-s="${esc(x.n)}" aria-pressed="${on}"><span class="cpl-ck">${ic('check', 12, 3.4)}</span><span class="cpl-ic">${ic(x.ic, 22, 1.7)}</span><b>${x.n}</b><small>${x.sub}</small></button>`; }).join('')}</div></section>
       <section class="cpl-sec"><div class="cpl-sh"><span class="cpl-n">2</span><div><b>Build your craving plan</b><small>Name it, then say how you will do each one.</small></div></div>
@@ -273,7 +273,7 @@
     const idx = VIS.findIndex(x => x.id === act.id);
     return `<div class="cp-wrap cpl">${stepBar()}
       <div class="cpl-hero ${act.tone || 'b'}">${PLAN_ART}<h2>${act.t}</h2><p>${act.intro}</p>
-        <div class="cpl-meta"><span>${ic('clock', 16, 1.8)}About ${act.mins} minutes</span><span>${ic('book', 16, 1.8)}Saved in your Notebook</span></div></div>
+        <div class="cpl-meta"><span>${ic('clock', 16, 1.8)}About ${act.mins} minutes</span><span>${ic('book', 16, 1.8)}Saved in your Journaling</span></div></div>
       ${act.steps.map((st, n) => `<section class="cpl-sec"><div class="cpl-sh"><span class="cpl-n">${n + 1}</span><div><b>${st.t}</b><small>${st.d}</small></div></div>${st.fields.map(fieldHTML).join('')}${st.info ? `<p class="cp-note cp-info">${st.info}</p>` : ''}</section>`).join('')}
       <div class="cp-nav cpl-nav">${backBtn()}<button class="btn cpl-save" data-act="cp-save">${saveLabel()}</button></div></div>`;
   }
@@ -284,16 +284,16 @@
       const isCh = challenge().id === act.id, hasG = act.steps.some(s => s.fields.some(f => f.type === 'guide')), base = (saved.length ? 15 : 30) * (isCh ? 2 : 1);
       const idx = VIS.findIndex(x => x.id === act.id), cta = hasDraft ? ['cp-continue', 'Pick up where I left off', 'cp-new', 'Start over'] : saved.length ? ['cp-edit', 'Edit my latest', 'cp-new', 'Make a new one'] : ['cp-begin', 'Begin', '', ''];
       return `<div class="cp-wrap cpl cpl-intro"><div class="cpl-hero ${act.tone || ''}">${PLAN_ART}<h2>${act.t}</h2><p>${BLURB[act.id] || act.intro}</p>
-          <div class="cpl-meta"><span>${ic('clock', 16, 1.8)}About ${act.mins} minutes</span><span>${ic('book', 16, 1.8)}Saved in your Notebook</span></div></div>
+          <div class="cpl-meta"><span>${ic('clock', 16, 1.8)}About ${act.mins} minutes</span><span>${ic('book', 16, 1.8)}Saved in your Journaling</span></div></div>
         <div class="cpd-act"><button class="btn" data-act="${cta[0]}">${cta[1]}</button>${cta[2] ? `<button class="btn ghost" data-act="${cta[2]}">${cta[3]}</button>` : ''}</div>
-        ${saved.length ? `<h3 class="cpl-h cpl-hh">Saved in your Notebook</h3><div class="cpl-ents">${saved.slice(0, 5).map(e => `<button class="cpl-ent" data-act="cp-entry" data-id="${e.id}"><span class="cpl-eic">${ic(act.ic, 20, 1.7)}</span><span class="cpl-et"><b>${fmtD(e.date)}</b><small>${esc(preview(act, e.a)) || 'Saved entry'}</small></span>${ic('chev', 16, 2.2)}</button>`).join('')}</div>` : ''}</div>`;
+        ${saved.length ? `<h3 class="cpl-h cpl-hh">Saved in your Journaling</h3><div class="cpl-ents">${saved.slice(0, 5).map(e => `<button class="cpl-ent" data-act="cp-entry" data-id="${e.id}"><span class="cpl-eic">${ic(act.ic, 20, 1.7)}</span><span class="cpl-et"><b>${fmtD(e.date)}</b><small>${esc(preview(act, e.a)) || 'Saved entry'}</small></span>${ic('chev', 16, 2.2)}</button>`).join('')}</div>` : ''}</div>`;
     }
     if (act.custom === 'plan') return planHTML();
     if (act.custom === 'page') return pageHTML(act);   // one-page layout for the craving plan
     const s = act.steps[i], last = i === act.steps.length - 1;
     return `<div class="cp-wrap"><div class="cp-seg" role="progressbar" aria-valuemin="1" aria-valuemax="${act.steps.length}" aria-valuenow="${i + 1}">${act.steps.map((_, n) => `<i class="${n < i ? 'done' : n === i ? 'on' : ''}"></i>`).join('')}</div>
       <small class="cp-eye">Step ${i + 1} of ${act.steps.length} · <span class="cp-cheer">${cheer(i, act.steps.length)}</span></small><h2>${s.t}</h2><p class="cp-sub">${s.d}</p>${s.fields.map(fieldHTML).join('')}${s.info ? `<p class="cp-note cp-info">${s.info}</p>` : ''}
-      <div class="cp-nav">${i > 0 ? `<button class="btn ghost" data-act="cp-back">Back</button>` : ''}<button class="btn" data-act="${last ? 'cp-save' : 'cp-next'}">${last ? (CP.editId ? 'Save changes' : 'Save to Notebook') : 'Continue'}</button></div>
+      <div class="cp-nav">${i > 0 ? `<button class="btn ghost" data-act="cp-back">Back</button>` : ''}<button class="btn" data-act="${last ? 'cp-save' : 'cp-next'}">${last ? (CP.editId ? 'Save changes' : 'Save to Journaling') : 'Continue'}</button></div>
       </div>`;
   }
   const preview = (act, a) => { const v = fieldsOf(act).filter(f => !f.def && f.type !== 'rng').map(f => a[f.k]).find(x => Array.isArray(x) ? x.length : (typeof x === 'string' && x.trim())); const t = Array.isArray(v) ? v.join(', ') : (v || ''); return t.length > 44 ? t.slice(0, 42) + '…' : t; };
@@ -321,7 +321,7 @@
   }
   const savedScreen = first => `<div class="cp-wrap cps-saved"><span class="cp-tick">${ic('check', 34, 2.8)}</span><h2>Saved to your Notebook</h2>
     <p class="cp-sub">${CP.reward ? 'Nice work. You can come back to change or repeat it any time.' : 'Your changes are saved.'}</p>${rewardHTML()}
-    <div class="cp-card"><div class="cp-ch"><span class="cp-chi">${ic(CP.act.ic, 20, 1.7)}</span><div><small class="cp-cs">Saved to Notebook</small><b>${CP.act.t}</b></div></div>${summary(CP.act, CP.a)}</div>
+    <div class="cp-card"><div class="cp-ch"><span class="cp-chi">${ic(CP.act.ic, 20, 1.7)}</span><div><small class="cp-cs">Saved to Journaling</small><b>${CP.act.t}</b></div></div>${summary(CP.act, CP.a)}</div>
     ${nextAct(CP.act.id) ? `<button class="btn" data-act="cp-nextact" data-id="${nextAct(CP.act.id).id}">Next: ${nextAct(CP.act.id).t}</button><button class="btn ghost" data-act="cp-done">Back to home</button>` : `<button class="btn" data-act="cp-done">Back to home</button>${CP.act.id === 'track' ? '<button class="btn ghost" data-act="cp-new">Add another entry</button>' : ''}`}<button class="btn ghost" data-act="cp-edit">Edit</button></div>`;
   function paint(html) { stopGuide(); const b = $('.cp-body', CP.layer); b.innerHTML = html; CP.layer.scrollTop = 0; b.scrollTop = 0; }
   const draft = () => { drafts()[CP.act.id] = { step: CP.step, a: CP.a, editId: CP.editId }; save(); };
@@ -416,7 +416,7 @@
     return `<div class="cp-wrap cpp">${SHOW_GAME_UI ? gameCard : ''}
       ${CP.tab === 'learn' && SHOW_TABS ? lessonListHTML() : `${SHOW_GAME_UI ? chalCard : ''}
       ${(() => { const dn = VIS.filter(a => entries(a.id).length).length, all = dn === VIS.length, curI = all ? VIS.length : dn;
-        if (all) return `<div class="cpd"><span class="cpd-ck">${ic('check', 30, 3)}</span><h2>You finished all ${VIS.length} steps</h2><p>Your work is saved in your Notebook. Tap any step to look at it or change it.</p></div>`;
+        if (all) return `<div class="cpd"><span class="cpd-ck">${ic('check', 30, 3)}</span><h2>You finished all ${VIS.length} steps</h2><p>Your work is saved in your Journaling. Tap any step to look at it or change it.</p></div>`;
         return `<div class="cpt2"><div class="cpt2-t"><b>${all ? 'All done' : 'Step ' + (curI + 1) + ' of ' + VIS.length}</b><span>${all ? 'Nice work' : dn + ' done'}</span></div><div class="cpt2-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${VIS.length}" aria-valuenow="${dn}"><i style="width:${dn / VIS.length * 100}%"></i></div></div>`; })()}
       <ul class="cps-steps">${VIS.map((a, idx) => { const n = entries(a.id).length, open = unlocked(a.id), cur = open && !n && VIS.slice(0, idx).every(v => entries(v.id).length > 0);
         return cur
@@ -427,7 +427,7 @@
   const repaintPicker = () => { if (CP.picker && CP.picker.isConnected) { const b = $('.cp-body', CP.picker), k = CP.picker.scrollTop; b.innerHTML = pickerHTML(); CP.picker.scrollTop = k; } };
 
   function openPicker() {
-    CP.picker = pushLayer(`${mdHead('Activities')}<div class="layer-body md-body cp-body"></div>`, 'md-layer cp-layer'); repaintPicker();
+    CP.picker = pushLayer(`${mdHead('Skill practice')}<div class="layer-body md-body cp-body"></div>`, 'md-layer cp-layer'); repaintPicker();
   }
   function openAct(act) {
     CP.lesson = null; CP.act = act; CP.a = blank(act); CP.step = 0; CP.editId = null; CP.intro = true; CP.guided = false; CP.reward = null;
@@ -502,7 +502,7 @@
     'cp-cancel-ask': () => {   // ask first, then cancel
       if ($('.cp-confirm')) return;
       const l = pushLayer(`<div class="sheet trig lo-sheet cp-confirm"><span class="grab"></span>
-        <h2>Cancel this activity?</h2>
+        <h2>Cancel this skill practice?</h2>
         <p class="trig-p">What you have entered on this page will not be saved.</p>
         <div class="lo-btns"><button class="btn ghost lo-cancel" data-act="close-layer">Keep going</button><button class="btn lo-yes" data-act="cp-cancel-yes">Yes, cancel</button></div></div>`, 'sheet-wrap');
       l.addEventListener('click', e => { if (e.target === l) popLayer(l); });

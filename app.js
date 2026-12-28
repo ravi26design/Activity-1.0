@@ -165,7 +165,7 @@ function earn(amt, label, score) {
   if (/^Activity/.test(label)) {   // weekly bonus: 6 activities within 7 days = $1.50
     const now = Date.now(), wk = S.txns.filter(x => /^Activity/.test(x.t) && now - new Date(x.d).getTime() < 7 * 864e5 + 864e5).length;
     const recentBonus = S.txns.some(x => x.t === 'Weekly bonus' && now - new Date(x.d).getTime() < 7 * 864e5 + 864e5);
-    if (wk >= 6 && !recentBonus) { S.bucks += 15; S.txns.unshift({ t: 'Weekly bonus', n: '6 activities this week', amt: 15, d: today() }); toast('Weekly bonus +' + usd(15)); }
+    if (wk >= 6 && !recentBonus) { S.bucks += 15; S.txns.unshift({ t: 'Weekly bonus', n: '6 skill practices this week', amt: 15, d: today() }); toast('Weekly bonus +' + usd(15)); }
   }
   S.txns = S.txns.slice(0, 60); save();
 }
@@ -279,14 +279,14 @@ function homeLine() {
 /* Today's loop: Survey → Score → Activity → Earn → Wallet → (next trigger) */
 function loopCard(rec) {
   const L = S.loop.date === today() ? S.loop : {};
-  const steps = [['Survey', !!L.survey, 'checkin'], ['Score', !!L.score, 'score'], ['Activity', !!L.activity, 'activity'], ['Earn', !!L.earned, 'wallet'], ['Rewards', !!L.wallet, 'wallet']];
+  const steps = [['Survey', !!L.survey, 'checkin'], ['Score', !!L.score, 'score'], ['Skill practice', !!L.activity, 'activity'], ['Earn', !!L.earned, 'wallet'], ['Rewards', !!L.wallet, 'wallet']];
   const cur = steps.findIndex(x => !x[1]);
   return `<div class="loop"><div class="eyebrow">Today’s loop</div><div class="loop-steps">${steps.map(([l, d, a], i) => `<button class="ls ${d ? 'done' : i === cur ? 'cur' : ''}" data-act="loop" data-s="${a}"><i>${d ? ic('check', 14, 3) : i + 1}</i><span>${l}</span></button>`).join('')}</div>
     <p class="loop-n">${ic('life', 15)}<span>Next reminder: <b>${nextTrigger()}</b></span></p></div>`;
 }
 function memoryCard() {
   const last = S.history[S.history.length - 1];
-  if (!last) return `<div class="mem-card"><div class="mem-h">${brandMark(30)}<b>Personalized for you</b></div><p class="mem-empty">After your first reflection, Rudra remembers your answers and picks activities that fit.</p></div>`;
+  if (!last) return `<div class="mem-card"><div class="mem-h">${brandMark(30)}<b>Personalized for you</b></div><p class="mem-empty">After your first reflection, Rudra remembers your answers and picks skill practice that fits.</p></div>`;
   const la = S.lastActivity ? (TOOLS.find(t => t.id === S.lastActivity) || {}).title : null, when = dateWord(last.date), r = REMIND[S.remind];
   const word = last.overall >= 75 ? 'Strong' : last.overall >= 55 ? 'Steady' : last.overall >= 40 ? 'Building' : 'Needs care';
   const tile = (tone, icon, label, value, sub, corner = '', bar = '') => `<div class="mem-t mt-${tone}"><div class="mt-top"><span class="s-ic tn-${tone}">${ic(icon, 20, 1.8)}</span>${corner}</div>
@@ -294,7 +294,7 @@ function memoryCard() {
   return `<div class="mem-card"><div class="mem-h">${brandMark(30)}<b>Rudra remembers</b><span class="mem-tag">For you</span></div>
     <div class="mem-grid">${tile('blue', 'pulse', 'Last reflection', `${last.overall}<i>/100</i>`, when, `<span class="mt-pill">${word}</span>`, `<div class="mt-bar"><i style="width:${last.overall}%"></i></div>`)}
       ${tile('amber', 'target', 'Focus area', focusArea(last), 'Lowest this time')}
-      ${tile('green', 'leaf', 'Last activity', la || 'Not yet', la ? 'Completed' : 'Pick one below', la ? `<span class="mt-ok">${ic('check', 13, 3)}</span>` : '')}
+      ${tile('green', 'leaf', 'Last skill practice', la || 'Not yet', la ? 'Completed' : 'Pick one below', la ? `<span class="mt-ok">${ic('check', 13, 3)}</span>` : '')}
       ${tile('slate', 'clock', 'Reminder', r.t, r.label.split(' · ')[0])}</div></div>`;
 }
 const dateLine = () => fmtD(new Date());
@@ -379,10 +379,10 @@ function renderWaitHome() {
   <h1 class="oh-hey"><span>Hi,</span> ${esc(S.name || 'friend')}</h1>
   <div class="wm-card"><svg class="wm-ill" viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="86" rx="82" ry="54" fill="#DCE8F6"/><ellipse cx="100" cy="86" rx="58" ry="38" fill="#DCE8F6" opacity=".7"/><g fill="#5B8FC0" opacity=".5"><circle cx="34" cy="40" r="3"/><circle cx="170" cy="34" r="2.5"/><circle cx="162" cy="118" r="3"/><circle cx="40" cy="112" r="2.2"/></g><rect x="46" y="34" width="108" height="92" rx="16" fill="#fff" stroke="#5B8FC0" stroke-width="3"/><path d="M46 62h108" stroke="#5B8FC0" stroke-width="3" fill="none"/><path d="M74 26v16M126 26v16" stroke="#5B8FC0" stroke-width="3" stroke-linecap="round"/><g fill="#5B8FC0" opacity=".4"><circle cx="72" cy="84" r="5"/><circle cx="100" cy="84" r="5"/><circle cx="128" cy="84" r="5"/><circle cx="72" cy="106" r="5"/></g><circle cx="100" cy="106" r="7" fill="#5B8FC0"/></svg>
     <h2>You’re all set</h2>
-    <p>Your daily check-in and activity begin on Monday. Nothing to do until then.</p>
+    <p>Your daily check-in and skill practice begin on Monday. Nothing to do until then.</p>
     <div class="wm-wk">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l, k) => { const dt = new Date(S.firstMonday + 'T12:00:00'); dt.setDate(dt.getDate() + k); return `<span class="${k === 0 ? 'on' : ''}"><small>${l}</small><i>${dt.getDate()}</i></span>`; }).join('')}</div>
     <div class="wm-cap">Starts ${MON_FMT(S.firstMonday)}</div>
-    <div class="wm-earn"><span>Reflection <b>+${usd(10)}</b></span><i></i><span>Activity <b>+${usd(20)}</b></span></div></div>
+    <div class="wm-earn"><span>Reflection <b>+${usd(10)}</b></span><i></i><span>Skill practice <b>+${usd(20)}</b></span></div></div>
   <button class="wm-demo" data-act="wm-start">Demo: start my first day now</button>`;
 }
 function renderHome() {
@@ -397,7 +397,7 @@ function renderHome() {
   <h1 class="oh-hey"><span>Hi,</span> ${esc(S.name || 'friend')}</h1><p class="oh-sub">Take a breath - one small step today.</p>
   ${homeScoreCard(last)}
   ${homeNextCard(last)}
-  ${last ? `<button class="oh-pastlink" data-act="past-acts">View past activities ${ic('next', 16, 2.2)}</button>` : ''}
+  ${last ? `<button class="oh-pastlink" data-act="past-acts">View past skill practice ${ic('next', 16, 2.2)}</button>` : ''}
 `;
   if (last) $$('.oh-top, .oh-pastlink, .oh-score:not(.oh-next)', v).forEach(e => { e.inert = true; });   // with the activity card showing, it is the only thing to tap on Home
   setTimeout(() => { const n = $('#rh-needle'); if (n) n.style.transform = `rotate(${-90 + 180 * clamp(((last && checkedInToday()) ? last.overall : 0) / 100, 0, 1)}deg)`; }, 120);
@@ -409,7 +409,7 @@ function weekRow() {
   for (let i = 6; i >= 0; i--) { const d = daysAgo(i), done = S.history.some(h => h.date === d) || (i === 0 && checkedInToday()); days.push({ d, done, now: i === 0, l: ['S', 'M', 'T', 'W', 'T', 'F', 'S'][new Date(d + 'T12:00:00').getDay()] }); }
   return `<div class="week">${days.map(x => `<div class="wd ${x.done ? 'done' : ''} ${x.now ? 'now' : ''}"><i>${x.done ? ic('check', 14, 3) : ''}</i><span>${x.l}</span></div>`).join('')}</div>`;
 }
-const DAY_TITLE = { 1: 'First experience', 14: 'Rudra remembers you', 30: 'Score in context', 60: 'Fresh activities', 90: 'Level III unlocked' };
+const DAY_TITLE = { 1: 'First experience', 14: 'Rudra remembers you', 30: 'Score in context', 60: 'Fresh skill practice', 90: 'Level III unlocked' };
 const DAY_NOTE = {
   1: 'Day 1 - the full loop with helper text on each step. Nothing to remember yet.',
   14: 'Day 14 - Rudra remembers: questions show your last answers and focus area.',
@@ -457,9 +457,9 @@ function nextStepHTML(rec) {
   return `<div class="nextstep" style="--ns:${rec.pc}">
     <div class="ns-top"><span class="eyebrow">Your next step</span>${lvl > 1 ? `<span class="lvl">LEVEL ${ROMAN[lvl]}${lvl === 3 ? ' · UNLOCKED' : ''}</span>` : ''}</div>
     <div class="ns-main"><span class="chip-i ${TCHIP[rec.id]}">${ic(rec.ic, 22)}</span><div><b>${rec.title}</b><small>Suggested for you</small></div></div>
-    ${CI.first ? `<div class="ns-earn"><span><b>+${usd(e.base)}</b>reflection</span><span><b>+${usd(e.act)}</b>activity</span><span><b>+${usd(e.st)}</b>streak</span></div>` : `<p class="ns-done">You’ve already earned today’s reward - extra activities are still good for you.</p>`}
+    ${CI.first ? `<div class="ns-earn"><span><b>+${usd(e.base)}</b>reflection</span><span><b>+${usd(e.act)}</b>skill practice</span><span><b>+${usd(e.st)}</b>streak</span></div>` : `<p class="ns-done">You’ve already earned today’s reward - extra skill practice is still good for you.</p>`}
     <button class="btn" data-act="ci-activity">Start ${rec.title}</button>
-  </div><button class="btn ghost" data-act="ci-skip-act">Skip activity${CI.first ? ` · collect +${usd(e.base + e.st)}` : ''}</button>`;
+  </div><button class="btn ghost" data-act="ci-skip-act">Skip skill practice${CI.first ? ` · collect +${usd(e.base + e.st)}` : ''}</button>`;
 }
 
 let CI = null;
@@ -537,7 +537,7 @@ function finishCheckinReward(didActivity) {
   root.innerHTML = `<div class="layer-body reward-screen">
     ${coinStack(130)}
     <div class="eyebrow" style="margin-top:6px">Score ${score} · today’s earnings</div><div class="big-amt">+${usd(e.total)}</div><div class="eyebrow">Added to your wallet</div>
-    <div class="break"><div><span>Today’s score</span><span>${score}</span></div><div><span>Daily Reflection</span><span>+${usd(e.base)}</span></div><div><span>Activity${e.act ? ` · Level ${ROMAN[lvl]}` : ''}</span><span>${e.act ? '+' + usd(e.act) : '-'}</span></div><div><span>Streak bonus (${S.streak} day${S.streak === 1 ? '' : 's'})</span><span>+${usd(e.st)}</span></div><div><span>Wallet balance</span><span style="color:var(--purple)">${usd(S.bucks)}</span></div></div>
+    <div class="break"><div><span>Today’s score</span><span>${score}</span></div><div><span>Daily Reflection</span><span>+${usd(e.base)}</span></div><div><span>Skill practice${e.act ? ` · Level ${ROMAN[lvl]}` : ''}</span><span>${e.act ? '+' + usd(e.act) : '-'}</span></div><div><span>Streak bonus (${S.streak} day${S.streak === 1 ? '' : 's'})</span><span>+${usd(e.st)}</span></div><div><span>Wallet balance</span><span style="color:var(--purple)">${usd(S.bucks)}</span></div></div>
     <div style="width:100%;text-align:left;margin-bottom:6px;font-size:12px" class="muted">${nr.at - S.bucks > 0 ? `${usd(nr.at - S.bucks)} to “${nr.t}” - ${nr.d}` : `Unlocked: ${nr.t}`}</div><div class="prog"><i style="width:0" data-w="${prog}"></i></div>
     <div class="next-trig">${ic('life', 18)}<div><b>Next reminder</b><small>${nextTrigger()}</small></div></div>
     <div style="flex:1;min-height:14px"></div><button class="btn" data-act="ci-wallet">View wallet</button><button class="btn ghost" data-act="ci-end">Back to today</button></div>`;
