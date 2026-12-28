@@ -1086,3 +1086,14 @@ html[data-opt="3"] #v-home .oh-score:not(.oh-next) .rr-score{padding:18px 16px 1
 html[data-opt="3"] #v-home .rr-arc{width:200px!important;max-width:200px;margin:2px auto 6px!important}
 html[data-opt="3"] #v-home .rr-side{padding-top:12px!important}
 html[data-opt="3"] #v-home .oh-next{margin-top:14px}
+
+/* Option 3 wizard: white card, circles centred over labels, progress line */
+html[data-opt="3"] .cp-layer .cpt{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:0!important;margin:8px 16px 18px!important;padding:14px 6px 12px!important;background:#fff!important;border:1.5px solid #D3E0F0!important;border-radius:22px!important;box-shadow:0 8px 22px rgba(62,99,147,.12)!important;position:relative}
+html[data-opt="3"] .cp-layer .cpt::before{left:16.66%!important;right:16.66%!important;top:29px!important;height:3px!important;border-radius:3px;background:#DCE5F0!important;z-index:0}
+html[data-opt="3"] .cp-layer .cpt-s{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;padding:0!important;margin:0!important;width:auto!important;background:none!important;border:0!important;box-shadow:none!important;text-align:center!important;z-index:1}
+html[data-opt="3"] .cp-layer .cpt-s i{margin:0 auto!important;flex:0 0 32px!important;border-width:2px!important}
+html[data-opt="3"] .cp-layer .cpt-s b{margin:0!important;padding:0!important;text-align:center!important;width:100%;font:600 12.5px/1.2 'Manrope',system-ui,sans-serif!important;color:#8593A3!important;letter-spacing:0}
+html[data-opt="3"] .cp-layer .cpt-s.cur b{color:#2B4C78!important;font-weight:800!important}
+html[data-opt="3"] .cp-layer .cpt-s.done b{color:#2E9E62!important}
+html[data-opt="3"] .cp-layer .cpt-s.cur i{box-shadow:0 0 0 5px rgba(62,99,147,.16)!important}
+html[data-opt="3"] .cp-layer .cpt{margin:8px 0 16px!important;width:auto!important;box-sizing:border-box}
