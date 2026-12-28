@@ -816,3 +816,43 @@ ol.cp-ls li{margin:0 0 10px}
 .nav .nav-help{margin-top:-40px!important}
 /* more breathing room under the tab labels */
 #phone .nav,.nav{height:72px!important;padding:4px 6px 18px!important}
+
+/* ===== design option switcher ===== */
+.opt-bar{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99999;display:flex;gap:4px;padding:4px;background:#fff;border:1px solid #DDE3EA;border-radius:999px;box-shadow:0 4px 16px rgba(40,50,70,.12)}
+.opt-bar button{border:0;background:transparent;font:600 13.5px/1 'Manrope',system-ui,sans-serif;color:#5B6675;padding:9px 16px;border-radius:999px;cursor:pointer}
+.opt-bar button[aria-selected=true]{background:#3E6393;color:#fff}
+@media (max-width:480px){.opt-bar{top:6px;opacity:.94}.opt-bar button{padding:7px 12px;font-size:12px}}
+
+/* ===== OPTION 2: soft segmented tabs, airy flat sections ===== */
+html[data-opt="2"] .cp-layer .cpt{background:#E8EDF3;padding:4px;border-radius:14px;gap:2px;margin:4px 0 18px}
+html[data-opt="2"] .cp-layer .cpt-s{border-radius:11px;padding:10px 4px!important;align-items:center;text-align:center}
+html[data-opt="2"] .cp-layer .cpt-s i{display:none!important}
+html[data-opt="2"] .cp-layer .cpt-s b{font-size:13px;font-weight:600;color:#6A7684}
+html[data-opt="2"] .cp-layer .cpt-s.cur{background:#fff;box-shadow:0 1px 4px rgba(40,50,70,.14)}
+html[data-opt="2"] .cp-layer .cpt-s.cur b{color:#26313B}
+html[data-opt="2"] .cp-layer .cpt-s.done b{color:#2E9E62}
+html[data-opt="2"] .cp-layer .cpl-hero{background:transparent!important;border:0;padding:6px 4px 4px;border-radius:0;margin-bottom:8px}
+html[data-opt="2"] .cp-layer .cpl-hero .cpl-art,html[data-opt="2"] .cp-layer .cpl-hero svg.cpl-art{display:none!important}
+html[data-opt="2"] .cp-layer .cpl-hero h2,html[data-opt="2"] .cp-layer .cpl-hero p{max-width:100%}
+html[data-opt="2"] .cp-layer .cpl-sec{background:transparent;border:0;border-top:1px solid #E3E8EE;border-radius:0;box-shadow:none;padding:18px 2px 6px;margin:0 0 6px}
+html[data-opt="2"] .cp-layer .cpl-n{background:transparent!important;color:#5A88BA;font-weight:800;font-size:15px;width:auto;min-width:18px}
+html[data-opt="2"] .cp-layer .cpl-s{border-top-color:#EEF1F5}
+html[data-opt="2"] .cp-layer .cp-nav .btn{border-radius:14px!important}
+
+/* ===== OPTION 3: numbered stepper, bold blue hero, dark CTA ===== */
+html[data-opt="3"] .cp-layer .cpt{counter-reset:st;position:relative;gap:0;margin:6px 0 20px}
+html[data-opt="3"] .cp-layer .cpt::before{content:"";position:absolute;left:16.6%;right:16.6%;top:15px;height:2px;background:#D5DCE5}
+html[data-opt="3"] .cp-layer .cpt-s{counter-increment:st;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;text-align:center}
+html[data-opt="3"] .cp-layer .cpt-s i{display:flex!important;align-items:center;justify-content:center;flex:0 0 32px!important;width:32px!important;min-width:32px!important;height:32px!important;border-radius:50%!important;background:#fff!important;border:2px solid #CBD5E1;color:#7A8796;font:700 14px/1 'Manrope',system-ui,sans-serif;font-style:normal}
+html[data-opt="3"] .cp-layer .cpt-s i::after{content:counter(st)}
+html[data-opt="3"] .cp-layer .cpt-s.cur i{background:#3E6393!important;border-color:#3E6393;color:#fff;box-shadow:0 0 0 4px rgba(62,99,147,.18)}
+html[data-opt="3"] .cp-layer .cpt-s.done i{background:#2E9E62!important;border-color:#2E9E62;color:#fff}
+html[data-opt="3"] .cp-layer .cpt-s.done i::after{content:"\2713"}
+html[data-opt="3"] .cp-layer .cpl-hero{background:linear-gradient(135deg,#3E6393 0%,#4F7BB0 100%)!important;border:0;box-shadow:0 8px 22px rgba(62,99,147,.28)}
+html[data-opt="3"] .cp-layer .cpl-hero,html[data-opt="3"] .cp-layer .cpl-hero *{color:#fff!important}
+html[data-opt="3"] .cp-layer .cpl-hero p{opacity:.92}
+html[data-opt="3"] .cp-layer .cpl-hero .cpl-art,html[data-opt="3"] .cp-layer .cpl-hero svg{opacity:.22}
+html[data-opt="3"] .cp-layer .cpl-sec{border:0;border-left:4px solid #5A88BA;border-radius:8px 22px 22px 8px}
+html[data-opt="3"] .cp-layer .cpl-n{background:#3E6393!important;color:#fff!important}
+html[data-opt="3"] .cp-layer .cpl-ck{border-radius:8px!important}
+html[data-opt="3"] .cp-layer .cp-nav .btn:not(.ghost){background:#26313B!important;border-color:#26313B!important;color:#fff!important}
