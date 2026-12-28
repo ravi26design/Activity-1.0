@@ -856,3 +856,22 @@ html[data-opt="3"] .cp-layer .cpl-sec{border:0;border-left:4px solid #5A88BA;bor
 html[data-opt="3"] .cp-layer .cpl-n{background:#3E6393!important;color:#fff!important}
 html[data-opt="3"] .cp-layer .cpl-ck{border-radius:8px!important}
 html[data-opt="3"] .cp-layer .cp-nav .btn:not(.ghost){background:#26313B!important;border-color:#26313B!important;color:#fff!important}
+
+/* ===== options 2 & 3 applied to the whole flow: Home card, reading page, topic sheet, saved screen ===== */
+/* OPTION 2 */
+html[data-opt="2"] .cpi-layer .cpi-card{background:transparent!important;border:0!important;border-bottom:1px solid #E6EAF0!important;border-radius:0!important;box-shadow:none!important;padding-left:2px;padding-right:2px}
+html[data-opt="2"] .cpi-layer .cpi-card:last-child{border-bottom:0!important}
+html[data-opt="2"] .cpi-layer .cpi-list{background:transparent;gap:0}
+html[data-opt="2"] .cpi-layer .cpi-hero h2{font-size:26px}
+html[data-opt="2"] .cpi-layer .cpi-cta .btn,html[data-opt="2"] .cps-foot .btn,html[data-opt="2"] .cpd .btn{border-radius:14px!important}
+html[data-opt="2"] #v-home .oh-next .rr-next{box-shadow:none!important;background:#fff!important;border:1px solid #E1E7EE!important;border-radius:18px!important}
+/* OPTION 3 */
+html[data-opt="3"] .cpi-layer .cpi-hero h2{color:#3E6393}
+html[data-opt="3"] .cpi-layer .cpi-card{border:0!important;border-left:4px solid #5A88BA!important;border-radius:8px 18px 18px 8px!important;box-shadow:0 3px 10px rgba(40,50,70,.07)!important}
+html[data-opt="3"] .cpi-layer .cpi-num{border-radius:50%!important;background:#3E6393!important;color:#fff!important}
+html[data-opt="3"] .cpi-layer .cpi-num svg{color:#fff}
+html[data-opt="3"] .cpi-layer .cpi-cta .btn,html[data-opt="3"] .cps-foot .btn:not(.ok),html[data-opt="3"] .cpd .btn:not(.ghost){background:#26313B!important;border-color:#26313B!important;color:#fff!important}
+html[data-opt="3"] #v-home .oh-next .rr-next{background:linear-gradient(135deg,#3E6393 0%,#4F7BB0 100%)!important;border:0!important;box-shadow:0 8px 22px rgba(62,99,147,.28)!important}
+html[data-opt="3"] #v-home .oh-next .rr-next h2,html[data-opt="3"] #v-home .oh-next .rr-next p,html[data-opt="3"] #v-home .oh-next .rr-next .rr-why{color:#fff!important}
+html[data-opt="3"] #v-home .oh-next .rr-next .btn{background:#fff!important;color:#3E6393!important;border-color:#fff!important}
+html[data-opt="3"] #v-home .oh-next .rr-nic{background:rgba(255,255,255,.2)!important;color:#fff!important}
