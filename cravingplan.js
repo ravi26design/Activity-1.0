@@ -404,9 +404,10 @@
   const isFinalOpt = () => document.documentElement.dataset.opt === '4';
   const finalBody = l => { if (!isFinalOpt() || l.blocks.length < 2) return l.blocks.map(blockHTML).join(''); return blockHTML(l.blocks[0]) + `<div class="cps-rest" hidden>${l.blocks.slice(1).map(blockHTML).join('')}</div><button type="button" class="cps-more" data-act="cp-more">Read more</button>`; };
   const TICK = '<svg class="cps-tick" viewBox="0 0 28 28" width="26" height="26"><circle class="cps-tc" cx="14" cy="14" r="11" fill="none" stroke="#fff" stroke-width="2.4"/><path class="cps-tp" d="M8.5 14.5l3.8 3.8 7.2-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const LPHOTO = { m1: 'onb-3.jpg', m2: 'onb-2.jpg', m3: 'onb-4.jpg', m4: 'onb-1.jpg', m5: 'onb-7.jpg' };
   function openLessonPage(l) {   // lesson opens as a full page with a back arrow
     const dn = !!INTRO.opened[l.id], fin = isFinalOpt();
-    const lay = pushLayer(`${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpp"><h1 class="cpp-t">${l.t}</h1>${dn ? `<span class="cps-done">${ic('check', 13, 3.2)}Done</span>` : ''}${fin ? finalBody(l) : l.blocks.map(blockHTML).join('')}</div></div><div class="cpp-foot">${dn ? `<button class="btn ok seen" data-act="cp-lgot" data-id="${l.id}">${TICK}<span>${fin ? 'Marked as completed' : 'Marked as done'}</span></button>` : `<button class="btn" data-act="cp-lgot" data-id="${l.id}">${fin ? 'Mark as completed' : 'Got it'}</button>`}</div>`, 'md-layer cp-layer cpi-layer cpp-layer');
+    const lay = pushLayer(`${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpp"><div class="cpp-img"><img src="assets/${LPHOTO[l.id] || 'onb-1.jpg'}" alt="" loading="eager"></div><h1 class="cpp-t">${l.t}</h1>${dn ? `<span class="cps-done">${ic('check', 13, 3.2)}Done</span>` : ''}${fin ? finalBody(l) : l.blocks.map(blockHTML).join('')}</div></div><div class="cpp-foot">${dn ? `<button class="btn ok seen" data-act="cp-lgot" data-id="${l.id}">${TICK}<span>${fin ? 'Marked as completed' : 'Marked as done'}</span></button>` : `<button class="btn" data-act="cp-lgot" data-id="${l.id}">${fin ? 'Mark as completed' : 'Got it'}</button>`}</div>`, 'md-layer cp-layer cpi-layer cpp-layer');
     return lay;
   }
   function openTopic(l) {
