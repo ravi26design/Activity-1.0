@@ -548,7 +548,7 @@
 
   Object.assign(ACT, {
     'cp-start': () => { const tb = document.documentElement.dataset.tab; if (tb === 's') return window.CP_SKILLS(); if (tb === 'j') return window.CP_JOURNAL(); freshRun(); openIntro(); },
-    'fpr-go': el => { const l = layerOf(el); if (l) popLayer(l); if (document.documentElement.dataset.tab === 'c') { const a = ACTS.find(x => x.id === 'craving-plan'); return setTimeout(() => startAct(a), 250); } setTimeout(openIntro, 250); },      // the result screen and the "one more step" sheet open the same cravings flow
+    'fpr-go': el => { const l = layerOf(el); if (l) popLayer(l); if (document.documentElement.dataset.tab === 'c') { const l = window.CP_SKILL_PAGE('square-breathing'); if (l) return setTimeout(() => openLessonPage(l), 250); } setTimeout(openIntro, 250); },      // the result screen and the "one more step" sheet open the same cravings flow
     'focus-open': () => { const tb = document.documentElement.dataset.tab; if (tb === 's') return window.CP_SKILLS(); if (tb === 'j') return window.CP_JOURNAL(); freshRun(); openIntro(); },
     'cp-media': el => { const al = el.closest('.cpp-audio'); if (al && el.dataset.k === 'audio') { al._pl && al._pl.toggle(); return; } if (el.dataset.id) return openMedia(el.dataset.k, el.dataset.id); toast(el.dataset.k === 'audio' ? 'Audio version coming soon' : 'Video version coming soon'); },
     'cpm-toggle': el => { const l = el.closest('.layer'); l && l._pl && l._pl.toggle(); },
