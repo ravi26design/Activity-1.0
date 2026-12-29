@@ -1379,3 +1379,4 @@ html[data-opt="4"] .cpf-art.ph{height:150px}
 .cpj-pick .cpj-mb{background:var(--bg)!important;color:var(--fg)!important;border:2px solid transparent;opacity:.78;transform:scale(.97)}
 .cpj-pick .cpj-mb span{color:var(--fg)}
 .cpj-pick .cpj-mb.on{opacity:1;transform:scale(1.04);border-color:var(--fg);box-shadow:0 6px 14px rgba(30,40,60,.16)}
+.cpj-n{display:none!important}
