@@ -1171,3 +1171,4 @@ html[data-opt="4"] .cpf .cpv-title{margin:2px 0 12px!important}
 html[data-opt="4"] .cpf .cpv-h{margin:0 0 10px!important}
 html[data-opt="4"] .cpf-art{height:128px}
 html[data-opt="4"] .cpf-card{margin-bottom:20px}
+.cps-more{display:block;margin:6px 0 4px;padding:8px 0;border:0;background:none;color:#3B6794;font:700 16px/1 'Inter','Manrope',system-ui,sans-serif;cursor:pointer}
