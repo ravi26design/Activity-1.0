@@ -1270,3 +1270,16 @@ html[data-opt="4"] .cpf-art.ph{height:150px}
 .cpm-text{padding-bottom:24px}
 .cpm-audio .fin-head{position:sticky;top:0;z-index:8;background:#F4F6FA!important}
 .cpm-video .cpm-vid .cpm-badge{top:62px;left:auto;right:14px}
+/* audio = the lesson page itself, read aloud */
+.cpp-audio .cpm-text{display:none}
+.cpp .cpm-s{color:#2A313A}
+.cpp-audio .cpm-s{color:#9AA3AE}
+.cpp-audio .cpm-s.past{color:#2A313A}
+.cpp-audio .cpm-s.cur{color:#15181D;background:#DCE8F7;padding:2px 3px;margin:0 -3px}
+.cpp-audio .cpm-foot{z-index:9}
+/* lesson page: audio + video icons, top right */
+.cpp-layer .fin-head{display:flex;align-items:center;justify-content:space-between}
+.cpp-tools{display:flex;gap:10px;margin-left:auto;position:relative;z-index:4}
+.cpp-tb{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#2F5F94;box-shadow:0 3px 12px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.cpp-tb.on{background:#3B6794;color:#fff}
+.cpp-tb svg{width:22px;height:22px}

@@ -430,7 +430,8 @@
     };
   }
   function openMedia(kind, id) {
-    const l = lessonOf(id); if (!l) return; const segs = segsOf(l), isA = kind === 'audio', photo = LPHOTO[l.id] || 'onb-1.jpg';
+    const l = lessonOf(id); if (!l) return; if (kind === 'audio') return openLessonPage(l, true);
+    const segs = segsOf(l), isA = false, photo = LPHOTO[l.id] || 'onb-1.jpg';
     const ctl = `<div class="cpm-ctl"><button type="button" class="cpm-pp" data-act="cpm-toggle" aria-label="Play or pause">${I_PLAY}</button><div class="cpm-bar"><i></i></div><span class="cpm-n">1 / ${segs.length}</span></div>`;
     const tx = `<div class="cpm-text">${segs.map((t, k) => `<span class="cpm-s" data-act="cpm-seek" data-i="${k}">${esc(t)} </span>`).join('')}</div>`;
     const html = isA
@@ -447,11 +448,29 @@
     setTimeout(() => pl.play(), 450);
     return lay;
   }
-  function openLessonPage(l) {   // lesson opens as a full page with a back arrow
+  function audioBody(l) {   // same text as the lesson page, every sentence wrapped so it can be highlighted while it is read
+    let n = 0; const sp = t => `<span class="cpm-s" data-act="cpm-seek" data-i="${n++}">${esc(t)} </span>`;
+    return l.blocks.map(b => b[0] === 'h' ? `<h3 class="cp-h3">${sp(plain(b[1]))}</h3>` : (b[0] === 'ul' || b[0] === 'ol') ? `<${b[0]} class="cp-ls">${b[1].map(x => `<li>${sp(plain(x))}</li>`).join('')}</${b[0]}>` : `<p class="cp-lp">${plain(b[1]).split(/(?<=[.!?])\s+/).filter(Boolean).map(sp).join('')}</p>`).join('');
+  }
+  function openLessonPage(l, audio) {   // lesson opens as a full page with a back arrow (audio = the same page, read aloud)
     const dn = !!INTRO.opened[l.id], fin = isFinalOpt();
     const btn = dn ? `<button class="btn ok seen" data-act="cp-lgot" data-id="${l.id}">${TICK}<span>${fin ? 'Marked as completed' : 'Marked as done'}</span></button>` : `<button class="btn" data-act="cp-lgot" data-id="${l.id}">${fin ? 'Mark as completed' : 'Got it'}</button>`;
     const extra = `<div class="cpp-end">${btn}</div>`, showNow = dn;   // Final: the button appears at the end of the text once Read more is opened
-    const lay = pushLayer(`<div class="cpp-img"><img src="assets/${LPHOTO[l.id] || 'onb-1.jpg'}" alt="" loading="eager"></div>${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpp"><h1 class="cpp-t">${l.t}</h1>${dn ? `<span class="cps-done">${ic('check', 13, 3.2)}Done</span>` : ''}${fin ? (showNow && l.blocks.length > 1 ? l.blocks.map(blockHTML).join('') + extra : finalBody(l, extra)) : l.blocks.map(blockHTML).join('')}</div></div>${fin ? '' : `<div class="cpp-foot">${btn}</div>`}`, 'md-layer cp-layer cpi-layer cpp-layer' + (fin ? ' cpp-fin' : ''));
+    const segs = audio ? segsOf(l) : null;
+    const ctl = audio ? `<div class="cpm-foot"><div class="cpm-ctl"><button type="button" class="cpm-pp" data-act="cpm-toggle" aria-label="Play or pause">${I_PLAY}</button><div class="cpm-bar"><i></i></div><span class="cpm-n">1 / ${segs.length}</span></div></div>` : '';
+    const body = audio ? audioBody(l) + extra : (fin ? (showNow && l.blocks.length > 1 ? l.blocks.map(blockHTML).join('') + extra : finalBody(l, extra)) : l.blocks.map(blockHTML).join(''));
+    const lay = pushLayer(`<div class="cpp-img"><img src="assets/${LPHOTO[l.id] || 'onb-1.jpg'}" alt="" loading="eager"></div>${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpp"><h1 class="cpp-t">${l.t}</h1>${dn ? `<span class="cps-done">${ic('check', 13, 3.2)}Done</span>` : ''}${body}</div></div>${audio ? ctl : (fin ? '' : `<div class="cpp-foot">${btn}</div>`)}`, 'md-layer cp-layer cpi-layer cpp-layer' + (fin || audio ? ' cpp-fin' : '') + (audio ? ' cpp-audio' : ''));
+    const tsp = $('.md-sp', lay); if (tsp) tsp.outerHTML = `<span class="cpp-tools"><button type="button" class="cpp-tb${audio ? ' on' : ''}" data-act="cp-media" data-k="audio" data-id="${l.id}" aria-label="Listen">${SVG(I_HEAD)}</button><button type="button" class="cpp-tb" data-act="cp-media" data-k="video" data-id="${l.id}" aria-label="Watch">${SVG(I_VID)}</button></span>`;
+    if (audio) {
+      const pp = $('.cpm-pp', lay), bar = $('.cpm-bar i', lay), nn = $('.cpm-n', lay), spans = $$('.cpm-s', lay);
+      const pl = lay._pl = makePlayer(segs, {
+        state: on => { pp.innerHTML = on ? I_PAUSE : I_PLAY; },
+        seg: (k, n) => { spans.forEach((x, j) => { x.classList.toggle('cur', j === k); x.classList.toggle('past', j < k); }); bar.style.width = ((k + 1) / n * 100) + '%'; nn.textContent = (k + 1) + ' / ' + n; const c = spans[k]; if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); },
+        done: () => { pp.innerHTML = I_REPLAY; }
+      });
+      const watch = setInterval(() => { if (!lay.isConnected) { pl.destroy(); clearInterval(watch); } }, 400);
+      setTimeout(() => pl.play(), 450);
+    }
     return lay;
   }
   function openTopic(l) {
@@ -531,7 +550,7 @@
     'cp-start': () => { freshRun(); openIntro(); },
     'fpr-go': el => { const l = layerOf(el); if (l) popLayer(l); setTimeout(openIntro, 250); },      // the result screen and the "one more step" sheet open the same cravings flow
     'focus-open': () => { freshRun(); openIntro(); },
-    'cp-media': el => { if (el.dataset.id) return openMedia(el.dataset.k, el.dataset.id); toast(el.dataset.k === 'audio' ? 'Audio version coming soon' : 'Video version coming soon'); },
+    'cp-media': el => { const al = el.closest('.cpp-audio'); if (al && el.dataset.k === 'audio') { al._pl && al._pl.toggle(); return; } if (el.dataset.id) return openMedia(el.dataset.k, el.dataset.id); toast(el.dataset.k === 'audio' ? 'Audio version coming soon' : 'Video version coming soon'); },
     'cpm-toggle': el => { const l = el.closest('.layer'); l && l._pl && l._pl.toggle(); },
     'cpm-seek': el => { const l = el.closest('.layer'); l && l._pl && l._pl.seek(+el.dataset.i); },
     'cp-itopic': el => {
