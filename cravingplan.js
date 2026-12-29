@@ -676,6 +676,16 @@
       track();
     }, 1000));
   })();
+  /* Skills Final / Journaling Final tabs: jump straight to those screens */
+  window.CP_SKILLS = () => { try { const nx = VIS.find(a => unlocked(a.id) && !entries(a.id).length); startAct(nx || VIS[0]); } catch (e) { } };
+  function journalHTML() {
+    const list = nb().slice().reverse(), demo = [['craving-plan', 'Walk and call a friend'], ['triggers', 'Stress after work'], ['track', 'Felt a craving at 5pm, it passed']];
+    const row = (t, d, sub, id) => { const a = actOf(t) || VIS[0]; return `<button type="button" class="cpj-row" ${id ? `data-act="cpj-open" data-id="${id}"` : 'tabindex="-1"'}><span class="cpj-ic">${ic(a.ic, 22, 1.8)}</span><span class="cpj-t"><b>${esc(a.t)}</b><small>${esc(sub)}</small><em>${d}</em></span>${ic('chev', 16, 2.2)}</button>`; };
+    const rows = list.length ? list.map(e => { const a = actOf(e.type); return row(e.type, fmtD(e.date), a ? (preview(a, e.a) || 'Saved entry') : 'Saved entry', e.id); }).join('') : demo.map((d, n) => row(d[0], fmtD(new Date(Date.now() - (n + 1) * 864e5).toISOString().slice(0, 10)), d[1], '')).join('');
+    return `${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpj"><h1 class="cpp-t">Journaling</h1><p class="cpj-sub">Everything you save from your skill practice lives here.</p>${list.length ? '' : '<div class="cpj-note">Example entries. Yours will show here after you save a skill practice.</div>'}<div class="cpj-list">${rows}</div></div></div>`;
+  }
+  window.CP_JOURNAL = () => { try { pushLayer(journalHTML(), 'md-layer cp-layer cpj-layer'); } catch (e) { } };
+  Object.assign(ACT, { 'cpj-open': el => { const e = nb().find(x => x.id === el.dataset.id), a = e && actOf(e.type); if (a) { openAct(a); load(e); } } });
   window.focusKey = () => 'cravings';   // today's activity is always Managing Cravings
   window.CP_ACTIVITIES = ACTS;
 })();

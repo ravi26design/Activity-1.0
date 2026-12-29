@@ -16,11 +16,15 @@ window.addEventListener('DOMContentLoaded', function () { try { ['me-logout', 'm
   var cur='1'; try{cur=localStorage.getItem(KEY)||'1'}catch(e){}
   d.setAttribute('data-opt',cur);
   var bar=document.createElement('div'); bar.className='opt-bar'; bar.setAttribute('role','tablist');
-  bar.innerHTML=[1,2,3,4].map(function(n){return '<button type="button" role="tab" data-o="'+n+'">'+(n===4?'Final':'Option '+n)+'</button>'}).join('');
-  function paint(){ var c=d.getAttribute('data-opt'); [].forEach.call(bar.children,function(b){b.setAttribute('aria-selected',b.dataset.o===c)}) }
-  bar.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return; d.setAttribute('data-opt',b.dataset.o); try{localStorage.setItem(KEY,b.dataset.o)}catch(x){} paint(); theme();
+  var TABS=[['1','Option 1','1'],['2','Option 2','2'],['3','Option 3','3'],['l','Lesson Final','4'],['s','Skills Final','4'],['j','Journaling Final','4']];
+  var curTab='l'; try{curTab=localStorage.getItem(KEY+'_tab')||'l'}catch(e){}
+  if(cur!=='4') curTab=cur; d.setAttribute('data-tab',curTab);
+  bar.innerHTML=TABS.map(function(t){return '<button type="button" role="tab" data-o="'+t[2]+'" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('');
+  function paint(){ var c=d.getAttribute('data-tab'); [].forEach.call(bar.children,function(b){b.setAttribute('aria-selected',b.dataset.t===c)}) }
+  bar.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return; d.setAttribute('data-opt',b.dataset.o); d.setAttribute('data-tab',b.dataset.t); try{localStorage.setItem(KEY,b.dataset.o); localStorage.setItem(KEY+'_tab',b.dataset.t)}catch(x){} paint(); theme();
     /* every option starts from the Home page */
-    try{ [].slice.call(document.querySelectorAll('.layer')).forEach(function(l){popLayer(l)}); S.cpPos=null; save(); go('home'); }catch(x){} });
+    try{ [].slice.call(document.querySelectorAll('.layer')).forEach(function(l){popLayer(l)}); S.cpPos=null; save(); go('home'); }catch(x){}
+    setTimeout(function(){ if(b.dataset.t==='s'&&window.CP_SKILLS) window.CP_SKILLS(); if(b.dataset.t==='j'&&window.CP_JOURNAL) window.CP_JOURNAL(); },350); });
   document.body.appendChild(bar); paint();
   function theme(){ try{ applyTheme('light'); }catch(x){} }
   window.addEventListener('load',theme);

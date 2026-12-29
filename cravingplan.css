@@ -1283,3 +1283,21 @@ html[data-opt="4"] .cpf-art.ph{height:150px}
 .cpp-tb{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#2F5F94;box-shadow:0 3px 12px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .cpp-tb.on{background:#3B6794;color:#fff}
 .cpp-tb svg{width:22px;height:22px}
+
+/* option bar: 6 tabs */
+.opt-bar{max-width:96vw;overflow-x:auto;scrollbar-width:none}
+.opt-bar button{white-space:nowrap;padding:9px 13px!important}
+/* Journaling Final */
+.cpj-layer{background:#F4F6FA!important}
+.cpj-layer .fin-head .plain-btn{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 3px 12px rgba(30,40,60,.12);display:flex;align-items:center;justify-content:center;color:#15181D}
+.cpj .cpp-t{font:800 30px/1.1 'Inter','Manrope',system-ui,sans-serif!important;color:#15181D;margin:10px 0 6px}
+.cpj-sub{font-size:15px;color:#6B7480;margin:0 0 16px}
+.cpj-note{font-size:13px;color:#8A6D1F;background:#FBF1D6;border-radius:12px;padding:9px 12px;margin:0 0 14px}
+.cpj-list{display:flex;flex-direction:column;gap:12px;padding-bottom:30px}
+.cpj-row{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:0;border-radius:24px;padding:16px;box-shadow:0 4px 18px rgba(30,40,60,.07);color:#15181D;width:100%;cursor:pointer}
+.cpj-row>svg{flex:0 0 auto;color:#9AA3AE}
+.cpj-ic{flex:0 0 48px;height:48px;border-radius:50%;background:#E3ECF8;color:#3B6794;display:flex;align-items:center;justify-content:center}
+.cpj-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cpj-t b{font:800 16px/1.2 'Inter',system-ui,sans-serif}
+.cpj-t small{font-size:14px;color:#4A525C;line-height:1.3}
+.cpj-t em{font-style:normal;font-size:12.5px;color:#8A93A0}
