@@ -3,7 +3,7 @@
   try {
     if (!S.onboarded) { S.onboarded = true; S.name = S.name || 'John'; }
     if (!S.history || !S.history.length) S.history = [{ date: today(), overall: 57, vals: { meds: 7, cravings: 5, risk: 5, stress: 5, emotions: 5, body: 5, drive: 4 }, raw: {} }];
-    var __t=''; try{__t=localStorage.getItem('rudra_opt_tab')||''}catch(e){} if(__t!=='c' && S.lastCheckin !== today()) S.lastCheckin = today();
+    var __t=''; try{__t=localStorage.getItem('rudra_opt_tab')||''}catch(e){} if(__t==='c'){ S.lastCheckin=null; S.focusDone=null; S.cpOpened={}; S.cpDrafts={}; } else if(S.lastCheckin !== today()) S.lastCheckin = today();
     S.firstMonday = null; save();
   } catch (e) { }
 })();
