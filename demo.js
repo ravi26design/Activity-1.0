@@ -10,13 +10,13 @@
 /* belt and braces: these actions can never send the user back to sign-up */
 window.addEventListener('DOMContentLoaded', function () { try { ['me-logout', 'me-reset', 'me-replay', 'lo-yes'].forEach(function (k) { ACT[k] = function () { }; }); } catch (e) { } });
 
-/* design option switcher (Option 1 / 2 / 3) for the activity pages */
+/* design option switcher (Option 1 / 2 / 3 / Final) for the activity pages */
 (function(){
   var KEY='rudra_opt', d=document.documentElement;
   var cur='1'; try{cur=localStorage.getItem(KEY)||'1'}catch(e){}
   d.setAttribute('data-opt',cur);
   var bar=document.createElement('div'); bar.className='opt-bar'; bar.setAttribute('role','tablist');
-  bar.innerHTML=[1,2,3].map(function(n){return '<button type="button" role="tab" data-o="'+n+'">Option '+n+'</button>'}).join('');
+  bar.innerHTML=[1,2,3,4].map(function(n){return '<button type="button" role="tab" data-o="'+n+'">'+(n===4?'Final':'Option '+n)+'</button>'}).join('');
   function paint(){ var c=d.getAttribute('data-opt'); [].forEach.call(bar.children,function(b){b.setAttribute('aria-selected',b.dataset.o===c)}) }
   bar.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return; d.setAttribute('data-opt',b.dataset.o); try{localStorage.setItem(KEY,b.dataset.o)}catch(x){} paint(); theme();
     /* every option starts from the Home page */
