@@ -369,7 +369,8 @@ function homeScoreCard(last) {
 function homeNextCard(last) {
   if (typeof FOCUS === 'undefined' || typeof focusKey !== 'function' || !last) return '';
   const k = 'cravings', f = FOCUS[k], fin = S.focusDone === today();   // the Home card is always the cravings activity
-  return `<div class="oh-score oh-next"><div class="rd-card rr-next" data-act="cp-start" role="button" tabindex="0" style="cursor:pointer"><div class="rr-nh"><span class="rr-nic t-${f.tone}">${ic(f.icon, 32, 1.7)}</span><div><h2>${f.page}</h2><p class="rr-why">${f.why}.</p></div></div>
+  const jt = document.documentElement.dataset.tab === 'j';   // Journaling Final tab: the same card, for Journaling
+  return `<div class="oh-score oh-next"><div class="rd-card rr-next" data-act="cp-start" role="button" tabindex="0" style="cursor:pointer"><div class="rr-nh"><span class="rr-nic t-${f.tone}">${ic(jt ? 'book' : f.icon, 32, 1.7)}</span><div><h2>${jt ? 'Journaling' : f.page}</h2><p class="rr-why">${jt ? 'Write down how you are doing today' : f.why}.</p></div></div>
     <button class="btn" data-act="cp-start">Start Now ${ic('next', 18, 2.4)}</button></div></div>`;
 }
 function renderWaitHome() {
