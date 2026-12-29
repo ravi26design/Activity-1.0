@@ -1405,3 +1405,7 @@ html[data-opt="4"] .cpf-art.ph{height:150px}
 .cpj-tile small{font:800 12px/1 'Inter',system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#8A93A0;align-self:end;margin-bottom:5px}
 .cpj-tile b{font:700 16.5px/1.3 'Inter',system-ui,sans-serif;color:#15181D;align-self:start}
 .cpj-vhero h1{font-family:'Inter','Manrope',system-ui,sans-serif!important;font-weight:800!important}
+/* fields: outline, no fill */
+.cpj-sec .cpj-in,.cpj-sec .cpj-ta{background:#fff!important;border:1.5px solid #CBD3DF!important}
+.cpj-sec .cpj-in:focus,.cpj-sec .cpj-ta:focus{border-color:#3B6794!important;box-shadow:0 0 0 3px rgba(59,103,148,.14)}
+.cpj-chip.sm{background:#fff!important;border:1.5px solid #CBD3DF!important}
