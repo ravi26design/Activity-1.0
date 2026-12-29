@@ -1508,3 +1508,4 @@ html[data-tab="c"] #ci-root .choice b{font-size:16px!important}
 html[data-tab="c"] #ci-root .q-wrap,html[data-tab="c"] #ci-root .q-ctx,html[data-tab="c"] #ci-root .q-text,html[data-tab="c"] #ci-root .q-memory{text-align:center!important}
 html[data-tab="c"] #ci-root .q-wrap{display:flex;flex-direction:column;align-items:center}
 html[data-tab="c"] #ci-root .q-wrap{display:block!important}
+html[data-tab="c"] #ci-root .fh-r [data-act="ci-exit"]{display:none!important}
