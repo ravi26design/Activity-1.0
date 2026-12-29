@@ -547,9 +547,9 @@
   const lastEntry = () => nb().find(x => x.id === CP.editId) || entries(CP.act.id).pop();
 
   Object.assign(ACT, {
-    'cp-start': () => { freshRun(); openIntro(); },
+    'cp-start': () => { const tb = document.documentElement.dataset.tab; if (tb === 's') return window.CP_SKILLS(); if (tb === 'j') return window.CP_JOURNAL(); freshRun(); openIntro(); },
     'fpr-go': el => { const l = layerOf(el); if (l) popLayer(l); setTimeout(openIntro, 250); },      // the result screen and the "one more step" sheet open the same cravings flow
-    'focus-open': () => { freshRun(); openIntro(); },
+    'focus-open': () => { const tb = document.documentElement.dataset.tab; if (tb === 's') return window.CP_SKILLS(); if (tb === 'j') return window.CP_JOURNAL(); freshRun(); openIntro(); },
     'cp-media': el => { const al = el.closest('.cpp-audio'); if (al && el.dataset.k === 'audio') { al._pl && al._pl.toggle(); return; } if (el.dataset.id) return openMedia(el.dataset.k, el.dataset.id); toast(el.dataset.k === 'audio' ? 'Audio version coming soon' : 'Video version coming soon'); },
     'cpm-toggle': el => { const l = el.closest('.layer'); l && l._pl && l._pl.toggle(); },
     'cpm-seek': el => { const l = el.closest('.layer'); l && l._pl && l._pl.seek(+el.dataset.i); },
@@ -667,11 +667,13 @@
   /* remember the page the person is on, so a refresh (or coming back) lands on the same page */
   (function () {
     const saved = S.cpPos || null;
-    const place = () => { const ls = $$('.layer'), top = ls[ls.length - 1]; if (!top) return null; if (top.classList.contains('cpi-layer')) return { v: 'intro' }; if (CP.layer && top === CP.layer && CP.act) return { v: 'act', id: CP.act.id }; return null; };
+    const place = () => { const ls = $$('.layer'), top = ls[ls.length - 1]; if (!top) return null; if (top.classList.contains('cps-layer')) return null; if (top.classList.contains('cpi-layer')) return { v: 'intro' }; if (CP.layer && top === CP.layer && CP.act) return { v: 'act', id: CP.act.id }; return null; };
     const track = () => setInterval(() => { try { const p = place(), a = p ? JSON.stringify(p) : '', b = S.cpPos ? JSON.stringify(S.cpPos) : ''; if (a !== b) { S.cpPos = p; save(); } } catch (e) { } }, 400);
     window.addEventListener('DOMContentLoaded', () => setTimeout(() => {
       try {
-        if (saved && S.onboarded && !$$('.layer').length) { if (saved.v === 'intro') openIntro(); else if (saved.v === 'act' && actOf(saved.id)) startAct(actOf(saved.id)); }
+        const tab = document.documentElement.dataset.tab;   // Skills Final / Journaling Final never restore the Craving Plan or lessons pages
+        if (S.onboarded && !$$('.layer').length && (tab === 's' || tab === 'j')) { S.cpPos = null; save(); if (tab === 's') window.CP_SKILLS(); else window.CP_JOURNAL(); }
+        else if (saved && S.onboarded && !$$('.layer').length) { if (saved.v === 'intro') openIntro(); else if (saved.v === 'act' && actOf(saved.id)) startAct(actOf(saved.id)); }
       } catch (e) { }
       track();
     }, 1000));
@@ -696,13 +698,16 @@
   Object.assign(ACT, { 'cps-start': el => { const l = window.CP_SKILL_PAGE(el.dataset.id); if (l) openLessonPage(l); },
     'cps-go': el => { const a = ACTS.find(x => x.id === el.dataset.id); if (a) startAct(a); } });
   function journalHTML() {
-    const list = nb().slice().reverse(), demo = [['craving-plan', 'Walk and call a friend'], ['triggers', 'Stress after work'], ['track', 'Felt a craving at 5pm, it passed']];
-    const row = (t, d, sub, id) => { const a = actOf(t) || VIS[0]; return `<button type="button" class="cpj-row" ${id ? `data-act="cpj-open" data-id="${id}"` : 'tabindex="-1"'}><span class="cpj-ic">${ic(a.ic, 22, 1.8)}</span><span class="cpj-t"><b>${esc(a.t)}</b><small>${esc(sub)}</small><em>${d}</em></span>${ic('chev', 16, 2.2)}</button>`; };
-    const rows = list.length ? list.map(e => { const a = actOf(e.type); return row(e.type, fmtD(e.date), a ? (preview(a, e.a) || 'Saved entry') : 'Saved entry', e.id); }).join('') : demo.map((d, n) => row(d[0], fmtD(new Date(Date.now() - (n + 1) * 864e5).toISOString().slice(0, 10)), d[1], '')).join('');
-    return `${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpj"><h1 class="cpp-t">Journaling</h1><p class="cpj-sub">Everything you save from your skill practice lives here.</p>${list.length ? '' : '<div class="cpj-note">Example entries. Yours will show here after you save a skill practice.</div>'}<div class="cpj-list">${rows}</div></div></div>`;
+    const real = nb().slice().reverse(), A = id => ACTS.find(x => x.id === id) || VIS[0];
+    const demo = [['square-breathing', 'Felt calmer after four rounds', 0], ['urge-surfing', 'The urge peaked and passed in 10 minutes', 1], ['support', 'Texted Sam when the craving hit', 2], ['distract', 'Went for a short walk', 3]].map(d => ({ demo: 1, type: d[0], txt: d[1], date: new Date(Date.now() - (d[2] + 1) * 864e5).toISOString().slice(0, 10) }));
+    const list = real.length ? real.map(e => ({ id: e.id, type: e.type, date: e.date, txt: (A(e.type) && preview(A(e.type), e.a)) || 'Saved entry' })) : demo;
+    const top = list[0], rest = list.slice(1), ph = t => (SKILLS.find(x => x[0] === t) || [])[3] || 'onb-5.jpg';
+    const card = `<div class="cpf-card"><div class="cpf-art ph"><img src="assets/${ph(top.type)}" alt=""></div><div class="cpf-body"><h4>${esc(A(top.type).t)}</h4><p>${esc(top.txt)}</p><div class="cpf-act">${top.demo ? '<button class="btn cpf-start" data-act="cpj-new">Write an entry</button>' : `<button class="btn cpf-start" data-act="cpj-open" data-id="${top.id}">View entry</button>`}</div></div></div>`;
+    const rows = rest.map((e, k) => { const t = FTINT[(k + 1) % FTINT.length]; return `<button type="button" class="cpf-row" ${e.demo ? 'data-act="cpj-new"' : `data-act="cpj-open" data-id="${e.id}"`}><span class="cpf-i" style="background:${t[0]};color:${t[1]}">${ic(A(e.type).ic, 24, 1.8)}</span><span class="cpf-t"><b>${esc(A(e.type).t)}</b><em class="cpj-d">${esc(e.txt)}</em><em class="cpj-d cpj-dt">${fmtD(e.date)}</em></span><span class="cpv-go">${ic('chev', 16, 2.2)}</span></button>`; }).join('');
+    return `${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf"><h1 class="cpv-title">Journaling</h1><h3 class="cpv-h">Latest Entry</h3>${card}${rest.length ? `<h3 class="cpv-h">Previous Entries</h3><div class="cpf-list">${rows}</div>` : ''}${real.length ? '' : '<p class="cpj-note">Example entries. Yours will show here after you save a skill practice.</p>'}</div></div>`;
   }
-  window.CP_JOURNAL = () => { try { pushLayer(journalHTML(), 'md-layer cp-layer cpj-layer'); } catch (e) { } };
-  Object.assign(ACT, { 'cpj-open': el => { const e = nb().find(x => x.id === el.dataset.id), a = e && actOf(e.type); if (a) { openAct(a); load(e); } } });
+  window.CP_JOURNAL = () => { try { pushLayer(journalHTML(), 'md-layer cp-layer cpi-layer cps-layer cpj-layer'); } catch (e) { } };
+  Object.assign(ACT, { 'cpj-new': () => window.CP_SKILLS(), 'cpj-open': el => { const e = nb().find(x => x.id === el.dataset.id), a = e && actOf(e.type); if (a) { openAct(a); load(e); } } });
   window.focusKey = () => 'cravings';   // today's activity is always Managing Cravings
   window.CP_ACTIVITIES = ACTS;
 })();
