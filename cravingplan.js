@@ -403,7 +403,14 @@
   function closeTopic() { const sh = INTRO.sheet; if (!sh) return; INTRO.sheet = null; sh.classList.remove('in'); setTimeout(() => sh.remove(), 280); }
   const isFinalOpt = () => document.documentElement.dataset.opt === '4';
   const finalBody = l => { if (!isFinalOpt() || l.blocks.length < 2) return l.blocks.map(blockHTML).join(''); return blockHTML(l.blocks[0]) + `<div class="cps-rest" hidden>${l.blocks.slice(1).map(blockHTML).join('')}</div><button type="button" class="cps-more" data-act="cp-more">Read more</button>`; };
-  function openTopic(l) {   // full text in a bottom sheet over the list
+  const TICK = '<svg class="cps-tick" viewBox="0 0 28 28" width="26" height="26"><circle class="cps-tc" cx="14" cy="14" r="11" fill="none" stroke="#fff" stroke-width="2.4"/><path class="cps-tp" d="M8.5 14.5l3.8 3.8 7.2-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function openLessonPage(l) {   // lesson opens as a full page with a back arrow
+    const dn = !!INTRO.opened[l.id], fin = isFinalOpt();
+    const lay = pushLayer(`${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpp"><h1 class="cpp-t">${l.t}</h1>${dn ? `<span class="cps-done">${ic('check', 13, 3.2)}Done</span>` : ''}${fin ? finalBody(l) : l.blocks.map(blockHTML).join('')}</div></div><div class="cpp-foot">${dn ? `<button class="btn ok seen" data-act="cp-lgot" data-id="${l.id}">${TICK}<span>${fin ? 'Marked as completed' : 'Marked as done'}</span></button>` : `<button class="btn" data-act="cp-lgot" data-id="${l.id}">${fin ? 'Mark as completed' : 'Got it'}</button>`}</div>`, 'md-layer cp-layer cpi-layer cpp-layer');
+    return lay;
+  }
+  function openTopic(l) {
+    if (isOpt1() || isFinalOpt()) return openLessonPage(l);   // full text in a bottom sheet over the list
     closeTopic(); INTRO.cur = l.id;
     const sh = document.createElement('div'); sh.className = 'cps';
     sh.innerHTML = `<div class="cps-back" data-act="cp-itclose"></div><div class="cps-panel" role="dialog" aria-modal="true" aria-label="${esc(l.t)}"><div class="cps-head"><span class="cps-grab"></span></div><div class="cps-scroll"><h2>${l.t}</h2>${INTRO.opened[l.id] ? `<span class="cps-done">${ic('check', 13, 3.2)}Done</span>` : ''}${finalBody(l)}</div><div class="cps-foot">${INTRO.opened[l.id] ? `<button class="btn ok seen" data-act="cp-itgot"><svg class="cps-tick" viewBox="0 0 28 28" width="26" height="26"><circle class="cps-tc" cx="14" cy="14" r="11" fill="none" stroke="#fff" stroke-width="2.4"/><path class="cps-tp" d="M8.5 14.5l3.8 3.8 7.2-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${isFinalOpt() ? 'Marked as completed' : 'Marked as done'}</span></button>` : `<button class="btn" data-act="cp-itgot">${isFinalOpt() ? 'Mark as completed' : 'Got it'}</button>`}</div></div>`;
@@ -494,7 +501,17 @@
       if (nm && !$('.cpi-ok', nm)) nm.insertAdjacentHTML('beforeend', `<i class="cpi-ok">${ic('check', 11, 3.4)}</i>`);
     },
     'cp-itclose': () => closeTopic(),
-    'cp-more': el => { const r = $('.cps-rest', INTRO.sheet), open = r.hidden; r.hidden = !open; el.textContent = open ? 'Show less' : 'Read more'; if (open) setTimeout(() => r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50); },
+    'cp-lgot': el => {
+      const lay = el.closest('.layer'), id = el.dataset.id, fin = isFinalOpt();
+      if (el.classList.contains('seen')) { popLayer(lay); return; }
+      if (el.dataset.busy) return; el.dataset.busy = 1;
+      el.classList.add('ld'); el.innerHTML = '<svg class="cps-ring" viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>';
+      setTimeout(() => {
+        el.classList.remove('ld'); el.classList.add('ok'); el.innerHTML = TICK + '<span>' + (fin ? 'Marked as completed' : 'Marked as done') + '</span>';
+        setTimeout(() => { if (id) { INTRO.opened[id] = 1; (S.cpOpened = S.cpOpened || {})[id] = 1; save(); } popLayer(lay); introPaint(); }, 1000);
+      }, 750);
+    },
+    'cp-more': el => { const r = $('.cps-rest', el.parentNode), open = r.hidden; r.hidden = !open; el.textContent = open ? 'Show less' : 'Read more'; if (open) setTimeout(() => r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50); },
     'cp-itgot': el => {   // ring draws round the button, then a tick draws in, then "Marked as done"
       if (el.classList.contains('seen')) { closeTopic(); return; }
       if (el.dataset.busy) return; el.dataset.busy = 1; const id = INTRO.cur;
