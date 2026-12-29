@@ -1225,3 +1225,4 @@ html[data-opt="4"] .oh-top .oh-ttl b,html[data-opt="4"] .oh-top .oh-ttl b.r,html
 html[data-opt="4"] .cpf-art.ph{height:150px}
 /* lesson card photo: same aspect ratio as the photo on the lesson page (310:237) */
 .cpf-art.ph,.cpv-art.ph,html[data-opt="4"] .cpf-art.ph{height:auto!important;aspect-ratio:310/237}
+.cpp-layer .cpp-img{border-radius:0!important}
