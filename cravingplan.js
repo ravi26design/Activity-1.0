@@ -701,7 +701,12 @@
   Object.assign(ACT, { 'ci-start': () => { if (window.startCheckin) window.startCheckin(); } });
   window.CP_SKILLS = () => { try { pushLayer(skillsHTML(), 'md-layer cp-layer cpi-layer cps-layer'); } catch (e) { } };
   Object.assign(ACT, { 'cps-start': el => { const l = window.CP_SKILL_PAGE(el.dataset.id); if (l) openLessonPage(l); },
-    'cpc-done': () => { S.cpXP = (S.cpXP || 0) + 20; bumpStreak(); S.cpOpened = {}; S.cpPos = null; save(); $$('.layer').forEach(l => popLayer(l)); go('home'); renderHome(); toast('Activity done +20'); },
+    'cpc-done': () => {
+      S.cpXP = (S.cpXP || 0) + 20; bumpStreak(); S.cpOpened = {}; S.cpPos = null; save();
+      const ly = pushLayer(`<div class="cpc-ok"><span class="cpc-tick">${ic('check', 46, 2.8)}</span><h1>Activity complete</h1><p>Great work. Every practice makes the next craving easier to ride out.</p><b class="cpc-xp">+20 XP</b><small>Taking you home…</small></div>`, 'cpc-layer');
+      if (typeof celebrate === 'function') try { celebrate(); } catch (e) { }
+      setTimeout(() => { $$('.layer').forEach(l => popLayer(l)); go('home'); renderHome(); }, 2800);
+    },
     'cps-go': el => { const a = ACTS.find(x => x.id === el.dataset.id); if (a) startAct(a); } });
   /* ───────── Journaling Final: write a journal entry, see past entries ───────── */
   const MOODS = [['great', 'Great', '#DDEBDF', '#2E7D4F', 'M8 14c1 2.2 2.4 3 4 3s3-.8 4-3'], ['good', 'Good', '#E1E9F5', '#3B6794', 'M8 15c1.2 1.4 2.4 2 4 2s2.8-.6 4-2'], ['okay', 'Okay', '#F6E8C9', '#8A5E14', 'M8.5 15.5h7'], ['low', 'Low', '#E8E2F5', '#5B47B8', 'M8 16.5c1.2-1.4 2.4-2 4-2s2.8.6 4 2'], ['rough', 'Rough', '#F4DCD8', '#A4453B', 'M8 17c1-2.2 2.4-3 4-3s3 .8 4 3']];
