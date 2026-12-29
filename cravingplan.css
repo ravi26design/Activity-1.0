@@ -1198,3 +1198,19 @@ html[data-opt="4"] .cpf-card{margin-bottom:20px}
 .cpp-fin .cp-body{padding-bottom:36px!important}
 .cpp-end{margin:22px 0 8px}
 .cpp-end .btn{width:100%;height:56px;border-radius:999px!important;font-weight:700;font-size:17px}
+
+/* Final: Home in the same style as the Cravings lessons screen */
+html[data-opt="4"] .phone,html[data-opt="4"] #v-home{background:#F4F6FA!important}
+html[data-opt="4"] .statusbar,html[data-opt="4"] #v-home .oh-top,html[data-opt="4"] .view .oh-top{background:transparent!important;background-color:transparent!important}
+html[data-opt="4"] #v-home .oh-hey{font-family:'Inter','Manrope',system-ui,sans-serif!important;font-weight:800!important;font-size:34px!important;letter-spacing:-.02em;color:#15181D}
+html[data-opt="4"] #v-home .oh-hey span{font-family:inherit!important;font-weight:inherit!important}
+html[data-opt="4"] #v-home .oh-sub{font-family:'Inter',system-ui,sans-serif;color:#6B7480}
+html[data-opt="4"] #v-home .oh-score{background:#fff!important;border:0!important;border-radius:30px!important;box-shadow:0 3px 14px rgba(30,40,60,.06)!important}
+html[data-opt="4"] #v-home .rr-ttl,html[data-opt="4"] #v-home .oh-score:not(.oh-next) h2,html[data-opt="4"] #v-home .oh-score:not(.oh-next) h3{font-family:'Inter','Manrope',system-ui,sans-serif!important;font-weight:800!important;font-size:22px!important;letter-spacing:-.01em;color:#15181D}
+html[data-opt="4"] #v-home .oh-next .rr-next{border:0!important;background:#fff!important;border-radius:30px!important;box-shadow:0 3px 14px rgba(30,40,60,.06)!important;padding:20px 20px 20px!important}
+html[data-opt="4"] #v-home .oh-next .rr-next h2{font-family:'Inter','Manrope',system-ui,sans-serif!important;font-weight:800!important;font-size:22px!important;letter-spacing:-.01em;color:#15181D!important}
+html[data-opt="4"] #v-home .oh-next .rr-next p{font-family:'Inter',system-ui,sans-serif;color:#6B7480!important}
+html[data-opt="4"] #v-home .oh-next .rr-nic{width:56px!important;height:56px!important;border-radius:50%!important;background:#DDEBDF!important;color:#3F6B4E!important}
+html[data-opt="4"] #v-home .oh-next .rr-next .btn{height:58px!important;border-radius:999px!important;background:#3B6794!important;color:#fff!important;font-family:'Inter','Manrope',system-ui,sans-serif;font-weight:700;font-size:18px;box-shadow:none!important}
+html[data-opt="4"] #v-home .oh-pastlink{color:#3B6794!important;font-family:'Inter',system-ui,sans-serif;font-weight:700}
+html[data-opt="4"] .nav{background:#fff!important}
