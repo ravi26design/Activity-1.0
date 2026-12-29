@@ -364,6 +364,20 @@
   const VDESC = { m1: 'Understand what a craving is, why it happens and why it passes.', m2: 'Notice how a craving shows up in your body, thoughts and feelings.', m3: 'Learn what sets off a craving, so you can stay in control.', m4: 'Five simple ways to ride out an urge until it passes.', m5: 'See how the trigger cycle works and how to break it.' };
   const VCOL = ['#E3B66F', '#97B39A', '#7BA0CB', '#C79A94', '#A89BD0'];
   const VART = '<svg viewBox="0 0 220 140" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M110 28C92 22 70 22 54 28v86c16-6 38-6 56 0V28z" fill="#fff"/><path d="M110 28c18-6 40-6 56 0v86c-16-6-38-6-56 0V28z" fill="#fff"/><path d="M110 28v86" stroke="#D7E3D8" stroke-width="2"/><g stroke="#97B39A" stroke-width="7" stroke-linecap="round" fill="none"><path d="M68 44c10-4 22-4 30 0"/><path d="M68 62c10-4 22-4 30 0"/><path d="M68 80c10-4 18-4 24 0"/></g><circle cx="138" cy="72" r="22" fill="#E3B66F"/><path d="M142 58l-12 17h9l-4 14 14-19h-9z" fill="#fff"/><path d="M152 26h14v28l-7-6-7 6z" fill="#B0604F"/></svg>';
+  const SVG = (d, w) => `<svg viewBox="0 0 24 24" width="${w || 22}" height="${w || 22}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const I_HEAD = '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15.5a1.5 1.5 0 0 1 1.5-1.5H7v5H5.5A1.5 1.5 0 0 1 4 17.5z"/><path d="M20 15.5a1.5 1.5 0 0 0-1.5-1.5H17v5h1.5a1.5 1.5 0 0 0 1.5-1.5z"/>';
+  const I_VID = '<rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-2.5v8l-5-2.5z"/>';
+  const FTINT = [['#DDEBDF', '#3F6B4E'], ['#F4DCD8', '#A4453B'], ['#E1E9F5', '#3B6794'], ['#F6E8C9', '#8A5E14'], ['#E8E2F5', '#5B47B8']];
+  function lessonsHTML2() {
+    const ls = LESSONS, idx = ls.findIndex(l => !INTRO.opened[l.id]), allDone = idx < 0, cur = allDone ? null : ls[idx];
+    const others = ls.map((l, k) => ({ l, k })).filter(x => !cur || x.l.id !== cur.id).reverse();
+    const card = allDone
+      ? `<div class="cpf-card"><div class="cpf-art">${VART}</div><div class="cpf-body"><h4>Make a Craving Plan</h4><p>Pick a few coping strategies and write how you will use each one.</p><div class="cpf-act"><button class="btn cpf-start" data-act="cp-istart">Start</button></div></div></div>`
+      : `<div class="cpf-card"><div class="cpf-art">${VART}</div><div class="cpf-body"><h4>${cur.t}</h4><p>${VDESC[cur.id] || SHORT[cur.id][1]}</p><div class="cpf-act"><button class="btn cpf-start" data-act="cp-itopic" data-id="${cur.id}">Start</button><button type="button" class="cpf-ic" data-act="cp-media" data-k="audio" aria-label="Audio">${SVG(I_HEAD)}</button><button type="button" class="cpf-ic" data-act="cp-media" data-k="video" aria-label="Video">${SVG(I_VID)}</button></div></div></div>`;
+    const list = others.length ? `<h3 class="cpv-h">Previous Lessons</h3><div class="cpf-list">${others.map(x => { const t = FTINT[x.k % FTINT.length], dn = !!INTRO.opened[x.l.id]; return `<button type="button" class="cpf-row" data-act="cp-itopic" data-id="${x.l.id}"><span class="cpf-i" style="background:${t[0]};color:${t[1]}">${ic(MICON[x.l.id], 24, 1.8)}</span><span class="cpf-t"><b>${x.l.t}</b><em class="cpf-chip ${dn ? 'ok' : 'pd'}">${dn ? SVG('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 15) + 'Done' : SVG('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', 15) + 'Pending'}</em></span><span class="cpv-go">${ic('chev', 16, 2.2)}</span></button>`; }).join('')}</div>` : '';
+    const skip = allDone ? '' : `<button type="button" class="cpv-skip" data-act="cp-istart">Go to Make a Craving Plan</button>`;
+    return `<div class="cp-wrap cpv cpf"><h1 class="cpv-title">Cravings</h1><h3 class="cpv-h">${allDone ? 'Next up' : 'Today’s Lesson'}</h3>${card}${list}${skip}</div>`;
+  }
   function lessonsHTML() {
     const ls = LESSONS, idx = ls.findIndex(l => !INTRO.opened[l.id]), allDone = idx < 0, cur = allDone ? null : ls[idx];
     const prev = ls.map((l, k) => ({ l, k })).filter(x => INTRO.opened[x.l.id] && (!cur || x.l.id !== cur.id)).reverse();
@@ -375,6 +389,7 @@
     return `<div class="cp-wrap cpv"><h1 class="cpv-title">Cravings</h1>${head}${list}${skip}</div>`;
   }
   function introHTML() {
+    if (document.documentElement.dataset.opt === '4') return lessonsHTML2();
     if (isOpt1()) return lessonsHTML();
     const n = LESSONS.length, got = LESSONS.filter(l => INTRO.opened[l.id]).length;
     return `<div class="cp-wrap cpi"><div class="cpi-hero"><span class="cpi-wave">${ic('wave', 24, 1.8)}</span><h2>Understand cravings first</h2>${WAVES}</div>

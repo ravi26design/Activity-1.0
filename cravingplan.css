@@ -1141,3 +1141,26 @@ html:not([data-opt="2"]):not([data-opt="3"]) .cpl .cpt-s.done b{color:#1E7A4B!im
 .cpv .cpv-title{font-family:'Manrope',system-ui,sans-serif!important;font-weight:800!important;font-size:36px!important}
 .cpv .cpv-h{font-family:'Manrope',system-ui,sans-serif!important;font-weight:800!important}
 @media (max-width:480px){.opt-bar button{padding:7px 10px}}
+
+/* Final: lessons screen, rounded cards + Pending/Done chips */
+html[data-opt="4"] .cpi-layer.cpv-on{background:#F4F6FA!important}
+html[data-opt="4"] .cpi-layer.cpv-on .fin-head .plain-btn{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 3px 12px rgba(30,40,60,.1);display:flex;align-items:center;justify-content:center;color:#15181D}
+html[data-opt="4"] .cpf .cpv-title{font-family:'Inter','Manrope',system-ui,sans-serif!important;font-weight:800!important;font-size:34px!important;margin:14px 0 22px}
+html[data-opt="4"] .cpf .cpv-h{font-family:'Inter','Manrope',system-ui,sans-serif!important;font-size:22px;margin:0 0 14px}
+.cpf-card{background:#fff;border-radius:30px;overflow:hidden;margin-bottom:28px;box-shadow:0 3px 14px rgba(30,40,60,.06)}
+.cpf-art{background:#E1EBE1;height:160px;display:flex;align-items:center;justify-content:center;padding:8px 0}
+.cpf-art svg{height:100%;width:auto}
+.cpf-body{padding:20px 22px 22px}
+.cpf-body h4{font:800 22px/1.2 'Inter','Manrope',system-ui,sans-serif;color:#15181D;margin:0 0 8px;letter-spacing:-.01em}
+.cpf-body p{font-size:16px;line-height:1.4;color:#222831;margin:0 0 18px}
+.cpf-act{display:flex;align-items:center;gap:12px}
+.cpf-start{flex:1;height:58px;border-radius:999px!important;background:#3B6794!important;color:#fff!important;font:700 18px/1 'Inter','Manrope',system-ui,sans-serif}
+.cpf-ic{flex:0 0 58px;width:58px;height:58px;border-radius:50%;border:0;background:#DFE8F4;color:#2F5F94;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.cpf-list{display:flex;flex-direction:column;gap:14px}
+.cpf-row{display:flex;align-items:center;gap:16px;width:100%;padding:18px;border:0;background:#fff;border-radius:26px;text-align:left;cursor:pointer;box-shadow:0 3px 14px rgba(30,40,60,.05)}
+.cpf-i{flex:0 0 52px;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.cpf-t{flex:1;min-width:0}
+.cpf-t b{display:block;font:600 18px/1.25 'Inter','Manrope',system-ui,sans-serif;color:#15181D;margin-bottom:8px}
+.cpf-chip{display:inline-flex;align-items:center;gap:6px;font:700 15px/1 'Inter','Manrope',system-ui,sans-serif;font-style:normal;padding:7px 13px;border-radius:999px}
+.cpf-chip.pd{background:#F7E8C8;color:#7A5316}
+.cpf-chip.ok{background:#DDEFE3;color:#1E6B43}
