@@ -1194,3 +1194,7 @@ html[data-opt="4"] .cpf-card{margin-bottom:20px}
 .cpp-layer .cpp{padding-top:190px}
 .cpp-layer .cpp .cpp-t{margin-top:0}
 .cpp-layer .cpp{padding-top:217px}
+/* Final: button sits at the end of the text, not pinned */
+.cpp-fin .cp-body{padding-bottom:36px!important}
+.cpp-end{margin:22px 0 8px}
+.cpp-end .btn{width:100%;height:56px;border-radius:999px!important;font-weight:700;font-size:17px}
