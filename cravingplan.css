@@ -1511,3 +1511,4 @@ html[data-tab="c"] #ci-root .q-wrap{display:block!important}
 html[data-tab="c"] #ci-root .fh-r [data-act="ci-exit"]{display:none!important}
 html[data-tab="c"] #ci-root .choice .c-ic,html[data-tab="c"] #ci-root .sub .c-ic,html[data-tab="c"] #ci-root .choice.sel .c-ic,html[data-tab="c"] #ci-root .choice.on .c-ic,html[data-tab="c"] #ci-root .sub.sel .c-ic,html[data-tab="c"] #ci-root .sub.on .c-ic{background:none!important;box-shadow:none!important;color:#3B6794!important;width:34px!important;height:34px!important}
 html[data-tab="c"] #ci-root .choice .c-ic svg,html[data-tab="c"] #ci-root .sub .c-ic svg{stroke:#3B6794!important;color:#3B6794!important}
+html[data-tab="c"] #ci-root .rr-next .rr-meta{display:none!important}
