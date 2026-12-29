@@ -1525,3 +1525,34 @@ html[data-tab="c"] #ci-root .rr-next .rr-meta{display:none!important}
 .cpp-audio .cpm-s{color:#B5BDC8!important;background:none!important;padding:0!important;margin:0!important;transition:color .3s}
 .cpp-audio .cpm-s.past{color:#6E7885!important}
 .cpp-audio .cpm-s.cur{color:#15181D!important;background:linear-gradient(transparent 62%,#CFE0F5 62%)!important}
+
+.cpc-ok{justify-content:space-between!important;padding:70px 20px 34px!important;gap:18px}
+.cpc-top{display:flex;flex-direction:column;align-items:center;margin-top:10px}
+.cpc-tick{width:96px;height:96px!important;box-shadow:0 0 0 12px #E3ECF8,0 0 0 26px #EEF3FA!important;position:relative}
+.cpc-ok h1{margin:44px 0 8px!important}
+.cpc-ok p{margin:0!important}
+.cpc-card{width:100%;background:#fff;border-radius:30px;padding:16px;box-shadow:0 6px 24px rgba(30,40,60,.07);display:flex;flex-direction:column;gap:14px;text-align:left}
+.cpc-tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cpc-t{border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.cpc-t span{width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,.75);display:grid;place-items:center;margin-bottom:8px}
+.cpc-t b{font:800 22px/1.1 'Inter',system-ui,sans-serif}
+.cpc-t small{font:600 13px/1.2 'Inter',system-ui,sans-serif;margin:0!important;opacity:.75;color:inherit!important}
+.cpc-t.g{background:#DDEBDF;color:#1F5A3A}
+.cpc-t.c{background:#F8E3DD;color:#A4453B}
+.cpc-lv{display:flex;flex-direction:column;gap:10px;padding:4px 4px 2px}
+.cpc-lv b{font:800 16px/1.2 'Inter',system-ui,sans-serif;color:#15181D;display:block}
+.cpc-lv small{margin:2px 0 0!important;font:600 13px/1.2 'Inter',system-ui,sans-serif!important;color:#6B7480!important;display:block}
+.cpc-lv i,.cpc-go i{display:block;height:8px;border-radius:8px;background:#E3EAF3;overflow:hidden}
+.cpc-lv u{display:block;height:100%;border-radius:8px;background:#3B6794;animation:cpcFill 1.1s .3s ease-out both}
+.cpc-go{width:100%;display:flex;flex-direction:column;gap:10px;align-items:center}
+.cpc-go small{margin:0!important}
+.cpc-go i{width:100%;height:5px}
+.cpc-go u{display:block;height:100%;background:#3B6794;border-radius:5px;animation:cpcGo 2.8s linear both}
+@keyframes cpcGo{from{width:0}to{width:100%}}
+@keyframes cpcFill{from{width:0}}
+.cpc-ok{justify-content:flex-start!important;padding-top:84px!important}
+.cpc-card{margin-top:34px}
+.cpc-go{margin-top:auto}
+.cpc-t span{color:currentColor}
+.cpc-t span svg{stroke:currentColor!important;color:currentColor!important}
+.cpc-t.g span svg path,.cpc-t.g span svg polygon{stroke:#1F5A3A!important}
