@@ -1226,3 +1226,47 @@ html[data-opt="4"] .cpf-art.ph{height:150px}
 /* lesson card photo: same aspect ratio as the photo on the lesson page (310:237) */
 .cpf-art.ph,.cpv-art.ph,html[data-opt="4"] .cpf-art.ph{height:auto!important;aspect-ratio:310/237}
 .cpp-layer .cpp-img{border-radius:0!important}
+
+/* Audio + Video lesson pages */
+.cpm-layer{background:#F4F6FA!important}
+.cpm-layer .fin-head .plain-btn{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 3px 12px rgba(30,40,60,.12);display:flex;align-items:center;justify-content:center;color:#15181D}
+.cpm .cpp-t{font:800 26px/1.15 'Inter','Manrope',system-ui,sans-serif!important;color:#15181D;margin:14px 0 6px;letter-spacing:-.01em}
+.cpm-hint{font-size:14.5px;line-height:1.4;color:#6B7480;margin:0 0 14px}
+.cpm-art,.cpm-vid{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/10;background:#E3E8EF;box-shadow:0 4px 16px rgba(30,40,60,.1)}
+.cpm-art img,.cpm-vid img{width:100%;height:100%;object-fit:cover;display:block}
+.cpm-badge{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:#2F5F94;font:700 13px/1 'Inter','Manrope',system-ui,sans-serif}
+.cpm-text{font-size:17px;line-height:1.6;color:#9AA3AE;padding-bottom:130px}
+.cpm-s{cursor:pointer;transition:color .25s,background .25s;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cpm-s.past{color:#2A313A}
+.cpm-s.cur{color:#15181D;background:#DCE8F7;padding:2px 3px;margin:0 -3px}
+.cpm-foot{position:absolute;left:0;right:0;bottom:0;padding:14px 18px calc(20px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,#F4F6FA 78%,rgba(244,246,250,0));z-index:6}
+.cpm-ctl{display:flex;align-items:center;gap:14px}
+.cpm-foot .cpm-ctl{background:#fff;border-radius:999px;padding:10px 18px 10px 10px;box-shadow:0 6px 20px rgba(30,40,60,.14)}
+.cpm-pp{flex:0 0 52px;width:52px;height:52px;border-radius:50%;border:0;background:#3B6794;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.cpm-bar{flex:1;height:6px;border-radius:6px;background:#DDE5F0;overflow:hidden}
+.cpm-bar i{display:block;height:100%;width:0;background:#3B6794;border-radius:6px;transition:width .35s}
+.cpm-n{font:700 13px/1 'Inter',system-ui,sans-serif;color:#6B7480;min-width:42px;text-align:right}
+/* video */
+.cpm-video{background:#0F1722!important}
+.cpm-video .cpp-t,.cpm-video .cpm-hint{color:#fff!important}.cpm-video .cpm-hint{color:#AEB9C7!important}
+.cpm-video .cpm-vid{border-radius:0;margin:0 -20px;aspect-ratio:16/11;box-shadow:none;background:#000}
+.cpm-video .cpm-vid img{transform:scale(1.02);transition:transform 40s linear}
+.cpm-video .cpm-vid.playing img{transform:scale(1.28)}
+.cpm-vid::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0) 60%)}
+.cpm-cap{position:absolute;left:0;right:0;bottom:0;padding:14px 18px 16px;z-index:2;text-align:center;color:#fff;font:600 15px/1.4 'Inter',system-ui,sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.cpm-vid .cpm-badge{z-index:3}
+.cpm-video .cpm-ctl{margin:14px 0 6px}
+.cpm-video .cpm-bar{background:rgba(255,255,255,.22)}.cpm-video .cpm-bar i{background:#7FB0E8}
+.cpm-video .cpm-n{color:#AEB9C7}
+.cpm-video .cpm-pp{background:#fff;color:#0F1722}
+.cpm-video .cpm-text{padding-bottom:40px;color:#6F7C8C}
+.cpm-video .cpm-s.past{color:#C4CEDA}.cpm-video .cpm-s.cur{color:#fff;background:rgba(127,176,232,.28)}
+.cpm-video .fin-head{position:absolute;z-index:8;left:0;right:0;top:0;background:transparent!important}
+.cpm-video .cp-body{padding-top:0!important}
+.cpm-video .cpm{padding-top:0}
+/* pinned bars inside the scrolling layer */
+.cpp-foot,.cpm-foot{position:sticky!important;bottom:0;left:auto;right:auto;margin-top:0}
+.cpp-layer .cp-body{padding-bottom:16px!important}
+.cpm-text{padding-bottom:24px}
+.cpm-audio .fin-head{position:sticky;top:0;z-index:8;background:#F4F6FA!important}
+.cpm-video .cpm-vid .cpm-badge{top:62px;left:auto;right:14px}

@@ -373,7 +373,7 @@
     const others = ls.map((l, k) => ({ l, k })).filter(x => !cur || x.l.id !== cur.id).reverse();
     const card = allDone
       ? `<div class="cpf-card"><div class="cpf-art">${VART}</div><div class="cpf-body"><h4>Make a Craving Plan</h4><p>Pick a few coping strategies and write how you will use each one.</p><div class="cpf-act"><button class="btn cpf-start" data-act="cp-istart">Start</button></div></div></div>`
-      : `<div class="cpf-card"><div class="cpf-art ph"><img src="assets/${LPHOTO[cur.id] || 'onb-1.jpg'}" alt=""></div><div class="cpf-body"><h4>${cur.t}</h4><p>${VDESC[cur.id] || SHORT[cur.id][1]}</p><div class="cpf-act"><button class="btn cpf-start" data-act="cp-itopic" data-id="${cur.id}">Start</button><button type="button" class="cpf-ic" data-act="cp-media" data-k="audio" aria-label="Audio">${SVG(I_HEAD)}</button><button type="button" class="cpf-ic" data-act="cp-media" data-k="video" aria-label="Video">${SVG(I_VID)}</button></div></div></div>`;
+      : `<div class="cpf-card"><div class="cpf-art ph"><img src="assets/${LPHOTO[cur.id] || 'onb-1.jpg'}" alt=""></div><div class="cpf-body"><h4>${cur.t}</h4><p>${VDESC[cur.id] || SHORT[cur.id][1]}</p><div class="cpf-act"><button class="btn cpf-start" data-act="cp-itopic" data-id="${cur.id}">Start</button><button type="button" class="cpf-ic" data-act="cp-media" data-k="audio" data-id="${cur.id}" aria-label="Audio">${SVG(I_HEAD)}</button><button type="button" class="cpf-ic" data-act="cp-media" data-k="video" data-id="${cur.id}" aria-label="Video">${SVG(I_VID)}</button></div></div></div>`;
     const list = others.length ? `<h3 class="cpv-h">Previous Lessons</h3><div class="cpf-list">${others.map((x, pi) => { const t = FTINT[x.k % FTINT.length], dn = !!INTRO.opened[x.l.id] || pi > 0; return `<button type="button" class="cpf-row" data-act="cp-itopic" data-id="${x.l.id}"><span class="cpf-i" style="background:${t[0]};color:${t[1]}">${ic(MICON[x.l.id], 24, 1.8)}</span><span class="cpf-t"><b>${x.l.t}</b><em class="cpf-chip ${dn ? 'ok' : 'pd'}">${dn ? SVG('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 15) + 'Done' : SVG('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', 15) + 'Pending'}</em></span><span class="cpv-go">${ic('chev', 16, 2.2)}</span></button>`; }).join('')}</div>` : '';
     const skip = '';
     return `<div class="cp-wrap cpv cpf"><h1 class="cpv-title">Cravings</h1><h3 class="cpv-h">${allDone ? 'Next up' : 'Today’s Lesson'}</h3>${card}${list}${skip}</div>`;
@@ -383,7 +383,7 @@
     const prev = ls.map((l, k) => ({ l, k })).filter(x => INTRO.opened[x.l.id] && (!cur || x.l.id !== cur.id)).reverse();
     const head = allDone
       ? `<h3 class="cpv-h">Next up</h3><div class="cpv-card"><div class="cpv-art">${VART}</div><div class="cpv-body"><small>Activity</small><h4>Make a Craving Plan</h4><p>Pick a few coping strategies and write how you will use each one.</p><button class="btn cpv-start" data-act="cp-istart">Start</button></div></div>`
-      : `<h3 class="cpv-h">Today’s Lesson</h3><div class="cpv-card"><div class="cpv-art ph"><img src="assets/${LPHOTO[cur.id] || 'onb-1.jpg'}" alt=""></div><div class="cpv-body"><small>Lesson ${idx + 1}</small><h4>${cur.t}</h4><p>${VDESC[cur.id] || SHORT[cur.id][1]}</p><div class="cpv-media"><button type="button" class="cpv-pill" data-act="cp-media" data-k="audio"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15.5a1.5 1.5 0 0 1 1.5-1.5H7v5H5.5A1.5 1.5 0 0 1 4 17.5z"/><path d="M20 15.5a1.5 1.5 0 0 0-1.5-1.5H17v5h1.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>Audio</button><button type="button" class="cpv-pill" data-act="cp-media" data-k="video"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-2.5v8l-5-2.5z"/></svg>Video</button></div><button class="btn cpv-start" data-act="cp-itopic" data-id="${cur.id}">Start</button></div></div>`;
+      : `<h3 class="cpv-h">Today’s Lesson</h3><div class="cpv-card"><div class="cpv-art ph"><img src="assets/${LPHOTO[cur.id] || 'onb-1.jpg'}" alt=""></div><div class="cpv-body"><small>Lesson ${idx + 1}</small><h4>${cur.t}</h4><p>${VDESC[cur.id] || SHORT[cur.id][1]}</p><div class="cpv-media"><button type="button" class="cpv-pill" data-act="cp-media" data-k="audio" data-id="${cur.id}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15.5a1.5 1.5 0 0 1 1.5-1.5H7v5H5.5A1.5 1.5 0 0 1 4 17.5z"/><path d="M20 15.5a1.5 1.5 0 0 0-1.5-1.5H17v5h1.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>Audio</button><button type="button" class="cpv-pill" data-act="cp-media" data-k="video" data-id="${cur.id}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-2.5v8l-5-2.5z"/></svg>Video</button></div><button class="btn cpv-start" data-act="cp-itopic" data-id="${cur.id}">Start</button></div></div>`;
     const list = prev.length ? `<h3 class="cpv-h">Previous Lessons</h3><div class="cpv-list">${prev.map(x => `<button type="button" class="cpv-row" data-act="cp-itopic" data-id="${x.l.id}"><span class="cpv-n" style="background:${VCOL[x.k % VCOL.length]}">${x.k + 1}</span><span class="cpv-t"><b>${x.l.t}</b><small>Lesson ${x.k + 1}</small></span><span class="cpv-go">${ic('chev', 16, 2.2)}</span></button>`).join('')}</div>` : '';
     const skip = allDone ? '' : `<button type="button" class="cpv-skip" data-act="cp-istart">Go to Make a Craving Plan</button>`;
     return `<div class="cp-wrap cpv"><h1 class="cpv-title">Cravings</h1>${head}${list}${skip}</div>`;
@@ -405,6 +405,48 @@
   const finalBody = (l, extra) => { extra = extra || ''; if (!isFinalOpt() || l.blocks.length < 2) return l.blocks.map(blockHTML).join('') + extra; return blockHTML(l.blocks[0]) + `<div class="cps-rest" hidden>${l.blocks.slice(1).map(blockHTML).join('')}${extra}</div><button type="button" class="cps-more" data-act="cp-more">Read more</button>`; };
   const TICK = '<svg class="cps-tick" viewBox="0 0 28 28" width="26" height="26"><circle class="cps-tc" cx="14" cy="14" r="11" fill="none" stroke="#fff" stroke-width="2.4"/><path class="cps-tp" d="M8.5 14.5l3.8 3.8 7.2-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const LPHOTO = { m1: 'onb-3.jpg', m2: 'onb-2.jpg', m3: 'onb-4.jpg', m4: 'onb-1.jpg', m5: 'onb-7.jpg' };
+  /* ---- Audio + Video lesson pages: the lesson text is read aloud (speech synthesis) ---- */
+  const plain = h => String(h).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const segsOf = l => { const out = []; l.blocks.forEach(b => { if (b[0] === 'ul' || b[0] === 'ol') b[1].forEach(x => out.push(plain(x))); else if (b[0] === 'h') out.push(plain(b[1])); else plain(b[1]).split(/(?<=[.!?])\s+/).forEach(x => { if (x) out.push(x); }); }); return out.filter(Boolean); };
+  const I_PLAY = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>', I_PAUSE = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>', I_REPLAY = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg>';
+  function makePlayer(segs, ui) {
+    const syn = window.speechSynthesis, can = !!(syn && typeof SpeechSynthesisUtterance !== 'undefined');
+    let i = -1, playing = false, tok = 0, timer = null, finished = false;
+    const stopAll = () => { tok++; clearTimeout(timer); if (can) { try { syn.cancel(); } catch (e) { } } };
+    const next = () => { if (i + 1 >= segs.length) { playing = false; finished = true; ui.done(); return; } speak(i + 1); };
+    const wait = (k, my) => { clearTimeout(timer); timer = setTimeout(() => { if (playing && tok === my) next(); }, Math.max(1200, segs[k].split(' ').length * 380)); };
+    function speak(k) {
+      i = k; stopAll(); const my = tok; ui.seg(k, segs.length);
+      const est = Math.max(1200, segs[k].split(' ').length * 380), t0 = Date.now();
+      const after = () => { if (!(playing && tok === my)) return; const el = Date.now() - t0; if (el < est * .4) { clearTimeout(timer); timer = setTimeout(() => { if (playing && tok === my) next(); }, est - el); } else next(); };   // no voice available: keep a reading pace
+      if (can) { try { const u = new SpeechSynthesisUtterance(segs[k]); u.lang = 'en-US'; u.rate = .95; u.onend = after; u.onerror = after; syn.speak(u); } catch (e) { wait(k, my); } } else wait(k, my);
+    }
+    return {
+      play() { playing = true; finished = false; ui.state(true); speak(i < 0 || i >= segs.length - 1 && finished ? 0 : Math.max(i, 0)); },
+      pause() { playing = false; stopAll(); ui.state(false); },
+      toggle() { if (playing) this.pause(); else { if (finished || i >= segs.length) i = -1; this.play(); } },
+      seek(k) { playing = true; finished = false; ui.state(true); speak(k); },
+      destroy() { playing = false; stopAll(); }
+    };
+  }
+  function openMedia(kind, id) {
+    const l = lessonOf(id); if (!l) return; const segs = segsOf(l), isA = kind === 'audio', photo = LPHOTO[l.id] || 'onb-1.jpg';
+    const ctl = `<div class="cpm-ctl"><button type="button" class="cpm-pp" data-act="cpm-toggle" aria-label="Play or pause">${I_PLAY}</button><div class="cpm-bar"><i></i></div><span class="cpm-n">1 / ${segs.length}</span></div>`;
+    const tx = `<div class="cpm-text">${segs.map((t, k) => `<span class="cpm-s" data-act="cpm-seek" data-i="${k}">${esc(t)} </span>`).join('')}</div>`;
+    const html = isA
+      ? `${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpm"><div class="cpm-art"><img src="assets/${photo}" alt=""><span class="cpm-badge">${SVG(I_HEAD, 16)}Audio lesson</span></div><h1 class="cpp-t">${l.t}</h1><p class="cpm-hint">Press play and just listen. The line being read is highlighted.</p>${tx}</div></div><div class="cpm-foot">${ctl}</div>`
+      : `${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpm"><div class="cpm-vid"><img src="assets/${photo}" alt=""><div class="cpm-cap"><span></span></div><span class="cpm-badge">${SVG(I_VID, 16)}Video lesson</span></div>${ctl}<h1 class="cpp-t">${l.t}</h1><p class="cpm-hint">The video explains this lesson. Tap any line below to jump to it.</p>${tx}</div></div>`;
+    const lay = pushLayer(html, 'md-layer cp-layer cpm-layer ' + (isA ? 'cpm-audio' : 'cpm-video'));
+    const pp = $('.cpm-pp', lay), bar = $('.cpm-bar i', lay), nn = $('.cpm-n', lay), cap = $('.cpm-cap span', lay), spans = $$('.cpm-s', lay), vid = $('.cpm-vid', lay);
+    const pl = lay._pl = makePlayer(segs, {
+      state: on => { pp.innerHTML = on ? I_PAUSE : I_PLAY; if (vid) vid.classList.toggle('playing', on); },
+      seg: (k, n) => { spans.forEach((x, j) => { x.classList.toggle('cur', j === k); x.classList.toggle('past', j < k); }); bar.style.width = ((k + 1) / n * 100) + '%'; nn.textContent = (k + 1) + ' / ' + n; if (cap) cap.textContent = segs[k]; const c = spans[k]; if (c && !vid) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); },
+      done: () => { pp.innerHTML = I_REPLAY; if (vid) vid.classList.remove('playing'); }
+    });
+    const watch = setInterval(() => { if (!lay.isConnected) { pl.destroy(); clearInterval(watch); } }, 400);
+    setTimeout(() => pl.play(), 450);
+    return lay;
+  }
   function openLessonPage(l) {   // lesson opens as a full page with a back arrow
     const dn = !!INTRO.opened[l.id], fin = isFinalOpt();
     const btn = dn ? `<button class="btn ok seen" data-act="cp-lgot" data-id="${l.id}">${TICK}<span>${fin ? 'Marked as completed' : 'Marked as done'}</span></button>` : `<button class="btn" data-act="cp-lgot" data-id="${l.id}">${fin ? 'Mark as completed' : 'Got it'}</button>`;
@@ -489,7 +531,9 @@
     'cp-start': () => { freshRun(); openIntro(); },
     'fpr-go': el => { const l = layerOf(el); if (l) popLayer(l); setTimeout(openIntro, 250); },      // the result screen and the "one more step" sheet open the same cravings flow
     'focus-open': () => { freshRun(); openIntro(); },
-    'cp-media': el => toast(el.dataset.k === 'audio' ? 'Audio version coming soon' : 'Video version coming soon'),
+    'cp-media': el => { if (el.dataset.id) return openMedia(el.dataset.k, el.dataset.id); toast(el.dataset.k === 'audio' ? 'Audio version coming soon' : 'Video version coming soon'); },
+    'cpm-toggle': el => { const l = el.closest('.layer'); l && l._pl && l._pl.toggle(); },
+    'cpm-seek': el => { const l = el.closest('.layer'); l && l._pl && l._pl.seek(+el.dataset.i); },
     'cp-itopic': el => {
       if (document.documentElement.dataset.opt !== '2') return openTopic(lessonOf(el.dataset.id));
       const it = el.closest('.cpi-item'), was = it.classList.contains('open');   // expand / collapse in place (one open at a time)
