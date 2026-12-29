@@ -454,7 +454,7 @@
   }
   function openLessonPage(l, audio) {   // lesson opens as a full page with a back arrow (audio = the same page, read aloud)
     const dn = !l.skill && !!INTRO.opened[l.id], fin = isFinalOpt();
-    const btn = l.skill ? `<button class="btn" data-act="cps-go" data-id="${l.id}">Start skill practice</button>` : dn ? `<button class="btn ok seen" data-act="cp-lgot" data-id="${l.id}">${TICK}<span>${fin ? 'Marked as completed' : 'Marked as done'}</span></button>` : `<button class="btn" data-act="cp-lgot" data-id="${l.id}">${fin ? 'Mark as completed' : 'Got it'}</button>`;
+    const btn = l.skill && document.documentElement.dataset.tab === 'c' ? `<button class="btn" data-act="cpc-done" data-id="${l.id}">Mark as done</button>` : l.skill ? `<button class="btn" data-act="cps-go" data-id="${l.id}">Start skill practice</button>` : dn ? `<button class="btn ok seen" data-act="cp-lgot" data-id="${l.id}">${TICK}<span>${fin ? 'Marked as completed' : 'Marked as done'}</span></button>` : `<button class="btn" data-act="cp-lgot" data-id="${l.id}">${fin ? 'Mark as completed' : 'Got it'}</button>`;
     const extra = `<div class="cpp-end">${btn}</div>`, showNow = dn;   // Final: the button appears at the end of the text once Read more is opened
     const segs = audio ? segsOf(l) : null;
     const ctl = audio ? `<div class="cpm-foot"><div class="cpm-ctl"><button type="button" class="cpm-pp" data-act="cpm-toggle" aria-label="Play or pause">${I_PLAY}</button><div class="cpm-bar"><i></i></div><span class="cpm-n">1 / ${segs.length}</span></div></div>` : '';
@@ -701,6 +701,7 @@
   Object.assign(ACT, { 'ci-start': () => { if (window.startCheckin) window.startCheckin(); } });
   window.CP_SKILLS = () => { try { pushLayer(skillsHTML(), 'md-layer cp-layer cpi-layer cps-layer'); } catch (e) { } };
   Object.assign(ACT, { 'cps-start': el => { const l = window.CP_SKILL_PAGE(el.dataset.id); if (l) openLessonPage(l); },
+    'cpc-done': () => { S.cpXP = (S.cpXP || 0) + 20; bumpStreak(); S.cpOpened = {}; S.cpPos = null; save(); $$('.layer').forEach(l => popLayer(l)); go('home'); renderHome(); toast('Activity done +20'); },
     'cps-go': el => { const a = ACTS.find(x => x.id === el.dataset.id); if (a) startAct(a); } });
   /* ───────── Journaling Final: write a journal entry, see past entries ───────── */
   const MOODS = [['great', 'Great', '#DDEBDF', '#2E7D4F', 'M8 14c1 2.2 2.4 3 4 3s3-.8 4-3'], ['good', 'Good', '#E1E9F5', '#3B6794', 'M8 15c1.2 1.4 2.4 2 4 2s2.8-.6 4-2'], ['okay', 'Okay', '#F6E8C9', '#8A5E14', 'M8.5 15.5h7'], ['low', 'Low', '#E8E2F5', '#5B47B8', 'M8 16.5c1.2-1.4 2.4-2 4-2s2.8.6 4 2'], ['rough', 'Rough', '#F4DCD8', '#A4453B', 'M8 17c1-2.2 2.4-3 4-3s3 .8 4 3']];
