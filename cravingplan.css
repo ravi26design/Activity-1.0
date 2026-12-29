@@ -1220,3 +1220,8 @@ html[data-opt="4"] .oh-top .oh-ttl b,html[data-opt="4"] .oh-top .oh-ttl b.r,html
 /* completed lesson button = green */
 .cpp-end .btn.ok,.cpp-foot .btn.ok,.cpp-end .btn.seen,.cpp-foot .btn.seen{background:#2E9E62!important;color:#fff!important;box-shadow:0 6px 16px rgba(46,158,98,.28)}
 .cpp-end .btn.ok .cps-tick,.cpp-foot .btn.ok .cps-tick{stroke:#fff}
+.cpf-art.ph,.cpv-art.ph{padding:0!important;background:#E3E8EF}
+.cpf-art.ph img,.cpv-art.ph img{width:100%;height:100%;object-fit:cover;display:block}
+html[data-opt="4"] .cpf-art.ph{height:150px}
+/* lesson card photo: same aspect ratio as the photo on the lesson page (310:237) */
+.cpf-art.ph,.cpv-art.ph,html[data-opt="4"] .cpf-art.ph{height:auto!important;aspect-ratio:310/237}
