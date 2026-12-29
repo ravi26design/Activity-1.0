@@ -128,7 +128,7 @@
       ['p', 'Remember: triggers affect your brain and cause cravings even if you’ve decided to stop. Changing your behavior and limiting exposure to triggers is essential to maintaining sobriety. Take some time to reflect and think about:'],
       ['ul', ['What are some of the strongest triggers for you?', 'What particular triggers might be a problem in the near future?', 'What strategies could you use to prevent exposure to or cope with these triggers?']]] }
   ];
-  const lessonOf = id => LESSONS.find(x => x.id === id);
+  const lessonOf = id => LESSONS.find(x => x.id === id) || (window.CP_SKILL_PAGE && window.CP_SKILL_PAGE(id));
   /* Only these activities are shown for now. The other worksheets stay in ACTS and come back by adding their ids here. */
   const ENABLED = ['craving-plan', 'triggers', 'track'];
   const VIS = ACTS.filter(a => ENABLED.includes(a.id));
@@ -453,8 +453,8 @@
     return l.blocks.map(b => b[0] === 'h' ? `<h3 class="cp-h3">${sp(plain(b[1]))}</h3>` : (b[0] === 'ul' || b[0] === 'ol') ? `<${b[0]} class="cp-ls">${b[1].map(x => `<li>${sp(plain(x))}</li>`).join('')}</${b[0]}>` : `<p class="cp-lp">${plain(b[1]).split(/(?<=[.!?])\s+/).filter(Boolean).map(sp).join('')}</p>`).join('');
   }
   function openLessonPage(l, audio) {   // lesson opens as a full page with a back arrow (audio = the same page, read aloud)
-    const dn = !!INTRO.opened[l.id], fin = isFinalOpt();
-    const btn = dn ? `<button class="btn ok seen" data-act="cp-lgot" data-id="${l.id}">${TICK}<span>${fin ? 'Marked as completed' : 'Marked as done'}</span></button>` : `<button class="btn" data-act="cp-lgot" data-id="${l.id}">${fin ? 'Mark as completed' : 'Got it'}</button>`;
+    const dn = !l.skill && !!INTRO.opened[l.id], fin = isFinalOpt();
+    const btn = l.skill ? `<button class="btn" data-act="cps-go" data-id="${l.id}">Start skill practice</button>` : dn ? `<button class="btn ok seen" data-act="cp-lgot" data-id="${l.id}">${TICK}<span>${fin ? 'Marked as completed' : 'Marked as done'}</span></button>` : `<button class="btn" data-act="cp-lgot" data-id="${l.id}">${fin ? 'Mark as completed' : 'Got it'}</button>`;
     const extra = `<div class="cpp-end">${btn}</div>`, showNow = dn;   // Final: the button appears at the end of the text once Read more is opened
     const segs = audio ? segsOf(l) : null;
     const ctl = audio ? `<div class="cpm-foot"><div class="cpm-ctl"><button type="button" class="cpm-pp" data-act="cpm-toggle" aria-label="Play or pause">${I_PLAY}</button><div class="cpm-bar"><i></i></div><span class="cpm-n">1 / ${segs.length}</span></div></div>` : '';
@@ -686,8 +686,15 @@
     const list = others.length ? `<h3 class="cpv-h">Previous Skills</h3><div class="cpf-list">${others.map(o => { const t = FTINT[o.k % FTINT.length]; return `<button type="button" class="cpf-row" data-act="cps-start" data-id="${o.x[0]}"><span class="cpf-i" style="background:${t[0]};color:${t[1]}">${ic(A(o.x[0]).ic, 24, 1.8)}</span><span class="cpf-t"><b>${o.x[1]}</b>${chip(done(o.x[0]))}</span><span class="cpv-go">${ic('chev', 16, 2.2)}</span></button>`; }).join('')}</div>` : '';
     return `${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf"><h1 class="cpv-title">Skills</h1><h3 class="cpv-h">Today’s Skill</h3>${card}${list}</div></div>`;
   }
+  const SKCACHE = {};
+  window.CP_SKILL_PAGE = id => {
+    const sk = SKILLS.find(x => x[0] === id), A = ACTS.find(x => x.id === id); if (!sk || !A) return null;
+    if (!SKCACHE[id]) { LPHOTO[id] = sk[3]; SKCACHE[id] = { id, skill: true, t: sk[1], mins: A.mins, blocks: [['p', A.intro || sk[2]], ['h', 'What you will do'], ['ol', (A.steps || []).map(st => `<b>${st.t}.</b> ${st.d || ''}`)], ['p', `It takes about ${A.mins} minutes. Your answers are saved to your Journaling, so you can come back to them any time.`]] }; }
+    return SKCACHE[id];
+  };
   window.CP_SKILLS = () => { try { pushLayer(skillsHTML(), 'md-layer cp-layer cpi-layer cps-layer'); } catch (e) { } };
-  Object.assign(ACT, { 'cps-start': el => { const a = ACTS.find(x => x.id === el.dataset.id); if (a) startAct(a); } });
+  Object.assign(ACT, { 'cps-start': el => { const l = window.CP_SKILL_PAGE(el.dataset.id); if (l) openLessonPage(l); },
+    'cps-go': el => { const a = ACTS.find(x => x.id === el.dataset.id); if (a) startAct(a); } });
   function journalHTML() {
     const list = nb().slice().reverse(), demo = [['craving-plan', 'Walk and call a friend'], ['triggers', 'Stress after work'], ['track', 'Felt a craving at 5pm, it passed']];
     const row = (t, d, sub, id) => { const a = actOf(t) || VIS[0]; return `<button type="button" class="cpj-row" ${id ? `data-act="cpj-open" data-id="${id}"` : 'tabindex="-1"'}><span class="cpj-ic">${ic(a.ic, 22, 1.8)}</span><span class="cpj-t"><b>${esc(a.t)}</b><small>${esc(sub)}</small><em>${d}</em></span>${ic('chev', 16, 2.2)}</button>`; };
