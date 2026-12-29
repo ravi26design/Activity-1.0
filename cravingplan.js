@@ -722,12 +722,13 @@
   const jRepaint = () => { if (JL.layer && JL.layer.isConnected) { const b = $('.layer-body', JL.layer); if (b) b.parentElement.innerHTML = journalHTML(); } };
   function jEditor(e, m0) {
     e = e || {}; const cur = { mood: e.mood || m0 || 'good', crav: e.crav || 'No craving' };
-    const lay = pushLayer(`${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf cpj"><h1 class="cpv-title">${e.id ? 'Edit entry' : 'New entry'}</h1><p class="cpj-sub">${dateWord(e.date || today())}</p>
-      <h3 class="cpj-q">How are you feeling?</h3><div class="cpj-moods cpj-pick">${MOODS.map(m => `<button type="button" class="cpj-mb${m[0] === cur.mood ? ' on' : ''}" data-act="cpj-mood" data-m="${m[0]}" style="--bg:${m[2]};--fg:${m[3]}">${face(m[0], 30)}<span>${m[1]}</span></button>`).join('')}</div>
-      <h3 class="cpj-q">Give it a title <i>(optional)</i></h3><input class="cpj-in" id="cpj-title" maxlength="60" placeholder="e.g. A steady day" value="${esc(e.title || '')}">
-      <h3 class="cpj-q">What is on your mind?</h3><textarea class="cpj-ta" id="cpj-text" rows="6" placeholder="Write about your day, what you felt and what you noticed.">${esc(e.text || '')}</textarea>
-      <h3 class="cpj-q">Any cravings today?</h3><div class="cpj-chips">${CRAV.map(c => `<button type="button" class="cpj-chip${c === cur.crav ? ' on' : ''}" data-act="cpj-crav" data-c="${c}">${c}</button>`).join('')}</div>
-      <h3 class="cpj-q">What helped? <i>(optional)</i></h3><textarea class="cpj-ta" id="cpj-help" rows="3" placeholder="e.g. a walk, calling a friend, breathing">${esc(e.helped || '')}</textarea><div class="cpj-gap"></div></div></div>
+    const sec = (n, q, opt, inner) => `<section class="cpj-sec"><h3 class="cpj-q"><i class="cpj-n">${n}</i>${q}${opt ? ' <em>(optional)</em>' : ''}</h3>${inner}</section>`;
+    const starters = ['Today I felt…', 'Something I noticed…', 'I am grateful for…'];
+    const lay = pushLayer(`${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf cpj"><h1 class="cpv-title">${e.id ? 'Edit entry' : 'New entry'}</h1><span class="cpj-date">${ic('clock', 15, 2)}${dateWord(e.date || today())}</span>
+      ${sec(1, 'How are you feeling?', 0, `<div class="cpj-moods cpj-pick">${MOODS.map(m => `<button type="button" class="cpj-mb${m[0] === cur.mood ? ' on' : ''}" data-act="cpj-mood" data-m="${m[0]}" style="--bg:${m[2]};--fg:${m[3]}">${face(m[0], 32)}<span>${m[1]}</span></button>`).join('')}</div>`)}
+      ${sec(2, 'Write about your day', 0, `<input class="cpj-in" id="cpj-title" maxlength="60" placeholder="Title (optional)" value="${esc(e.title || '')}"><textarea class="cpj-ta" id="cpj-text" rows="6" placeholder="What is on your mind? Write about your day, what you felt and what you noticed.">${esc(e.text || '')}</textarea><div class="cpj-chips cpj-st">${starters.map(t => `<button type="button" class="cpj-chip sm" data-act="cpj-starter" data-t="${t}">${t}</button>`).join('')}</div>`)}
+      ${sec(3, 'Any cravings today?', 0, `<div class="cpj-chips cpj-cr">${CRAV.map(c => `<button type="button" class="cpj-chip${c === cur.crav ? ' on' : ''}" data-act="cpj-crav" data-c="${c}">${c}</button>`).join('')}</div>`)}
+      ${sec(4, 'What helped?', 1, `<textarea class="cpj-ta" id="cpj-help" rows="3" placeholder="e.g. a walk, calling a friend, breathing">${esc(e.helped || '')}</textarea>`)}<div class="cpj-gap"></div></div></div>
       <div class="cpj-foot"><button class="btn" data-act="cpj-save">Save entry</button></div>`, 'md-layer cp-layer cps-layer cpj-layer cpj-edit');
     lay._j = { cur, id: e.id && !e.demo ? e.id : null, date: e.date || today() }; return lay;
   }
@@ -744,6 +745,7 @@
     'cpj-edit': el => { const e = jbook().find(x => x.id === el.dataset.id); if (e) { popLayer(el.closest('.layer')); jEditor(e); } },
     'cpj-del': el => { S.journal = jbook().filter(x => x.id !== el.dataset.id); save(); popLayer(el.closest('.layer')); jRepaint(); toast('Entry deleted'); },
     'cpj-mood': el => { const l = el.closest('.layer'); l._j.cur.mood = el.dataset.m; $$('.cpj-pick .cpj-mb', l).forEach(b => b.classList.toggle('on', b === el)); },
+    'cpj-starter': el => { const l = el.closest('.layer'), t = $('#cpj-text', l); t.value = (t.value ? t.value.replace(/\s*$/, ' ') : '') + el.dataset.t + ' '; t.focus(); },
     'cpj-crav': el => { const l = el.closest('.layer'); l._j.cur.crav = el.dataset.c; $$('.cpj-chip', l).forEach(b => b.classList.toggle('on', b === el)); },
     'cpj-save': el => {
       const l = el.closest('.layer'), v = l._j, text = $('#cpj-text', l).value.trim();

@@ -1358,3 +1358,24 @@ html[data-opt="4"] .cpf-art.ph{height:150px}
 .cpj-art .cpj-mb span{color:#4A525C}
 .cpj-mini{margin:2px 0 14px;gap:7px}
 .cpj-mini .cpj-mb{border-radius:16px;padding:9px 2px 7px;font-size:11px}
+/* New entry page */
+.cpj-edit .cpv-title{margin:6px 0 10px!important}
+.cpj-date{display:inline-flex;align-items:center;gap:6px;background:#E3ECF8;color:#3B6794;border-radius:999px;padding:7px 13px;font:700 13.5px/1 'Inter',system-ui,sans-serif;margin-bottom:18px}
+.cpj-sec{background:#fff;border-radius:28px;padding:18px 16px 18px;margin-bottom:14px;box-shadow:0 4px 18px rgba(30,40,60,.06)}
+.cpj-sec .cpj-q{display:flex;align-items:center;gap:10px;font:800 17px/1.2 'Inter','Manrope',system-ui,sans-serif!important;color:#15181D;margin:0 0 14px}
+.cpj-q em{font-style:normal;font-weight:600;color:#8A93A0;font-size:13.5px}
+.cpj-n{flex:0 0 26px;height:26px;border-radius:50%;background:#E3ECF8;color:#3B6794;font:800 13px/26px 'Inter',system-ui,sans-serif;text-align:center;font-style:normal}
+.cpj-pick{margin:0;gap:7px}
+.cpj-pick .cpj-mb{padding:12px 2px 10px;border-radius:18px}
+.cpj-pick .cpj-mb.on{box-shadow:0 4px 12px rgba(30,40,60,.12)}
+.cpj-sec .cpj-in{margin-bottom:10px;background:#F6F8FB;border-color:transparent}
+.cpj-sec .cpj-ta{background:#F6F8FB;border-color:transparent;border-radius:20px}
+.cpj-sec .cpj-in:focus,.cpj-sec .cpj-ta:focus{background:#fff;border-color:#3B6794}
+.cpj-st{margin-top:10px}
+.cpj-chip.sm{padding:8px 13px;font-size:13px;background:#F6F8FB;border-color:transparent;color:#3B6794}
+.cpj-cr .cpj-chip{flex:1;text-align:center;padding:13px 6px;background:#F6F8FB;border-color:transparent}
+.cpj-cr .cpj-chip.on{background:#3B6794;color:#fff}
+/* each mood keeps its own colour; the chosen one is outlined and lifted */
+.cpj-pick .cpj-mb{background:var(--bg)!important;color:var(--fg)!important;border:2px solid transparent;opacity:.78;transform:scale(.97)}
+.cpj-pick .cpj-mb span{color:var(--fg)}
+.cpj-pick .cpj-mb.on{opacity:1;transform:scale(1.04);border-color:var(--fg);box-shadow:0 6px 14px rgba(30,40,60,.16)}
