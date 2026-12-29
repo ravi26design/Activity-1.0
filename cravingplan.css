@@ -1164,3 +1164,10 @@ html[data-opt="4"] .cpf .cpv-h{font-family:'Inter','Manrope',system-ui,sans-seri
 .cpf-chip{display:inline-flex;align-items:center;gap:6px;font:700 15px/1 'Inter','Manrope',system-ui,sans-serif;font-style:normal;padding:7px 13px;border-radius:999px}
 .cpf-chip.pd{background:#F7E8C8;color:#7A5316}
 .cpf-chip.ok{background:#DDEFE3;color:#1E6B43}
+/* Final: tighter top spacing */
+html[data-opt="4"] .cpi-layer.cpv-on .fin-head{padding-bottom:0!important;margin-bottom:0!important;min-height:0!important}
+html[data-opt="4"] .cpf{padding-top:0}
+html[data-opt="4"] .cpf .cpv-title{margin:2px 0 12px!important}
+html[data-opt="4"] .cpf .cpv-h{margin:0 0 10px!important}
+html[data-opt="4"] .cpf-art{height:128px}
+html[data-opt="4"] .cpf-card{margin-bottom:20px}
