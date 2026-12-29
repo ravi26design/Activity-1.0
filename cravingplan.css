@@ -1556,3 +1556,13 @@ html[data-tab="c"] #ci-root .rr-next .rr-meta{display:none!important}
 .cpc-t span{color:currentColor}
 .cpc-t span svg{stroke:currentColor!important;color:currentColor!important}
 .cpc-t.g span svg path,.cpc-t.g span svg polygon{stroke:#1F5A3A!important}
+/* Check + Activity: How are you feeling (emotion sliders) */
+html[data-tab="c"] #ci-root .em-list{gap:12px;padding-bottom:96px}
+html[data-tab="c"] #ci-root .em-row{border-radius:26px!important;padding:16px 18px 14px!important;box-shadow:0 6px 22px rgba(30,40,60,.06)!important}
+html[data-tab="c"] #ci-root .em-top{display:flex;align-items:center;gap:12px;margin-bottom:6px!important}
+html[data-tab="c"] #ci-root .em-row .em-ic{width:40px!important;height:40px!important;border-radius:14px!important}
+html[data-tab="c"] #ci-root .q-wrap .scards .em-row .s-q,html[data-tab="c"] #ci-root .em-row .s-q{font:700 17px/1.2 'Inter',system-ui,sans-serif!important;color:#15181D!important;text-align:left!important}
+html[data-tab="c"] #ci-root .q-wrap .scards .em-row .s-val,html[data-tab="c"] #ci-root .em-row .s-val{font:700 13.5px/1 'Inter',system-ui,sans-serif!important;padding:8px 12px!important;border-radius:999px;background:var(--ila,#EEF3F8);color:var(--ild,#3E6E9E)!important;min-height:0!important;margin:0!important;text-align:center;white-space:nowrap}
+html[data-tab="c"] #ci-root .em-row .s-range{height:34px!important}
+html[data-tab="c"] #ci-root .em-row .s-range::-webkit-slider-runnable-track{height:10px!important;border-radius:10px!important}
+html[data-tab="c"] #ci-root .em-row .s-range::-webkit-slider-thumb{width:28px!important;height:28px!important;margin-top:-9px!important;border-width:5px!important}
