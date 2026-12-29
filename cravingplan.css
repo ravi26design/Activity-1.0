@@ -1351,3 +1351,8 @@ html[data-opt="4"] .cpf-art.ph{height:150px}
 .cpj-acts .btn:not(.ghost){background:#3B6794!important;color:#fff!important}
 .cpj-del{background:#fff!important;color:#A4453B!important;border:1.5px solid #F0CFCB!important;flex:0 0 38%!important}
 .cpj-acts .btn.cpj-del{color:#A4453B!important;background:#fff!important;border:1.5px solid #F0CFCB!important}
+/* Journaling home: same card anatomy as Today's Lesson */
+.cpf-art.cpj-art{aspect-ratio:auto!important;height:auto!important;padding:22px 12px!important;background:linear-gradient(135deg,#E3ECF8,#EEF1F8 60%,#F4E9E4)!important;display:flex;align-items:center}
+.cpj-art .cpj-moods{margin:0;width:100%}
+.cpj-art .cpj-mb{box-shadow:0 3px 10px rgba(30,40,60,.08);padding:12px 2px 9px}
+.cpj-art .cpj-mb span{color:#4A525C}
