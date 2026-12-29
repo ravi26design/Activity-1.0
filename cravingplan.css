@@ -1409,3 +1409,13 @@ html[data-opt="4"] .cpf-art.ph{height:150px}
 .cpj-sec .cpj-in,.cpj-sec .cpj-ta{background:#fff!important;border:1.5px solid #CBD3DF!important}
 .cpj-sec .cpj-in:focus,.cpj-sec .cpj-ta:focus{border-color:#3B6794!important;box-shadow:0 0 0 3px rgba(59,103,148,.14)}
 .cpj-chip.sm{background:#fff!important;border:1.5px solid #CBD3DF!important}
+/* craving level picker */
+.cpj-cvs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.cpj-cv{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:#fff;border:1.5px solid #CBD3DF;border-radius:22px;padding:14px 6px 12px;cursor:pointer;transition:all .18s;font-family:'Inter',system-ui,sans-serif}
+.cpj-cvi{width:46px;height:46px;border-radius:50%;background:var(--bg);color:var(--fg);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.cpj-cv b{font:800 15px/1.1 'Inter',system-ui,sans-serif;color:#15181D}
+.cpj-cv small{font:500 11.5px/1.25 'Inter',system-ui,sans-serif;color:#7A8493}
+.cpj-cv.on{background:var(--bg);border-color:var(--fg);box-shadow:0 6px 14px rgba(30,40,60,.12);transform:translateY(-1px)}
+.cpj-cv.on .cpj-cvi{background:#fff}
+.cpj-cv.on b{color:var(--fg)}
+.cpj-cv.on small{color:var(--fg);opacity:.85}

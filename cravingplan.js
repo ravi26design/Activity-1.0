@@ -702,6 +702,7 @@
   const mood = m => MOODS.find(x => x[0] === m) || MOODS[2];
   const face = (m, w) => { const x = mood(m); return `<svg viewBox="0 0 24 24" width="${w || 26}" height="${w || 26}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="9.8" r=".5" fill="currentColor"/><circle cx="15" cy="9.8" r=".5" fill="currentColor"/><path d="${x[4]}"/></svg>`; };
   const CRAV = ['No craving', 'Mild', 'Strong'];
+  const CRAVS = [['No craving', '#DDEBDF', '#2E7D4F', 'Feeling steady'], ['Mild', '#F6E8C9', '#8A5E14', 'A small urge'], ['Strong', '#F4DCD8', '#A4453B', 'Hard to resist']];
   const jbook = () => (S.journal = S.journal || []);
   const JDEMO = () => [['good', 'Had a calm evening after the walk. Used square breathing when the urge showed up around 5pm and it passed in a few minutes.', 'Mild', 'Breathing and a short walk', 1], ['okay', 'Work was stressful and I felt tense. Texted Sam, which helped more than I expected.', 'Strong', 'Talking to Sam', 3], ['great', 'First full week without using. Proud of myself and sleeping better.', 'No craving', 'Routine and sleep', 6]].map((d, n) => ({ id: 'demo' + n, demo: 1, title: ['A calm evening after the walk', 'A stressful day at work', 'First full week without using'][n], mood: d[0], text: d[1], crav: d[2], helped: d[3], date: daysAgo(d[4]) }));
   const jAll = () => { const own = jbook().map(e => Object.assign({ kind: 'j' }, e)), sk = nb().map(e => ({ kind: 'n', id: e.id, date: e.date, type: e.type, a: e.a })); const all = own.concat(sk); return all.length ? all.sort((a, b) => String(b.date).localeCompare(String(a.date))) : JDEMO(); };
@@ -725,7 +726,7 @@
     const lay = pushLayer(`${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf cpj"><h1 class="cpv-title">${e.id ? 'Edit entry' : 'New entry'}</h1><span class="cpj-date">${ic('clock', 15, 2)}${dateWord(e.date || today())}</span>
       ${sec(1, 'How are you feeling?', 0, `<div class="cpj-moods cpj-pick">${MOODS.map(m => `<button type="button" class="cpj-mb${m[0] === cur.mood ? ' on' : ''}" data-act="cpj-mood" data-m="${m[0]}" style="--bg:${m[2]};--fg:${m[3]}">${face(m[0], 32)}<span>${m[1]}</span></button>`).join('')}</div>`)}
       ${sec(2, 'Write about your day', 0, `<input class="cpj-in" id="cpj-title" maxlength="60" placeholder="Title (optional)" value="${esc(e.title || '')}"><textarea class="cpj-ta" id="cpj-text" rows="6" placeholder="What is on your mind? Write about your day, what you felt and what you noticed.">${esc(e.text || '')}</textarea><div class="cpj-chips cpj-st">${starters.map(t => `<button type="button" class="cpj-chip sm" data-act="cpj-starter" data-t="${t}">${t}</button>`).join('')}</div>`)}
-      ${sec(3, 'Any cravings today?', 0, `<div class="cpj-chips cpj-cr">${CRAV.map(c => `<button type="button" class="cpj-chip${c === cur.crav ? ' on' : ''}" data-act="cpj-crav" data-c="${c}">${c}</button>`).join('')}</div>`)}
+      ${sec(3, 'Any cravings today?', 0, `<div class="cpj-cvs">${CRAVS.map(c => `<button type="button" class="cpj-cv${c[0] === cur.crav ? ' on' : ''}" data-act="cpj-crav" data-c="${c[0]}" style="--bg:${c[1]};--fg:${c[2]}"><span class="cpj-cvi">${c[0] === 'No craving' ? SVG('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 22) : ic(c[0] === 'Mild' ? 'wave' : 'flame', 22, 1.9)}</span><b>${c[0] === 'No craving' ? 'None' : c[0]}</b><small>${c[3]}</small></button>`).join('')}</div>`)}
       ${sec(4, 'What helped?', 1, `<textarea class="cpj-ta" id="cpj-help" rows="3" placeholder="e.g. a walk, calling a friend, breathing">${esc(e.helped || '')}</textarea>`)}<div class="cpj-gap"></div></div></div>
       <div class="cpj-foot"><button class="btn" data-act="cpj-save">Save entry</button></div>`, 'md-layer cp-layer cps-layer cpj-layer cpj-edit');
     lay._j = { cur, id: e.id && !e.demo ? e.id : null, date: e.date || today() }; return lay;
@@ -750,7 +751,7 @@
     'cpj-del': el => { S.journal = jbook().filter(x => x.id !== el.dataset.id); save(); popLayer(el.closest('.layer')); jRepaint(); toast('Entry deleted'); },
     'cpj-mood': el => { const l = el.closest('.layer'); l._j.cur.mood = el.dataset.m; $$('.cpj-pick .cpj-mb', l).forEach(b => b.classList.toggle('on', b === el)); },
     'cpj-starter': el => { const l = el.closest('.layer'), t = $('#cpj-text', l); t.value = (t.value ? t.value.replace(/\s*$/, ' ') : '') + el.dataset.t + ' '; t.focus(); },
-    'cpj-crav': el => { const l = el.closest('.layer'); l._j.cur.crav = el.dataset.c; $$('.cpj-chip', l).forEach(b => b.classList.toggle('on', b === el)); },
+    'cpj-crav': el => { const l = el.closest('.layer'); l._j.cur.crav = el.dataset.c; $$('.cpj-cv', l).forEach(b => b.classList.toggle('on', b === el)); },
     'cpj-save': el => {
       const l = el.closest('.layer'), v = l._j, text = $('#cpj-text', l).value.trim();
       if (!text) { toast('Write a few words first'); $('#cpj-text', l).focus(); return; }
