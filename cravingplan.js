@@ -731,8 +731,14 @@
     lay._j = { cur, id: e.id && !e.demo ? e.id : null, date: e.date || today() }; return lay;
   }
   function jView(e) {
-    const m = mood(e.mood), row = (k, v) => v ? `<div class="cpj-fact"><small>${k}</small><b>${esc(v)}</b></div>` : '';
-    return pushLayer(`${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf cpj"><div class="cpj-vh"><span class="cpj-m big" style="background:${m[2]};color:${m[3]}">${face(e.mood, 34)}</span><div><h1 class="cpv-title">${esc(jTitle(e))}</h1><p class="cpj-sub">${dateWord(e.date)} · Feeling ${m[1].toLowerCase()}</p></div></div><div class="cpj-card"><p class="cpj-body">${esc(e.text).replace(/\n/g, '<br>')}</p></div>${row('Cravings', e.crav)}${row('What helped', e.helped)}${e.demo ? '<p class="cpj-note">This is an example entry.</p>' : `<div class="cpj-acts"><button class="btn" data-act="cpj-edit" data-id="${e.id}">Edit entry</button><button class="btn ghost cpj-del" data-act="cpj-del" data-id="${e.id}">Delete</button></div>`}</div></div>`, 'md-layer cp-layer cps-layer cpj-layer');
+    const m = mood(e.mood), sec = (q, inner) => `<section class="cpj-sec"><h3 class="cpj-q">${q}</h3>${inner}</section>`;
+    const helped = e.helped ? sec('What helped', `<p class="cpj-body">${esc(e.helped)}</p>`) : '';
+    const foot = e.demo ? '' : `<div class="cpj-foot cpj-acts"><button class="btn" data-act="cpj-edit" data-id="${e.id}">Edit entry</button><button class="btn ghost cpj-del" data-act="cpj-del" data-id="${e.id}">Delete</button></div>`;
+    return pushLayer(`${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf cpj"><h1 class="cpv-title">${esc(jTitle(e))}</h1><span class="cpj-date">${ic('clock', 15, 2)}${dateWord(e.date)}</span>
+      ${sec('How you were feeling', `<div class="cpj-moods cpj-pick cpj-one"><span class="cpj-mb on" style="--bg:${m[2]};--fg:${m[3]}">${face(e.mood, 34)}<span>${m[1]}</span></span></div>`)}
+      ${sec('What you wrote', `<p class="cpj-body">${esc(e.text).replace(/\n/g, '<br>')}</p>`)}
+      ${sec('Cravings today', `<div class="cpj-chips cpj-cr"><span class="cpj-chip on">${esc(e.crav || 'No craving')}</span></div>`)}
+      ${helped}${e.demo ? '<p class="cpj-note">This is an example entry.</p>' : ''}<div class="cpj-gap"></div></div></div>${foot}`, 'md-layer cp-layer cps-layer cpj-layer');
   }
   window.CP_JOURNAL = () => { try { JL.layer = pushLayer(journalHTML(), 'md-layer cp-layer cps-layer cpj-layer'); } catch (e) { } };
   const jFind = id => jAll().find(x => x.id === id);

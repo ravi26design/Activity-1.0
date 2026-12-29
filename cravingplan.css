@@ -1380,3 +1380,12 @@ html[data-opt="4"] .cpf-art.ph{height:150px}
 .cpj-pick .cpj-mb span{color:var(--fg)}
 .cpj-pick .cpj-mb.on{opacity:1;transform:scale(1.04);border-color:var(--fg);box-shadow:0 6px 14px rgba(30,40,60,.16)}
 .cpj-n{display:none!important}
+/* entry page: same cards as New entry */
+.cpj-one{justify-content:flex-start}
+.cpj-one .cpj-mb{flex:0 0 auto;min-width:92px;padding:12px 16px 10px;transform:none;cursor:default;box-shadow:none}
+.cpj-sec .cpj-body{font-size:16.5px;line-height:1.6;color:#2A313A}
+.cpj-cr .cpj-chip{cursor:default}
+.cpj-foot.cpj-acts{display:flex;gap:10px;margin-top:0}
+.cpj-foot.cpj-acts .btn{flex:1;height:58px}
+.cpj-foot.cpj-acts .btn.cpj-del{flex:0 0 36%}
+.cpj-cr .cpj-chip:only-child{flex:0 0 auto;padding:11px 24px}
