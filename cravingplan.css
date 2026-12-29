@@ -1356,3 +1356,5 @@ html[data-opt="4"] .cpf-art.ph{height:150px}
 .cpj-art .cpj-moods{margin:0;width:100%}
 .cpj-art .cpj-mb{box-shadow:0 3px 10px rgba(30,40,60,.08);padding:12px 2px 9px}
 .cpj-art .cpj-mb span{color:#4A525C}
+.cpj-mini{margin:2px 0 14px;gap:7px}
+.cpj-mini .cpj-mb{border-radius:16px;padding:9px 2px 7px;font-size:11px}
