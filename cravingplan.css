@@ -1301,3 +1301,7 @@ html[data-opt="4"] .cpf-art.ph{height:150px}
 .cpj-t b{font:800 16px/1.2 'Inter',system-ui,sans-serif}
 .cpj-t small{font-size:14px;color:#4A525C;line-height:1.3}
 .cpj-t em{font-style:normal;font-size:12.5px;color:#8A93A0}
+/* Skills Final = same look as the lessons screen */
+.cps-layer{background:#F4F6FA!important}
+.cps-layer .fin-head{background:transparent!important}
+.cps-layer .fin-head .plain-btn{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 3px 12px rgba(30,40,60,.12);display:flex;align-items:center;justify-content:center;color:#15181D}

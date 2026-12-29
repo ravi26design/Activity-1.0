@@ -677,7 +677,17 @@
     }, 1000));
   })();
   /* Skills Final / Journaling Final tabs: jump straight to those screens */
-  window.CP_SKILLS = () => { try { const nx = VIS.find(a => unlocked(a.id) && !entries(a.id).length); startAct(nx || VIS[0]); } catch (e) { } };
+  const SKPHOTO = { 'craving-plan': 'onb-5.jpg', triggers: 'onb-6.jpg', track: 'onb-7.jpg' };
+  const SKDESC = { 'craving-plan': 'Pick a few coping strategies and write how you will use each one.', triggers: 'Find the people, places and moods that set your cravings off.', track: 'Note when a trigger showed up and what happened.' };
+  function skillsHTML() {
+    const done = a => entries(a.id).length > 0, cur = VIS.find(a => !done(a)) || VIS[0], others = VIS.map((a, k) => ({ a, k })).filter(x => x.a.id !== cur.id).reverse();
+    const chip = d => `<em class="cpf-chip ${d ? 'ok' : 'pd'}">${d ? SVG('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 15) + 'Done' : SVG('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', 15) + 'Pending'}</em>`;
+    const card = `<div class="cpf-card"><div class="cpf-art ph"><img src="assets/${SKPHOTO[cur.id] || 'onb-5.jpg'}" alt=""></div><div class="cpf-body"><h4>${cur.t}</h4><p>${SKDESC[cur.id] || BLURB[cur.id] || ''}</p><div class="cpf-act"><button class="btn cpf-start" data-act="cps-start" data-id="${cur.id}">${done(cur) ? 'Practise again' : 'Start'}</button></div></div></div>`;
+    const list = others.length ? `<h3 class="cpv-h">Previous Skills</h3><div class="cpf-list">${others.map(x => { const t = FTINT[x.k % FTINT.length]; return `<button type="button" class="cpf-row" data-act="cps-start" data-id="${x.a.id}"><span class="cpf-i" style="background:${t[0]};color:${t[1]}">${ic(x.a.ic, 24, 1.8)}</span><span class="cpf-t"><b>${x.a.t}</b>${chip(done(x.a))}</span><span class="cpv-go">${ic('chev', 16, 2.2)}</span></button>`; }).join('')}</div>` : '';
+    return `${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf"><h1 class="cpv-title">Skills</h1><h3 class="cpv-h">Today’s Skill</h3>${card}${list}</div></div>`;
+  }
+  window.CP_SKILLS = () => { try { pushLayer(skillsHTML(), 'md-layer cp-layer cpi-layer cps-layer'); } catch (e) { } };
+  Object.assign(ACT, { 'cps-start': el => { const a = actOf(el.dataset.id); if (a) startAct(a); } });
   function journalHTML() {
     const list = nb().slice().reverse(), demo = [['craving-plan', 'Walk and call a friend'], ['triggers', 'Stress after work'], ['track', 'Felt a craving at 5pm, it passed']];
     const row = (t, d, sub, id) => { const a = actOf(t) || VIS[0]; return `<button type="button" class="cpj-row" ${id ? `data-act="cpj-open" data-id="${id}"` : 'tabindex="-1"'}><span class="cpj-ic">${ic(a.ic, 22, 1.8)}</span><span class="cpj-t"><b>${esc(a.t)}</b><small>${esc(sub)}</small><em>${d}</em></span>${ic('chev', 16, 2.2)}</button>`; };
