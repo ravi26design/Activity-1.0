@@ -3,7 +3,7 @@
   try {
     if (!S.onboarded) { S.onboarded = true; S.name = S.name || 'John'; }
     if (!S.history || !S.history.length) S.history = [{ date: today(), overall: 57, vals: { meds: 7, cravings: 5, risk: 5, stress: 5, emotions: 5, body: 5, drive: 4 }, raw: {} }];
-    var __t=''; try{__t=localStorage.getItem('rudra_opt_tab')||''}catch(e){} if(__t==='c'){ S.lastCheckin=null; S.focusDone=null; S.cpOpened={}; S.cpDrafts={}; } else if(S.lastCheckin !== today()) S.lastCheckin = today();
+    var __t=''; try{__t=localStorage.getItem('rudra_opt_tab')||''}catch(e){} if(__t==='c'){ S.cActDone=null; S.cActDone=null; S.lastCheckin=null; S.focusDone=null; S.cpOpened={}; S.cpDrafts={}; } else if(S.lastCheckin !== today()) S.lastCheckin = today();
     S.firstMonday = null; save();
   } catch (e) { }
 })();
@@ -23,7 +23,7 @@ window.addEventListener('DOMContentLoaded', function () { try { ['me-logout', 'm
   function paint(){ var c=d.getAttribute('data-tab'); [].forEach.call(bar.children,function(b){b.setAttribute('aria-selected',b.dataset.t===c)}) }
   bar.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return; d.setAttribute('data-opt',b.dataset.o); d.setAttribute('data-tab',b.dataset.t); try{localStorage.setItem(KEY,b.dataset.o); localStorage.setItem(KEY+'_tab',b.dataset.t)}catch(x){} paint(); theme();
     /* every option starts from the Home page */
-    try{ [].slice.call(document.querySelectorAll('.layer')).forEach(function(l){popLayer(l)}); S.cpPos=null; if(b.dataset.t==='c'){ S.lastCheckin=null; S.focusDone=null; S.cpOpened={}; S.cpDrafts={}; } save(); go('home'); }catch(x){}
+    try{ [].slice.call(document.querySelectorAll('.layer')).forEach(function(l){popLayer(l)}); S.cpPos=null; if(b.dataset.t==='c'){ S.cActDone=null; S.lastCheckin=null; S.focusDone=null; S.cpOpened={}; S.cpDrafts={}; } save(); go('home'); }catch(x){}
     setTimeout(function(){ if(b.dataset.t==='s'&&window.CP_SKILLS) window.CP_SKILLS(); if(b.dataset.t==='j'&&window.CP_JOURNAL) window.CP_JOURNAL(); if(b.dataset.t==='c'&&window.startCheckin) window.startCheckin(); },350); });
   document.body.appendChild(bar); paint();
   function theme(){ try{ applyTheme('light'); }catch(x){} }

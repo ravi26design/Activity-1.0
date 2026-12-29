@@ -702,7 +702,7 @@
   window.CP_SKILLS = () => { try { pushLayer(skillsHTML(), 'md-layer cp-layer cpi-layer cps-layer'); } catch (e) { } };
   Object.assign(ACT, { 'cps-start': el => { const l = window.CP_SKILL_PAGE(el.dataset.id); if (l) openLessonPage(l); },
     'cpc-done': () => {
-      S.cpXP = (S.cpXP || 0) + 20; bumpStreak(); S.cpOpened = {}; S.cpPos = null; save();
+      S.cpXP = (S.cpXP || 0) + 20; bumpStreak(); S.cpOpened = {}; S.cpPos = null; S.cActDone = today(); save();
       const lv = lvInfo(S.cpXP), stk = (S.cpStreak && S.cpStreak.n) || 1;
       pushLayer(`<div class="cpc-ok"><div class="cpc-top"><span class="cpc-tick">${ic('check', 46, 2.8)}</span><h1>Activity complete</h1><p>Great work. Every practice makes the next craving easier to ride out.</p></div>
         <div class="cpc-card"><div class="cpc-tiles"><div class="cpc-t g"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1F5A3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8L3.5 9.7l5.9-.9z"/></svg></span><b>+20 XP</b><small>Earned today</small></div><div class="cpc-t c"><span>${ic('flame', 22, 2)}</span><b>${stk} day${stk > 1 ? 's' : ''}</b><small>Practice streak</small></div></div>
