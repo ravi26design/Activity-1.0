@@ -1505,3 +1505,6 @@ html[data-tab="c"] #ci-root .choice b{flex:1;min-width:0;white-space:normal;text
 html[data-tab="c"] #ci-root:has(.choices .choice) .ci-foot{display:none}
 html[data-tab="c"] #ci-root .choice{padding:14px 56px 14px 14px!important}
 html[data-tab="c"] #ci-root .choice b{font-size:16px!important}
+html[data-tab="c"] #ci-root .q-wrap,html[data-tab="c"] #ci-root .q-ctx,html[data-tab="c"] #ci-root .q-text,html[data-tab="c"] #ci-root .q-memory{text-align:center!important}
+html[data-tab="c"] #ci-root .q-wrap{display:flex;flex-direction:column;align-items:center}
+html[data-tab="c"] #ci-root .q-wrap{display:block!important}
