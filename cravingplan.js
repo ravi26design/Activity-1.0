@@ -671,9 +671,7 @@
     const track = () => setInterval(() => { try { const p = place(), a = p ? JSON.stringify(p) : '', b = S.cpPos ? JSON.stringify(S.cpPos) : ''; if (a !== b) { S.cpPos = p; save(); } } catch (e) { } }, 400);
     window.addEventListener('DOMContentLoaded', () => setTimeout(() => {
       try {
-        const tab = document.documentElement.dataset.tab;   // Skills Final / Journaling Final never restore the Craving Plan or lessons pages
-        if (S.onboarded && !$$('.layer').length && (tab === 's' || tab === 'j')) { S.cpPos = null; save(); if (tab === 's') window.CP_SKILLS(); else window.CP_JOURNAL(); }
-        else if (saved && S.onboarded && !$$('.layer').length) { if (saved.v === 'intro') openIntro(); else if (saved.v === 'act' && actOf(saved.id)) startAct(actOf(saved.id)); }
+        S.cpPos = null; save();   // a refresh always lands on Home: no page is restored
       } catch (e) { }
       track();
     }, 1000));
