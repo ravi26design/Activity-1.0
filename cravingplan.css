@@ -1308,3 +1308,46 @@ html[data-opt="4"] .cpf-art.ph{height:150px}
 .cpj-d{display:block;font-style:normal;font-size:14px;color:#4A525C;line-height:1.3;margin-top:3px}
 .cpj-dt{font-size:12.5px;color:#8A93A0}
 .cpj-layer .cpj-note{font-size:13px;color:#8A6D1F;background:#FBF1D6;border-radius:12px;padding:9px 12px;margin:16px 0}
+
+/* ───── Journaling Final: our style ───── */
+.cpj-sub{font-size:15px;color:#6B7480;margin:0 0 16px;line-height:1.4}
+.cpj-hero{background:#fff;border-radius:30px;padding:20px 18px 18px;box-shadow:0 6px 24px rgba(30,40,60,.07);margin-bottom:22px}
+.cpj-hq small{display:block;font:700 12.5px/1 'Inter',system-ui,sans-serif;color:#3B6794;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.cpj-hq b{display:block;font:800 21px/1.2 'Inter','Manrope',system-ui,sans-serif;color:#15181D}
+.cpj-moods{display:flex;gap:8px;margin:16px 0 4px}
+.cpj-mb{flex:1;min-width:0;border:0;border-radius:18px;padding:10px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;font:700 11.5px/1 'Inter',system-ui,sans-serif}
+.cpj-pick .cpj-mb{background:#EEF1F6;color:#7A8493;border:2px solid transparent;transition:all .18s}
+.cpj-pick .cpj-mb.on{background:var(--bg);color:var(--fg);border-color:var(--fg)}
+.cpj-write{width:100%;height:58px;border-radius:999px!important;background:#3B6794!important;color:#fff!important;font:700 17px/1 'Inter',system-ui,sans-serif;margin-top:14px}
+.cpj-note{font-size:13px;color:#8A6D1F;background:#FBF1D6;border-radius:12px;padding:9px 12px;margin:0 0 12px}
+.cpj-r{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:0;border-radius:26px;padding:16px;box-shadow:0 4px 18px rgba(30,40,60,.06);width:100%;cursor:pointer;color:#15181D}
+.cpj-m{flex:0 0 50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.cpj-m.big{flex-basis:60px;height:60px}
+.cpj-rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cpj-rt b{font:800 16px/1.2 'Inter',system-ui,sans-serif}
+.cpj-rt small{font-size:14px;color:#4A525C;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cpj-rt em{font-style:normal;font-size:12.5px;color:#8A93A0}
+.cpj-r>.cpv-go{color:#9AA3AE}
+.cpj-q{font:800 17px/1.2 'Inter',system-ui,sans-serif;color:#15181D;margin:20px 0 10px}
+.cpj-q i{font-style:normal;font-weight:600;color:#8A93A0;font-size:14px}
+.cpj-in,.cpj-ta{width:100%;box-sizing:border-box;border:1.5px solid #DDE3EC;border-radius:20px;background:#fff;padding:14px 16px;font:500 16px/1.45 'Inter',system-ui,sans-serif;color:#15181D;outline:0;resize:none}
+.cpj-in:focus,.cpj-ta:focus{border-color:#3B6794;box-shadow:0 0 0 3px rgba(59,103,148,.14)}
+.cpj-chips{display:flex;gap:8px;flex-wrap:wrap}
+.cpj-chip{border:1.5px solid #DDE3EC;background:#fff;color:#4A525C;border-radius:999px;padding:11px 18px;font:700 14.5px/1 'Inter',system-ui,sans-serif;cursor:pointer}
+.cpj-chip.on{background:#3B6794;border-color:#3B6794;color:#fff}
+.cpj-gap{height:96px}
+.cpj-foot{position:sticky;bottom:0;padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,#F4F6FA 70%,rgba(244,246,250,0));z-index:6}
+.cpj-foot .btn{width:100%;height:58px;border-radius:999px!important;background:#3B6794!important;color:#fff!important;font:700 17px/1 'Inter',system-ui,sans-serif}
+.cpj-vh{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.cpj-vh .cpv-title{margin:0;font-size:26px}
+.cpj-vh .cpj-sub{margin:4px 0 0}
+.cpj-card{background:#fff;border-radius:26px;padding:18px;box-shadow:0 4px 18px rgba(30,40,60,.06);margin:16px 0 12px}
+.cpj-body{margin:0;font-size:16.5px;line-height:1.6;color:#2A313A}
+.cpj-fact{background:#fff;border-radius:22px;padding:14px 18px;margin-bottom:10px;box-shadow:0 4px 18px rgba(30,40,60,.05)}
+.cpj-fact small{display:block;font:700 12px/1 'Inter',system-ui,sans-serif;color:#8A93A0;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.cpj-fact b{font:700 16px/1.3 'Inter',system-ui,sans-serif;color:#15181D}
+.cpj-acts{display:flex;gap:10px;margin-top:16px}
+.cpj-acts .btn{flex:1;height:54px;border-radius:999px!important;font:700 16px/1 'Inter',system-ui,sans-serif}
+.cpj-acts .btn:not(.ghost){background:#3B6794!important;color:#fff!important}
+.cpj-del{background:#fff!important;color:#A4453B!important;border:1.5px solid #F0CFCB!important;flex:0 0 38%!important}
+.cpj-acts .btn.cpj-del{color:#A4453B!important;background:#fff!important;border:1.5px solid #F0CFCB!important}

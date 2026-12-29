@@ -699,17 +699,59 @@
   window.CP_SKILLS = () => { try { pushLayer(skillsHTML(), 'md-layer cp-layer cpi-layer cps-layer'); } catch (e) { } };
   Object.assign(ACT, { 'cps-start': el => { const l = window.CP_SKILL_PAGE(el.dataset.id); if (l) openLessonPage(l); },
     'cps-go': el => { const a = ACTS.find(x => x.id === el.dataset.id); if (a) startAct(a); } });
+  /* ───────── Journaling Final: write a journal entry, see past entries ───────── */
+  const MOODS = [['great', 'Great', '#DDEBDF', '#2E7D4F', 'M8 14c1 2.2 2.4 3 4 3s3-.8 4-3'], ['good', 'Good', '#E1E9F5', '#3B6794', 'M8 15c1.2 1.4 2.4 2 4 2s2.8-.6 4-2'], ['okay', 'Okay', '#F6E8C9', '#8A5E14', 'M8.5 15.5h7'], ['low', 'Low', '#E8E2F5', '#5B47B8', 'M8 16.5c1.2-1.4 2.4-2 4-2s2.8.6 4 2'], ['rough', 'Rough', '#F4DCD8', '#A4453B', 'M8 17c1-2.2 2.4-3 4-3s3 .8 4 3']];
+  const mood = m => MOODS.find(x => x[0] === m) || MOODS[2];
+  const face = (m, w) => { const x = mood(m); return `<svg viewBox="0 0 24 24" width="${w || 26}" height="${w || 26}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="9.8" r=".5" fill="currentColor"/><circle cx="15" cy="9.8" r=".5" fill="currentColor"/><path d="${x[4]}"/></svg>`; };
+  const CRAV = ['No craving', 'Mild', 'Strong'];
+  const jbook = () => (S.journal = S.journal || []);
+  const JDEMO = () => [['good', 'Had a calm evening after the walk. Used square breathing when the urge showed up around 5pm and it passed in a few minutes.', 'Mild', 'Breathing and a short walk', 1], ['okay', 'Work was stressful and I felt tense. Texted Sam, which helped more than I expected.', 'Strong', 'Talking to Sam', 3], ['great', 'First full week without using. Proud of myself and sleeping better.', 'No craving', 'Routine and sleep', 6]].map((d, n) => ({ id: 'demo' + n, demo: 1, mood: d[0], text: d[1], crav: d[2], helped: d[3], date: daysAgo(d[4]) }));
+  const jAll = () => { const own = jbook().map(e => Object.assign({ kind: 'j' }, e)), sk = nb().map(e => ({ kind: 'n', id: e.id, date: e.date, type: e.type, a: e.a })); const all = own.concat(sk); return all.length ? all.sort((a, b) => String(b.date).localeCompare(String(a.date))) : JDEMO(); };
+  const JL = { layer: null };
+  const jRow = e => {
+    if (e.kind === 'n') { const a = actOf(e.type) || VIS[0]; return `<button type="button" class="cpj-r" data-act="cpj-open" data-id="${e.id}"><span class="cpj-m" style="background:#E3ECF8;color:#3B6794">${ic(a.ic, 24, 1.8)}</span><span class="cpj-rt"><b>${esc(a.t)}</b><small>${esc(preview(a, e.a) || 'Saved entry')}</small><em>Skill practice · ${dateWord(e.date)}</em></span><span class="cpv-go">${ic('chev', 16, 2.2)}</span></button>`; }
+    const m = mood(e.mood); return `<button type="button" class="cpj-r" data-act="cpj-view" data-id="${e.id}"><span class="cpj-m" style="background:${m[2]};color:${m[3]}">${face(e.mood)}</span><span class="cpj-rt"><b>${esc(e.title || m[1] + ' day')}</b><small>${esc(e.text)}</small><em>${dateWord(e.date)}${e.crav && e.crav !== 'No craving' ? ' · ' + esc(e.crav) + ' craving' : ''}</em></span><span class="cpv-go">${ic('chev', 16, 2.2)}</span></button>`;
+  };
   function journalHTML() {
-    const real = nb().slice().reverse(), A = id => ACTS.find(x => x.id === id) || VIS[0];
-    const demo = [['square-breathing', 'Felt calmer after four rounds', 0], ['urge-surfing', 'The urge peaked and passed in 10 minutes', 1], ['support', 'Texted Sam when the craving hit', 2], ['distract', 'Went for a short walk', 3]].map(d => ({ demo: 1, type: d[0], txt: d[1], date: new Date(Date.now() - (d[2] + 1) * 864e5).toISOString().slice(0, 10) }));
-    const list = real.length ? real.map(e => ({ id: e.id, type: e.type, date: e.date, txt: (A(e.type) && preview(A(e.type), e.a)) || 'Saved entry' })) : demo;
-    const top = list[0], rest = list.slice(1), ph = t => (SKILLS.find(x => x[0] === t) || [])[3] || 'onb-5.jpg';
-    const card = `<div class="cpf-card"><div class="cpf-art ph"><img src="assets/${ph(top.type)}" alt=""></div><div class="cpf-body"><h4>${esc(A(top.type).t)}</h4><p>${esc(top.txt)}</p><div class="cpf-act">${top.demo ? '<button class="btn cpf-start" data-act="cpj-new">Write an entry</button>' : `<button class="btn cpf-start" data-act="cpj-open" data-id="${top.id}">View entry</button>`}${window.CP_SKILL_PAGE(top.type) ? mediaBtns(top.type) : ''}</div></div></div>`;
-    const rows = rest.map((e, k) => { const t = FTINT[(k + 1) % FTINT.length]; return `<button type="button" class="cpf-row" ${e.demo ? 'data-act="cpj-new"' : `data-act="cpj-open" data-id="${e.id}"`}><span class="cpf-i" style="background:${t[0]};color:${t[1]}">${ic(A(e.type).ic, 24, 1.8)}</span><span class="cpf-t"><b>${esc(A(e.type).t)}</b><em class="cpj-d">${esc(e.txt)}</em><em class="cpj-d cpj-dt">${fmtD(e.date)}</em></span><span class="cpv-go">${ic('chev', 16, 2.2)}</span></button>`; }).join('');
-    return `${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf"><h1 class="cpv-title">Journaling</h1><h3 class="cpv-h">Latest Entry</h3>${card}${rest.length ? `<h3 class="cpv-h">Previous Entries</h3><div class="cpf-list">${rows}</div>` : ''}${real.length ? '' : '<p class="cpj-note">Example entries. Yours will show here after you save a skill practice.</p>'}</div></div>`;
+    const list = jAll(), demo = !!list[0] && list[0].demo, tdy = jbook().find(e => e.date === today());
+    const week = list.filter(e => e.kind !== 'n' || true).length;
+    const hero = `<div class="cpj-hero"><div class="cpj-hq"><small>Today’s prompt</small><b>${tdy ? 'You wrote today. Add more if you like.' : 'How are you feeling today?'}</b></div><div class="cpj-moods">${MOODS.map(m => `<button type="button" class="cpj-mb" data-act="cpj-new" data-m="${m[0]}" style="background:${m[2]};color:${m[3]}" aria-label="${m[1]}">${face(m[0], 30)}<span>${m[1]}</span></button>`).join('')}</div><button class="btn cpj-write" data-act="cpj-new">Write an entry</button></div>`;
+    return `${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf cpj"><h1 class="cpv-title">Journaling</h1><p class="cpj-sub">A private place to write down how you are doing.</p>${hero}<h3 class="cpv-h">Previous Entries</h3>${demo ? '<p class="cpj-note">Example entries. Yours will show here after you write one.</p>' : ''}<div class="cpf-list">${list.map(jRow).join('')}</div></div></div>`;
   }
-  window.CP_JOURNAL = () => { try { pushLayer(journalHTML(), 'md-layer cp-layer cpi-layer cps-layer cpj-layer'); } catch (e) { } };
-  Object.assign(ACT, { 'cpj-new': () => window.CP_SKILLS(), 'cpj-open': el => { const e = nb().find(x => x.id === el.dataset.id), a = e && actOf(e.type); if (a) { openAct(a); load(e); } } });
+  const jRepaint = () => { if (JL.layer && JL.layer.isConnected) { const b = $('.layer-body', JL.layer); if (b) b.parentElement.innerHTML = journalHTML(); } };
+  function jEditor(e, m0) {
+    e = e || {}; const cur = { mood: e.mood || m0 || 'good', crav: e.crav || 'No craving' };
+    const lay = pushLayer(`${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf cpj"><h1 class="cpv-title">${e.id ? 'Edit entry' : 'New entry'}</h1><p class="cpj-sub">${dateWord(e.date || today())}</p>
+      <h3 class="cpj-q">How are you feeling?</h3><div class="cpj-moods cpj-pick">${MOODS.map(m => `<button type="button" class="cpj-mb${m[0] === cur.mood ? ' on' : ''}" data-act="cpj-mood" data-m="${m[0]}" style="--bg:${m[2]};--fg:${m[3]}">${face(m[0], 30)}<span>${m[1]}</span></button>`).join('')}</div>
+      <h3 class="cpj-q">Give it a title <i>(optional)</i></h3><input class="cpj-in" id="cpj-title" maxlength="60" placeholder="e.g. A steady day" value="${esc(e.title || '')}">
+      <h3 class="cpj-q">What is on your mind?</h3><textarea class="cpj-ta" id="cpj-text" rows="6" placeholder="Write about your day, what you felt and what you noticed.">${esc(e.text || '')}</textarea>
+      <h3 class="cpj-q">Any cravings today?</h3><div class="cpj-chips">${CRAV.map(c => `<button type="button" class="cpj-chip${c === cur.crav ? ' on' : ''}" data-act="cpj-crav" data-c="${c}">${c}</button>`).join('')}</div>
+      <h3 class="cpj-q">What helped? <i>(optional)</i></h3><textarea class="cpj-ta" id="cpj-help" rows="3" placeholder="e.g. a walk, calling a friend, breathing">${esc(e.helped || '')}</textarea><div class="cpj-gap"></div></div></div>
+      <div class="cpj-foot"><button class="btn" data-act="cpj-save">Save entry</button></div>`, 'md-layer cp-layer cps-layer cpj-layer cpj-edit');
+    lay._j = { cur, id: e.id && !e.demo ? e.id : null, date: e.date || today() }; return lay;
+  }
+  function jView(e) {
+    const m = mood(e.mood), row = (k, v) => v ? `<div class="cpj-fact"><small>${k}</small><b>${esc(v)}</b></div>` : '';
+    return pushLayer(`${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf cpj"><div class="cpj-vh"><span class="cpj-m big" style="background:${m[2]};color:${m[3]}">${face(e.mood, 34)}</span><div><h1 class="cpv-title">${esc(e.title || m[1] + ' day')}</h1><p class="cpj-sub">${dateWord(e.date)} · Feeling ${m[1].toLowerCase()}</p></div></div><div class="cpj-card"><p class="cpj-body">${esc(e.text).replace(/\n/g, '<br>')}</p></div>${row('Cravings', e.crav)}${row('What helped', e.helped)}${e.demo ? '<p class="cpj-note">This is an example entry.</p>' : `<div class="cpj-acts"><button class="btn" data-act="cpj-edit" data-id="${e.id}">Edit entry</button><button class="btn ghost cpj-del" data-act="cpj-del" data-id="${e.id}">Delete</button></div>`}</div></div>`, 'md-layer cp-layer cps-layer cpj-layer');
+  }
+  window.CP_JOURNAL = () => { try { JL.layer = pushLayer(journalHTML(), 'md-layer cp-layer cps-layer cpj-layer'); } catch (e) { } };
+  const jFind = id => jAll().find(x => x.id === id);
+  Object.assign(ACT, {
+    'cpj-new': el => jEditor(null, el && el.dataset && el.dataset.m),
+    'cpj-open': el => { const e = nb().find(x => x.id === el.dataset.id), a = e && actOf(e.type); if (a) { openAct(a); load(e); } },
+    'cpj-view': el => { const e = jFind(el.dataset.id); if (e) jView(e); },
+    'cpj-edit': el => { const e = jbook().find(x => x.id === el.dataset.id); if (e) { popLayer(el.closest('.layer')); jEditor(e); } },
+    'cpj-del': el => { S.journal = jbook().filter(x => x.id !== el.dataset.id); save(); popLayer(el.closest('.layer')); jRepaint(); toast('Entry deleted'); },
+    'cpj-mood': el => { const l = el.closest('.layer'); l._j.cur.mood = el.dataset.m; $$('.cpj-pick .cpj-mb', l).forEach(b => b.classList.toggle('on', b === el)); },
+    'cpj-crav': el => { const l = el.closest('.layer'); l._j.cur.crav = el.dataset.c; $$('.cpj-chip', l).forEach(b => b.classList.toggle('on', b === el)); },
+    'cpj-save': el => {
+      const l = el.closest('.layer'), v = l._j, text = $('#cpj-text', l).value.trim();
+      if (!text) { toast('Write a few words first'); $('#cpj-text', l).focus(); return; }
+      const rec = { id: v.id || 'j' + Date.now().toString(36), date: v.date, mood: v.cur.mood, crav: v.cur.crav, title: $('#cpj-title', l).value.trim(), text, helped: $('#cpj-help', l).value.trim() };
+      const b = jbook(), k = b.findIndex(x => x.id === rec.id); if (k >= 0) b[k] = rec; else b.push(rec);
+      save(); popLayer(l); jRepaint(); toast('Saved to Journaling');
+    }
+  });
   window.focusKey = () => 'cravings';   // today's activity is always Managing Cravings
   window.CP_ACTIVITIES = ACTS;
 })();
