@@ -1521,9 +1521,7 @@ html[data-tab="c"] #ci-root .rr-next .rr-meta{display:none!important}
 .cpc-xp{background:#DDEBDF;color:#1F5A3A;font:800 16px/1 'Inter',system-ui,sans-serif;padding:10px 18px;border-radius:999px}
 .cpc-ok small{margin-top:28px;font:600 13px/1 'Inter',system-ui,sans-serif;color:#9AA3AF}
 @keyframes cpcPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
-/* Audio mode: read-along style */
-.cpp-audio .layer-body p,.cpp-audio .layer-body li{font:600 21px/1.7 'Inter',system-ui,sans-serif!important;letter-spacing:-.005em;margin:0 0 22px}
-.cpp-audio .layer-body h2,.cpp-audio .layer-body h3{font:800 24px/1.25 'Inter',system-ui,sans-serif!important}
+/* Audio mode: read-along colours (text size unchanged) */
 .cpp-audio .cpm-s{color:#B5BDC8!important;background:none!important;padding:0!important;margin:0!important;transition:color .3s}
 .cpp-audio .cpm-s.past{color:#6E7885!important}
 .cpp-audio .cpm-s.cur{color:#15181D!important;background:linear-gradient(transparent 62%,#CFE0F5 62%)!important}
