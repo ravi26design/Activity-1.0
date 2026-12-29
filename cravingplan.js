@@ -514,7 +514,7 @@
         setTimeout(() => { if (id) { INTRO.opened[id] = 1; (S.cpOpened = S.cpOpened || {})[id] = 1; save(); } popLayer(lay); introPaint(); }, 1000);
       }, 750);
     },
-    'cp-more': el => { const r = $('.cps-rest', el.parentNode), open = r.hidden; r.hidden = !open; el.textContent = open ? 'Show less' : 'Read more'; if (open) setTimeout(() => r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50); },
+    'cp-more': el => { const r = $('.cps-rest', el.parentNode); if (!r) return; r.hidden = false; el.remove(); setTimeout(() => r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50); },
     'cp-itgot': el => {   // ring draws round the button, then a tick draws in, then "Marked as done"
       if (el.classList.contains('seen')) { closeTopic(); return; }
       if (el.dataset.busy) return; el.dataset.busy = 1; const id = INTRO.cur;
