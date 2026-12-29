@@ -1489,3 +1489,19 @@ html[data-tab="c"] #ci-root .rr-why{font:500 14.5px/1.35 'Inter',system-ui,sans-
 html[data-tab="c"] #ci-root .rr-nic{background:#DDEBDF!important;color:#2E7D4F!important}
 html[data-tab="c"] #ci-root .rr-meta span{background:#EEF1F6!important;color:#4A525C!important;font:700 13px/1 'Inter',system-ui,sans-serif}
 html[data-tab="c"] #ci-root .rd-card .btn{width:100%;height:58px;border-radius:999px!important;background:#3B6794!important;color:#fff!important;font:700 17px/1 'Inter',system-ui,sans-serif;border:0}
+
+/* Check + Activity: choice cards polish */
+html[data-tab="c"] #ci-root .q-text{margin-bottom:6px}
+html[data-tab="c"] #ci-root .choices{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+html[data-tab="c"] #ci-root .choice{position:relative;display:flex;align-items:center;gap:14px;min-height:76px;padding:14px 56px 14px 14px;border:1.5px solid transparent!important;transition:transform .15s,box-shadow .2s,border-color .2s,background .2s}
+html[data-tab="c"] #ci-root .choice:active{transform:scale(.98)}
+html[data-tab="c"] #ci-root .choice b{font:700 16.5px/1.3 'Inter',system-ui,sans-serif;color:#1B2430}
+html[data-tab="c"] #ci-root .choice .c-ic{width:48px;height:48px;border-radius:16px!important;flex:none;display:grid;place-items:center}
+html[data-tab="c"] #ci-root .choice::after{content:"";position:absolute;right:18px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;border:2px solid #C9D3E1;background:#fff;box-sizing:border-box;transition:all .2s}
+html[data-tab="c"] #ci-root .choice.sel::after,html[data-tab="c"] #ci-root .choice.on::after{border-color:#3B6794;background:#3B6794 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}
+html[data-tab="c"] #ci-root .choice.sel,html[data-tab="c"] #ci-root .choice.on{border-color:#3B6794!important;box-shadow:0 8px 22px rgba(59,103,148,.18)!important}
+html[data-tab="c"] #ci-root .q-memory{display:inline-block;background:#E3ECF8;color:#3B6794;font:700 12.5px/1 'Inter',system-ui,sans-serif;padding:7px 12px;border-radius:999px;margin:4px 0 2px}
+html[data-tab="c"] #ci-root .choice b{flex:1;min-width:0;white-space:normal;text-align:left}
+html[data-tab="c"] #ci-root:has(.choices .choice) .ci-foot{display:none}
+html[data-tab="c"] #ci-root .choice{padding:14px 56px 14px 14px!important}
+html[data-tab="c"] #ci-root .choice b{font-size:16px!important}

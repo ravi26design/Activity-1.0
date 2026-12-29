@@ -303,7 +303,7 @@ function speakScreen() {
 Object.assign(ACT, {
   'ci-adv': advance,
   'ci-speak': speakScreen,
-  'ci-pick': el => { CI.a.meds = +el.dataset.k; $$('.choice', CI.layer).forEach((b, i) => b.classList.toggle('sel', i === CI.a.meds)); updateQGauge(); if (/^No\b/.test(MED_OPTS[CI.a.meds][0])) { const k = CI.a.meds; moveOn(() => CI.a.meds === k); } },
+  'ci-pick': el => { CI.a.meds = +el.dataset.k; $$('.choice', CI.layer).forEach((b, i) => b.classList.toggle('sel', i === CI.a.meds)); updateQGauge(); if (document.documentElement.dataset.tab === 'c' || /^No\b/.test(MED_OPTS[CI.a.meds][0])) { const k = CI.a.meds; moveOn(() => CI.a.meds === k); } },
   'ci-yn': el => { CI.a.unreported = el.dataset.v; if (el.dataset.v === 'no') CI.a.dates = []; renderCI(); updateQGauge(); if (el.dataset.v === 'no') moveOn(() => CI.a.unreported === 'no'); },
   'ci-date': el => { const d = el.dataset.d, a = CI.a.dates || (CI.a.dates = []), i = a.indexOf(d); if (i >= 0) a.splice(i, 1); else a.push(d); el.classList.toggle('sel'); updateQGauge(); },
   'ci-cal': el => { const m = CI.cal.m + +el.dataset.d; CI.cal = { y: CI.cal.y + Math.floor(m / 12), m: ((m % 12) + 12) % 12 }; renderCI(); updateQGauge(); },
