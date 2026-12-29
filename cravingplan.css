@@ -1419,3 +1419,10 @@ html[data-opt="4"] .cpf-art.ph{height:150px}
 .cpj-cv.on .cpj-cvi{background:#fff}
 .cpj-cv.on b{color:var(--fg)}
 .cpj-cv.on small{color:var(--fg);opacity:.85}
+.cpj-gap{height:6px!important}
+.cpj-layer .cp-body{padding-bottom:0!important}
+.cpj-foot{padding-top:8px!important}
+.cpj-edit .cp-wrap{padding-bottom:0!important}
+.cpj-edit .cpj-sec:last-of-type{margin-bottom:0}
+.cpj-edit .cpj-gap{height:0!important}
+.cpj-edit .cpj-foot{padding-top:10px!important}
