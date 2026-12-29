@@ -694,6 +694,7 @@
     if (!SKCACHE[id]) { LPHOTO[id] = sk[3]; SKCACHE[id] = { id, skill: true, t: sk[1], mins: A.mins, blocks: [['p', (A.intro || sk[2]) + ' ' + (SKMORE[id] || '')], ['h', 'What you will do'], ['ol', (A.steps || []).map(st => `<b>${st.t}.</b> ${st.d || ''}`)], ['p', `It takes about ${A.mins} minutes. Your answers are saved to your Journaling, so you can come back to them any time.`]] }; }
     return SKCACHE[id];
   };
+  Object.assign(ACT, { 'ci-start': () => { if (window.startCheckin) window.startCheckin(); } });
   window.CP_SKILLS = () => { try { pushLayer(skillsHTML(), 'md-layer cp-layer cpi-layer cps-layer'); } catch (e) { } };
   Object.assign(ACT, { 'cps-start': el => { const l = window.CP_SKILL_PAGE(el.dataset.id); if (l) openLessonPage(l); },
     'cps-go': el => { const a = ACTS.find(x => x.id === el.dataset.id); if (a) startAct(a); } });
