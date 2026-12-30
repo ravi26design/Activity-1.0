@@ -1568,22 +1568,19 @@ html[data-tab="c"] #ci-root .em-row .s-range::-webkit-slider-runnable-track{heig
 html[data-tab="c"] #ci-root .em-row .s-range::-webkit-slider-thumb{width:28px!important;height:28px!important;margin-top:-9px!important;border-width:5px!important}
 
 /* Lesson complete: bottom sheet */
-.lcd-panel{max-height:none!important;background:#fff!important;border-radius:32px 32px 0 0!important;padding-bottom:26px!important}
-.lcd-body{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 22px 0;font-family:'Inter',system-ui,sans-serif}
-.lcd-tick{width:76px;height:76px;border-radius:50%;background:#3B6794;color:#fff;display:grid;place-items:center;margin-top:6px;box-shadow:0 0 0 9px #E3ECF8,0 0 0 19px #F0F5FB;animation:cpcPop .55s cubic-bezier(.2,1.4,.4,1) both}
-.lcd-tick svg{stroke:#fff}
-.lcd-body h2{font:800 24px/1.15 'Inter',system-ui,sans-serif!important;color:#15181D;margin:34px 0 6px!important}
-.lcd-body p{font:500 15px/1.4 'Inter',system-ui,sans-serif;color:#6B7480;margin:0 0 20px;max-width:280px}
-.lcd-card{width:100%;background:#F4F6FA;border-radius:22px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:12px}
-.lcd-row{display:flex;justify-content:space-between;align-items:center}
-.lcd-row b{font:800 15px/1.2 'Inter',system-ui,sans-serif;color:#15181D}
-.lcd-row em{font:700 12.5px/1 'Inter',system-ui,sans-serif;font-style:normal;color:#2E5E8E;background:#E3ECF8;padding:6px 10px;border-radius:999px}
-.lcd-seg{display:flex;gap:6px}
-.lcd-seg i{flex:1;height:8px;border-radius:8px;background:#DCE3EC}
-.lcd-seg i.on{background:#3B6794}
-.lcd-card small{font:600 13px/1.3 'Inter',system-ui,sans-serif;color:#6B7480}
-.lcd-go{width:100%;margin-top:18px;background:#3B6794!important;color:#fff!important;border-radius:999px;font:700 16px/1 'Inter',system-ui,sans-serif}
-.lcd-auto{width:100%;margin-top:14px;display:flex;flex-direction:column;gap:8px;align-items:center}
-.lcd-auto small{font:600 12px/1 'Inter',system-ui,sans-serif;color:#9AA3AF}
-.lcd-auto i{display:block;width:100%;height:4px;border-radius:4px;background:#E3EAF3;overflow:hidden}
-.lcd-auto u{display:block;height:100%;background:#3B6794;border-radius:4px;animation:cpcGo 3.2s linear both}
+.lcd-panel{max-height:none!important;background:#fff!important;border-radius:34px 34px 0 0!important;padding-bottom:44px!important}
+.lcd-body{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 28px 0;font-family:'Inter',system-ui,sans-serif}
+.lcd-anim{position:relative;width:112px;height:112px;display:grid;place-items:center;margin-top:8px}
+.lcd-anim i{position:absolute;inset:0;border-radius:50%;background:#DDEFE3;opacity:0}
+.lcd-r1{animation:lcdRing 1.8s .35s ease-out infinite}
+.lcd-r2{animation:lcdRing 1.8s 1.05s ease-out infinite}
+.lcd-ck{position:relative;z-index:1;overflow:visible}
+.lcd-f{transform-origin:48px 48px;animation:lcdPop .5s .45s cubic-bezier(.2,1.5,.4,1) both;opacity:0}
+.lcd-c{stroke-dasharray:240;stroke-dashoffset:240;animation:lcdDraw .55s ease-out forwards}
+.lcd-p{stroke-dasharray:60;stroke-dashoffset:60;animation:lcdDraw .4s .75s ease-out forwards}
+.lcd-body h2{font:800 25px/1.15 'Inter',system-ui,sans-serif!important;color:#15181D;margin:28px 0 8px!important;animation:lcdUp .5s .8s ease-out both}
+.lcd-body p{font:500 15.5px/1.4 'Inter',system-ui,sans-serif;color:#6B7480;margin:0;max-width:280px;animation:lcdUp .5s .95s ease-out both}
+@keyframes lcdDraw{to{stroke-dashoffset:0}}
+@keyframes lcdPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes lcdRing{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+@keyframes lcdUp{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
