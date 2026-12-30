@@ -1685,3 +1685,8 @@ html[data-tab="c"] #ci-root .em-row .s-val{background:none!important;padding:0!i
 html[data-tab="c"] #ci-root .yn{flex-direction:row!important;gap:12px!important}
 html[data-tab="c"] #ci-root .yn .choice{flex:1 1 0!important;width:auto!important;min-width:0;padding:14px 48px 14px 14px!important;min-height:68px!important}
 html[data-tab="c"] #ci-root .em-row .s-val{font-size:14px!important;font-weight:700!important}
+/* Home done card: equal top and bottom spacing */
+.rr-next.rr-done{padding:26px 20px!important}
+.rr-next.rr-done .rr-nh{margin:0!important;align-items:center}
+.rr-next.rr-done .rr-nh h2{margin:0 0 4px!important}
+.rr-next.rr-done .rr-why{margin:0!important}
