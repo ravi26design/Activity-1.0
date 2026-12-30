@@ -891,9 +891,9 @@ function renderScore(root) {
         <div class="rr-trend">${rrTrend(S.history.map(h => h.overall).slice(-7), overall)}</div></div></div>
     <p class="rr-ins"><b class="hi">${hi.label}</b> is your strongest area today. <b class="lo">${lo.label}</b> could use a little care.</p>
     ${e.base ? `<div class="rr-earn"><span class="rr-eic">${ic('check', 18, 2.8)}</span><div><b>Reflection complete</b></div><strong>+${usd(e.base)}</strong></div>` : ''}
-    <div class="rd-card rr-next"><div class="rr-nh"><span class="rr-nic t-${f.tone}">${ic(f.icon, 32, 1.7)}</span><div><h2>${document.documentElement.dataset.tab === 'c' ? 'Pause and Breathe' : f.page}</h2><p class="rr-why">${document.documentElement.dataset.tab === 'c' ? 'Slow your breathing to ride out an urge.' : f.why + '.'}</p></div></div>
+    <div class="rd-card rr-next"><div class="rr-nh"><span class="rr-nic t-${f.tone}">${ic(f.icon, 32, 1.7)}</span><div><h2>${document.documentElement.dataset.tab === 'c' ? 'What Cravings Can Look Like' : f.page}</h2><p class="rr-why">${document.documentElement.dataset.tab === 'c' ? 'A short lesson on how urges show up.' : f.why + '.'}</p></div></div>
       <div class="rr-meta"><span>${ic('check', 14, 2.4)}${f.steps.length} short steps</span></div>
-      <button class="btn" data-act="${fin ? 'ci-later' : 'fpr-go'}" data-k="${focusKey({ vals })}">${fin ? 'Back to Home' : 'Start skill practice'} ${ic('next', 18, 2.4)}</button></div></div></div>`;
+      <button class="btn" data-act="${fin ? 'ci-later' : 'fpr-go'}" data-k="${focusKey({ vals })}">${fin ? 'Back to Home' : document.documentElement.dataset.tab === 'c' ? 'Start lesson' : 'Start skill practice'} ${ic('next', 18, 2.4)}</button></div></div></div>`;
   setTimeout(() => {
     const p = $('.rr-fill', root); if (p) { p.style.transition = 'stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)'; p.style.strokeDashoffset = p.dataset.off; }
     const n = $('#g-num', root); if (n) countUp(n, overall, 1200, 0);
