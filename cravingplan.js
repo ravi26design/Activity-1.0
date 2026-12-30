@@ -445,13 +445,19 @@
     let n = 0; const sp = t => `<span class="cpm-s" data-act="cpm-seek" data-i="${n++}">${esc(t)} </span>`;
     return l.blocks.map(b => b[0] === 'h' ? `<h3 class="cp-h3">${sp(plain(b[1]))}</h3>` : (b[0] === 'ul' || b[0] === 'ol') ? `<${b[0]} class="cp-ls">${b[1].map(x => `<li>${sp(plain(x))}</li>`).join('')}</${b[0]}>` : `<p class="cp-lp">${plain(b[1]).split(/(?<=[.!?])\s+/).filter(Boolean).map(sp).join('')}</p>`).join('');
   }
-  function lessonDoneScreen(id) {   // confirmation after a lesson is marked complete, then back to Home
-    const l = LESSONS.find(x => x.id === id), n = Object.keys(S.cpOpened || {}).length;
-    pushLayer(`<div class="cpc-ok"><div class="cpc-top"><span class="cpc-tick">${ic('check', 46, 2.8)}</span><h1>Lesson complete</h1><p>${l ? esc(l.t) : 'Nice work.'}</p></div>
-      <div class="cpc-card"><div class="cpc-lv"><div><b>Great work</b><small>${n ? n + ' of ' + LESSONS.length + ' lessons done' : 'Keep going, one lesson at a time'}</small></div></div></div>
-      <div class="cpc-go"><small>Taking you home…</small><i><u></u></i></div></div>`, 'cpc-layer');
+  function lessonDoneScreen(id) {   // bottom sheet after a lesson is marked complete, then back to Home
+    const l = LESSONS.find(x => x.id === id), n = Math.min(Object.keys(S.cpOpened || {}).length, LESSONS.length), tot = LESSONS.length;
+    const left = tot - n, segs = LESSONS.map((_, k) => `<i class="${k < n ? 'on' : ''}"></i>`).join('');
+    const sh = document.createElement('div'); sh.className = 'cps lcd';
+    sh.innerHTML = `<div class="cps-back"></div><div class="cps-panel lcd-panel" role="dialog" aria-modal="true" aria-label="Lesson complete"><div class="cps-head"><span class="cps-grab"></span></div>
+      <div class="lcd-body"><span class="lcd-tick">${ic('check', 40, 3)}</span><h2>Lesson complete</h2><p>${l ? esc(l.t) : 'Nice work.'}</p>
+      <div class="lcd-card"><div class="lcd-row"><b>Your lessons</b><em>${n} of ${tot} done</em></div><div class="lcd-seg">${segs}</div><small>${left > 0 ? left + (left > 1 ? ' lessons' : ' lesson') + ' left. Keep going, one at a time.' : 'You have finished every lesson. Great work.'}</small></div>
+      <button class="btn lcd-go" type="button">Back to home</button>
+      <div class="lcd-auto"><small>Taking you home…</small><i><u></u></i></div></div></div>`;
+    $('#phone').appendChild(sh); requestAnimationFrame(() => requestAnimationFrame(() => sh.classList.add('in')));
     if (typeof celebrate === 'function') try { celebrate(); } catch (e) { }
-    setTimeout(() => { $$('.layer').forEach(x => popLayer(x)); go('home'); renderHome(); }, 2800);
+    let gone = 0; const leave = () => { if (gone) return; gone = 1; sh.classList.remove('in'); $$('.layer').forEach(x => popLayer(x)); go('home'); renderHome(); setTimeout(() => sh.remove(), 400); };
+    $('.lcd-go', sh).addEventListener('click', leave); $('.cps-back', sh).addEventListener('click', leave); setTimeout(leave, 3200);
   }
   function openLessonPage(l, audio) {   // lesson opens as a full page with a back arrow (audio = the same page, read aloud)
     const dn = !l.skill && !!INTRO.opened[l.id], fin = isFinalOpt();
