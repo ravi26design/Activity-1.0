@@ -1605,3 +1605,5 @@ html[data-tab="c"] #ci-root .em-row .s-range::-webkit-slider-thumb{width:28px!im
 .cp-steps li:nth-child(2) .cp-sn{background:#E3ECF8;color:#3B6794}
 .cp-steps li:nth-child(3) .cp-sn{background:#F6E8C9;color:#8A5E14}
 .cp-steps li:nth-child(4) .cp-sn{background:#E8E2F5;color:#5B47B8}
+.cp-feel .cp-sn{border-radius:14px;width:42px;height:42px}
+.cp-feel .cp-sn svg{stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
