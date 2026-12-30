@@ -1593,3 +1593,15 @@ html[data-tab="c"] #ci-root .em-row .s-range::-webkit-slider-thumb{width:28px!im
 
 /* Completed tag on the lesson details: outlined */
 .cps-done{background:transparent!important;color:#1E7A4B!important;border:1.5px solid #2E9B63;padding:3px 11px!important;font-weight:700!important}
+
+/* Square breathing: the four steps as numbered cards */
+.cpp .cp-h3.cp-sh,.cp-h3.cp-sh{font:800 20px/1.25 'Inter',system-ui,sans-serif!important;color:#15181D;margin:26px 0 14px;letter-spacing:-.01em}
+.cp-steps{list-style:none;margin:0 0 20px!important;padding:0!important;display:flex;flex-direction:column;gap:10px}
+.cp-steps li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 2px 12px rgba(30,40,60,.06);margin:0!important}
+.cp-sn{flex:none;width:34px;height:34px;border-radius:50%;background:#E3ECF8;color:#3B6794;display:grid;place-items:center;font:800 16px/1 'Inter',system-ui,sans-serif}
+.cp-st{font:500 15.5px/1.5 'Inter',system-ui,sans-serif;color:#3A434E;padding-top:2px}
+.cp-st b{display:block;font:800 16px/1.3 'Inter',system-ui,sans-serif;color:#15181D;margin-bottom:2px}
+.cp-steps li:nth-child(1) .cp-sn{background:#DDEBDF;color:#2E7D4F}
+.cp-steps li:nth-child(2) .cp-sn{background:#E3ECF8;color:#3B6794}
+.cp-steps li:nth-child(3) .cp-sn{background:#F6E8C9;color:#8A5E14}
+.cp-steps li:nth-child(4) .cp-sn{background:#E8E2F5;color:#5B47B8}
