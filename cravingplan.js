@@ -692,7 +692,7 @@
     const all = SKILLS.filter(x => A(x[0])), cur = all[0], others = all.slice(1);
     const icOf = id => A(id).ic;
     const chip = d => `<em class="cpf-chip ${d ? 'ok' : 'pd'}">${d ? SVG('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 15) + 'Completed' : SVG('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', 15) + 'Pending'}</em>`;
-    const card = `<div class="cpf-card"><div class="cpf-art ph"><img src="assets/${cur[3]}" alt="">${chip(done(cur[0]))}</div><div class="cpf-body"><h4>${cur[1]}</h4><p>${cur[2]}</p><div class="cpf-act"><button class="btn cpf-start" data-act="cps-start" data-id="${cur[0]}">${done(cur[0]) ? 'View again' : 'Start'}</button>${mediaBtns(cur[0])}</div></div></div>`;
+    const card = `<div class="cpf-card"><div class="cpf-art ph"><img src="assets/${cur[3]}" alt="">${done(cur[0]) ? chip(true) : ''}</div><div class="cpf-body"><h4>${cur[1]}</h4><p>${cur[2]}</p><div class="cpf-act"><button class="btn cpf-start" data-act="cps-start" data-id="${cur[0]}">${done(cur[0]) ? 'View again' : 'Start'}</button>${mediaBtns(cur[0])}</div></div></div>`;
     const list = `<h3 class="cpv-h">More Skills</h3><div class="cpf-list">${others.map((x, k) => { const t = FTINT[k % FTINT.length]; return `<button type="button" class="cpf-row" data-act="cps-start" data-id="${x[0]}"><span class="cpf-i" style="background:${t[0]};color:${t[1]}">${ic(icOf(x[0]), 24, 1.8)}</span><span class="cpf-t"><b>${x[1]}</b>${chip(done(x[0]))}</span><span class="cpv-go">${ic('chev', 16, 2.2)}</span></button>`; }).join('')}</div>`;
     return `${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf"><h1 class="cpv-title">Skills</h1><h3 class="cpv-h">Today’s Skill</h3>${card}${list}</div></div>`;
   }
