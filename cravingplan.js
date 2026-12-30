@@ -444,12 +444,12 @@
     let n = 0; const sp = t => `<span class="cpm-s" data-act="cpm-seek" data-i="${n++}">${esc(t)} </span>`;
     return l.blocks.map(b => b[0] === 'h' ? `<h3 class="cp-h3">${sp(plain(b[1]))}</h3>` : (b[0] === 'ul' || b[0] === 'ol') ? `<${b[0]} class="cp-ls">${b[1].map(x => `<li>${sp(plain(x))}</li>`).join('')}</${b[0]}>` : `<p class="cp-lp">${plain(b[1]).split(/(?<=[.!?])\s+/).filter(Boolean).map(sp).join('')}</p>`).join('');
   }
-  function lessonDoneScreen(id) {   // bottom sheet after a lesson is marked complete, then back to Home
-    const l = lessonOf(id);
+  function lessonDoneScreen(id) { const l = lessonOf(id); doneSheet('Lesson complete', l ? l.t : 'Nice work.'); }
+  function doneSheet(title, sub) {   // bottom sheet confirmation, then back to Home
     const sh = document.createElement('div'); sh.className = 'cps lcd';
-    sh.innerHTML = `<div class="cps-back"></div><div class="cps-panel lcd-panel" role="dialog" aria-modal="true" aria-label="Lesson complete"><div class="cps-head"><span class="cps-grab"></span></div>
+    sh.innerHTML = `<div class="cps-back"></div><div class="cps-panel lcd-panel" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="cps-head"><span class="cps-grab"></span></div>
       <div class="lcd-body"><span class="lcd-anim"><i class="lcd-r1"></i><i class="lcd-r2"></i><svg class="lcd-ck" viewBox="0 0 96 96" width="112" height="112" aria-hidden="true"><circle class="lcd-c" cx="48" cy="48" r="38" fill="none" stroke="#2E9B63" stroke-width="7" stroke-linecap="round"/><circle class="lcd-f" cx="48" cy="48" r="38" fill="#2E9B63"/><path class="lcd-p" d="M30 49l12 12 24-26" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <h2>Lesson complete</h2><p>${l ? esc(l.t) : 'Nice work.'}</p></div></div>`;
+      <h2>${esc(title)}</h2><p>${esc(sub)}</p></div></div>`;
     $('#phone').appendChild(sh); requestAnimationFrame(() => requestAnimationFrame(() => sh.classList.add('in')));
     if (typeof celebrate === 'function') try { celebrate(); } catch (e) { }
     let gone = 0; const leave = () => { if (gone) return; gone = 1; sh.classList.remove('in'); $$('.layer').forEach(x => popLayer(x)); go('home'); renderHome(); setTimeout(() => sh.remove(), 400); };
@@ -769,8 +769,7 @@
       ${sec(1, 'Date', `<input class="cpj-in" id="uj-date" type="date" value="${esc(e.date || isoToday())}">`)}
       ${sec(2, 'Situation / Trigger <em>(thoughts &amp; feelings)</em>', `<textarea class="cpj-ta" id="uj-sit" rows="4" placeholder="What was happening? What were you thinking or feeling?">${esc(e.situation || '')}</textarea>`)}
       ${sec(3, 'Urge Intensity <em>(1–100)</em>', `<div class="uj-int"><output id="uj-val">${val}</output><input class="uj-range" id="uj-int" type="range" min="1" max="100" value="${val}" style="--p:${val}%"><div class="uj-rl"><span>Mild</span><span>Strong</span></div></div>`)}
-      ${sec(4, 'Coping Behaviors', `<textarea class="cpj-ta" id="uj-cope" rows="4" placeholder="What did you do? Did it help, and how long did it take for the urge to pass?">${esc(e.coping || '')}</textarea>`)}<div class="cpj-gap"></div></div></div>
-      <div class="cpj-foot"><button class="btn" data-act="cpj-save">Save to my log</button></div>`, 'md-layer cp-layer cps-layer cpj-layer cpj-edit');
+      ${sec(4, 'Coping Behaviors', `<textarea class="cpj-ta" id="uj-cope" rows="4" placeholder="What did you do? Did it help, and how long did it take for the urge to pass?">${esc(e.coping || '')}</textarea>`)}<button class="btn uj-save" data-act="cpj-save">Save to my log</button><div class="cpj-gap"></div></div></div>`, 'md-layer cp-layer cps-layer cpj-layer cpj-edit');
     lay._j = { id: e.id && !e.demo ? e.id : null }; return lay;
   }
   function jView(e) {
@@ -810,7 +809,7 @@
       if (!sit) { toast('Add the situation first'); $('#uj-sit', l).focus(); return; }
       const rec = { id: v.id || 'u' + Date.now().toString(36), date: $('#uj-date', l).value || isoToday(), situation: sit, intensity: +$('#uj-int', l).value || 50, coping: $('#uj-cope', l).value.trim() };
       const bk = jbook(), k = bk.findIndex(x => x.id === rec.id); if (k >= 0) bk[k] = rec; else bk.push(rec);
-      save(); popLayer(l); jRepaint(); toast('Saved to your urges log');
+      save(); try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) { } jRepaint(); doneSheet('Urge logged', 'Saved to your urges log');
     }
   });
   document.addEventListener('input', e => { const t = e.target; if (t && t.id === 'uj-int') { t.style.setProperty('--p', t.value + '%'); const o = document.getElementById('uj-val'); if (o) o.textContent = t.value; } });
