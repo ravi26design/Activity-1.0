@@ -1584,3 +1584,9 @@ html[data-tab="c"] #ci-root .em-row .s-range::-webkit-slider-thumb{width:28px!im
 @keyframes lcdPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes lcdRing{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.7);opacity:0}}
 @keyframes lcdUp{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+
+/* Completed / Pending tag sits on the card image */
+.cpf-art{position:relative}
+.cpf-art .cpf-chip{position:absolute;top:12px;left:12px;z-index:2;margin:0;box-shadow:0 3px 12px rgba(20,28,36,.18)}
+.cpf-art .cpf-chip.ok{background:#fff;color:#1F6B43}
+.cpf-art .cpf-chip.pd{background:#fff;color:#8A5E14}
