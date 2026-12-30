@@ -581,7 +581,7 @@
       el.classList.add('ld'); el.innerHTML = '<svg class="cps-ring" viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>';
       setTimeout(() => {
         el.classList.remove('ld'); el.classList.add('ok'); el.innerHTML = TICK + '<span>' + (fin ? 'Marked as completed' : 'Marked as done') + '</span>';
-        setTimeout(() => { if (id) { INTRO.opened[id] = 1; (S.cpOpened = S.cpOpened || {})[id] = 1; save(); } introPaint(); lessonDoneScreen(id); }, 1000);
+        setTimeout(() => { if (id) { INTRO.opened[id] = 1; (S.cpOpened = S.cpOpened || {})[id] = 1; save(); } (S.skillDone = S.skillDone || {})[id] = today(); save(); introPaint(); lessonDoneScreen(id); }, 1000);
       }, 750);
     },
     'cp-more': el => { const r = $('.cps-rest', el.parentNode); if (!r) return; r.hidden = false; el.remove(); setTimeout(() => r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50); },
@@ -592,7 +592,7 @@
       setTimeout(() => {
         el.classList.remove('ld'); el.classList.add('ok');
         el.innerHTML = '<svg class="cps-tick" viewBox="0 0 28 28" width="26" height="26"><circle class="cps-tc" cx="14" cy="14" r="11" fill="none" stroke="#fff" stroke-width="2.4"/><path class="cps-tp" d="M8.5 14.5l3.8 3.8 7.2-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + (isFinalOpt() ? 'Marked as completed' : 'Marked as done') + '</span>';
-        setTimeout(() => { if (id) { INTRO.opened[id] = 1; (S.cpOpened = S.cpOpened || {})[id] = 1; save(); } introPaint(); lessonDoneScreen(id); }, 1000);
+        setTimeout(() => { if (id) { INTRO.opened[id] = 1; (S.cpOpened = S.cpOpened || {})[id] = 1; save(); } (S.skillDone = S.skillDone || {})[id] = today(); save(); introPaint(); lessonDoneScreen(id); }, 1000);
       }, 750);
     },
     'cp-istart': () => introDone(),
@@ -689,12 +689,15 @@
   })();
   /* Skills Final / Journaling Final tabs: jump straight to those screens */
   const SKILLS = [['square-breathing', 'Square Breathing', 'Slow your breathing to calm the urge in your body.', 'onb-2.jpg'], ['urge-surfing', 'Urge Surfing', 'Ride the craving like a wave until it passes.', 'onb-3.jpg'], ['distract', 'Distracting Activities', 'Move your mind to something else while the urge fades.', 'onb-4.jpg'], ['support', 'Reaching for Social Support', 'Reach out to someone you trust when a craving hits.', 'onb-1.jpg'], ['good-bad', 'The Good and the Bad', 'Weigh what using gives you against what it costs you.', 'onb-7.jpg']];
-  function skillsHTML() {
-    const A = id => ACTS.find(x => x.id === id), done = id => !!A(id) && entries(id).length > 0;
-    const list0 = SKILLS.filter(x => A(x[0])), cur = list0.find(x => !done(x[0])) || list0[0], others = list0.map((x, k) => ({ x, k })).filter(o => o.x[0] !== cur[0]).reverse();
-    const chip = d => `<em class="cpf-chip ${d ? 'ok' : 'pd'}">${d ? SVG('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 15) + 'Done' : SVG('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', 15) + 'Pending'}</em>`;
-    const card = `<div class="cpf-card"><div class="cpf-art ph"><img src="assets/${cur[3]}" alt=""></div><div class="cpf-body"><h4>${cur[1]}</h4><p>${cur[2]}</p><div class="cpf-act"><button class="btn cpf-start" data-act="cps-start" data-id="${cur[0]}">${done(cur[0]) ? 'Practise again' : 'Start'}</button>${mediaBtns(cur[0])}</div></div></div>`;
-    const list = others.length ? `<h3 class="cpv-h">Previous Skills</h3><div class="cpf-list">${others.map(o => { const t = FTINT[o.k % FTINT.length]; return `<button type="button" class="cpf-row" data-act="cps-start" data-id="${o.x[0]}"><span class="cpf-i" style="background:${t[0]};color:${t[1]}">${ic(A(o.x[0]).ic, 24, 1.8)}</span><span class="cpf-t"><b>${o.x[1]}</b>${chip(done(o.x[0]))}</span><span class="cpv-go">${ic('chev', 16, 2.2)}</span></button>`; }).join('')}</div>` : '';
+  function skillsHTML() {   // always the same skills in the same order; each shows Completed or Pending
+    const A = id => ACTS.find(x => x.id === id);
+    const LES = ['m1', 'What Cravings Can Look Like', 'Notice how a craving shows up in your body, thoughts and feelings.', 'onb-3.jpg'];
+    const done = id => id === 'm1' ? !!((S.skillDone && S.skillDone.m1) || INTRO.opened.m1 || (S.cpOpened && S.cpOpened.m1)) : !!A(id) && entries(id).length > 0;
+    const all = [LES].concat(SKILLS.filter(x => A(x[0]))), cur = all[0], others = all.slice(1);
+    const icOf = id => id === 'm1' ? 'eye' : A(id).ic;
+    const chip = d => `<em class="cpf-chip ${d ? 'ok' : 'pd'}">${d ? SVG('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 15) + 'Completed' : SVG('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', 15) + 'Pending'}</em>`;
+    const card = `<div class="cpf-card"><div class="cpf-art ph"><img src="assets/${cur[3]}" alt=""></div><div class="cpf-body">${chip(done(cur[0]))}<h4>${cur[1]}</h4><p>${cur[2]}</p><div class="cpf-act"><button class="btn cpf-start" data-act="cps-start" data-id="${cur[0]}">${done(cur[0]) ? 'View again' : 'Start'}</button>${mediaBtns(cur[0])}</div></div></div>`;
+    const list = `<h3 class="cpv-h">More Skills</h3><div class="cpf-list">${others.map((x, k) => { const t = FTINT[k % FTINT.length]; return `<button type="button" class="cpf-row" data-act="cps-start" data-id="${x[0]}"><span class="cpf-i" style="background:${t[0]};color:${t[1]}">${ic(icOf(x[0]), 24, 1.8)}</span><span class="cpf-t"><b>${x[1]}</b>${chip(done(x[0]))}</span><span class="cpv-go">${ic('chev', 16, 2.2)}</span></button>`; }).join('')}</div>`;
     return `${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf"><h1 class="cpv-title">Skills</h1><h3 class="cpv-h">Today’s Skill</h3>${card}${list}</div></div>`;
   }
   const SKMORE = {"square-breathing": "It is one of the quickest coping skills to learn, and it works because it gives your body and your mind a job to do while the craving rises. Slow, even breaths tell your nervous system that you are safe, which eases the racing heart, tight chest and restlessness that often come with an urge. Cravings usually peak and pass within a few minutes, so you only need to stay with the breath until the wave settles. The more you practise when you feel fine, the easier it is to reach for it when a craving hits, and you can do it quietly without anyone noticing.", "urge-surfing": "Cravings feel urgent, but they are not commands. When you stop fighting an urge and simply notice it, you will see that it changes: it builds, reaches a peak, and then fades, usually within 10 to 30 minutes. You do not have to act on it, and you do not have to make it go away. Notice where you feel it in your body, name the feeling, and keep breathing while it rises and falls. Each time you ride a wave out without using, you teach your brain that cravings pass, and the next one loses some of its power.", "distract": "You do not need to push the craving away. You only need to give your attention somewhere else long enough for the urge to rise, peak and pass. Distraction works best when it matches how you feel: a quick, active task like a walk or tidying up when you have energy, or something calm like music or a puzzle when you are tired or stressed. It helps to build a short list of activities ahead of time, so when a craving hits you do not have to think, you just pick one and begin.", "support": "You do not have to get through cravings alone, and asking for help is a strength, not a weakness. The person on the other end does not need to fix anything. Sometimes it helps just to hear a familiar voice, share what you are feeling, or talk about something completely different until the urge eases. It is easier to reach out in a hard moment if you have already decided who you would call and what you would say, so it is worth choosing two or three people now and keeping their numbers close.", "good-bad": "Cravings are good at selling a story: the relief, the comfort, the quick lift. What they leave out is what happens afterwards. Writing down both sides gives you a fuller picture to hold on to when your thinking narrows. List what using gives you in the short term, then what it costs you in your health, your relationships, your money and your goals, and finally what you gain by staying on track. Keep this list somewhere you can find it quickly, and read it the next time a craving tells you only half the story."};
@@ -707,7 +710,7 @@
   };
   Object.assign(ACT, { 'ci-start': () => { if (window.startCheckin) window.startCheckin(); } });
   window.CP_SKILLS = () => { try { pushLayer(skillsHTML(), 'md-layer cp-layer cpi-layer cps-layer'); } catch (e) { } };
-  Object.assign(ACT, { 'cps-start': el => { const l = window.CP_SKILL_PAGE(el.dataset.id); if (l) openLessonPage(l); },
+  Object.assign(ACT, { 'cps-start': el => { const l = lessonOf(el.dataset.id); if (l) openLessonPage(l); },
     'cpc-done': () => {
       S.cpXP = (S.cpXP || 0) + 20; bumpStreak(); S.cpOpened = {}; S.cpPos = null; S.cActDone = today(); save();
       const lv = lvInfo(S.cpXP), stk = (S.cpStreak && S.cpStreak.n) || 1;
