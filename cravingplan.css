@@ -1953,3 +1953,9 @@ html[data-tab="n"] #ci-root .choices .choice:nth-child(3) .c-ic{background:#FBE5
 html[data-tab="n"] #ci-root .choices .choice b{flex:1 1 auto;min-width:0;padding-right:8px;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}
 html[data-tab="n"] #ci-root .choices .choice .c-ic svg{stroke:currentColor}
 html[data-tab="n"] #ci-root .choices .choice .c-ic svg,html[data-tab="n"] #ci-root .choices .choice .c-ic svg *{stroke:currentColor!important;opacity:1!important}
+/* check-in sliders: a slightly thicker track */
+html[data-tab="c"] #ci-root .scard:not(.em-row) .s-range{height:44px!important}
+html[data-tab="c"] #ci-root .scard:not(.em-row) .s-range::-webkit-slider-runnable-track{height:20px!important;border-radius:20px!important}
+html[data-tab="c"] #ci-root .scard:not(.em-row) .s-range::-moz-range-track,html[data-tab="c"] #ci-root .scard:not(.em-row) .s-range::-moz-range-progress{height:20px!important;border-radius:20px!important}
+html[data-tab="c"] #ci-root .scard:not(.em-row) .s-range::-webkit-slider-thumb{width:40px!important;height:40px!important;margin-top:-10px!important}
+html[data-tab="c"] #ci-root .scard:not(.em-row) .s-range::-moz-range-thumb{width:40px!important;height:40px!important}
