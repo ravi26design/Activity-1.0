@@ -1959,3 +1959,9 @@ html[data-tab="c"] #ci-root .scard:not(.em-row) .s-range::-webkit-slider-runnabl
 html[data-tab="c"] #ci-root .scard:not(.em-row) .s-range::-moz-range-track,html[data-tab="c"] #ci-root .scard:not(.em-row) .s-range::-moz-range-progress{height:20px!important;border-radius:20px!important}
 html[data-tab="c"] #ci-root .scard:not(.em-row) .s-range::-webkit-slider-thumb{width:40px!important;height:40px!important;margin-top:-10px!important}
 html[data-tab="c"] #ci-root .scard:not(.em-row) .s-range::-moz-range-thumb{width:40px!important;height:40px!important}
+/* emotion sliders: thicker track */
+html[data-tab="c"] #ci-root .em-row .s-range{height:42px!important}
+html[data-tab="c"] #ci-root .em-row .s-range::-webkit-slider-runnable-track{height:16px!important;border-radius:16px!important}
+html[data-tab="c"] #ci-root .em-row .s-range::-moz-range-track,html[data-tab="c"] #ci-root .em-row .s-range::-moz-range-progress{height:16px!important;border-radius:16px!important}
+html[data-tab="c"] #ci-root .em-row .s-range::-webkit-slider-thumb{width:34px!important;height:34px!important;margin-top:-9px!important;border-width:6px!important}
+html[data-tab="c"] #ci-root .em-row .s-range::-moz-range-thumb{width:34px!important;height:34px!important}
