@@ -444,7 +444,7 @@
     return l.blocks.map(b => b[0] === 'h' ? `<h3 class="cp-h3">${sp(plain(b[1]))}</h3>` : (b[0] === 'ul' || b[0] === 'ol') ? `<${b[0]} class="cp-ls">${b[1].map(x => `<li>${sp(plain(x))}</li>`).join('')}</${b[0]}>` : `<p class="cp-lp">${plain(b[1]).split(/(?<=[.!?])\s+/).filter(Boolean).map(sp).join('')}</p>`).join('');
   }
   function lessonDoneScreen(id) {   // bottom sheet after a lesson is marked complete, then back to Home
-    const l = LESSONS.find(x => x.id === id);
+    const l = lessonOf(id);
     const sh = document.createElement('div'); sh.className = 'cps lcd';
     sh.innerHTML = `<div class="cps-back"></div><div class="cps-panel lcd-panel" role="dialog" aria-modal="true" aria-label="Lesson complete"><div class="cps-head"><span class="cps-grab"></span></div>
       <div class="lcd-body"><span class="lcd-anim"><i class="lcd-r1"></i><i class="lcd-r2"></i><svg class="lcd-ck" viewBox="0 0 96 96" width="112" height="112" aria-hidden="true"><circle class="lcd-c" cx="48" cy="48" r="38" fill="none" stroke="#2E9B63" stroke-width="7" stroke-linecap="round"/><circle class="lcd-f" cx="48" cy="48" r="38" fill="#2E9B63"/><path class="lcd-p" d="M30 49l12 12 24-26" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -455,8 +455,8 @@
     $('.cps-back', sh).addEventListener('click', leave); setTimeout(leave, 2800);
   }
   function openLessonPage(l, audio) {   // lesson opens as a full page with a back arrow (audio = the same page, read aloud)
-    const dn = !l.skill && !!INTRO.opened[l.id], fin = isFinalOpt();
-    const btn = l.skill && document.documentElement.dataset.tab === 'c' ? `<button class="btn" data-act="cpc-done" data-id="${l.id}">Mark as done</button>` : l.skill ? `<button class="btn" data-act="cps-go" data-id="${l.id}">Start skill practice</button>` : dn ? `<button class="btn ok seen" data-act="cp-lgot" data-id="${l.id}">${TICK}<span>${fin ? 'Marked as completed' : 'Marked as done'}</span></button>` : `<button class="btn" data-act="cp-lgot" data-id="${l.id}">${fin ? 'Mark as completed' : 'Got it'}</button>`;
+    const dn = (!l.skill || l.sbl) && !!INTRO.opened[l.id], fin = isFinalOpt();
+    const btn = l.skill && document.documentElement.dataset.tab === 'c' ? `<button class="btn" data-act="cpc-done" data-id="${l.id}">Mark as done</button>` : l.skill && !l.sbl ? `<button class="btn" data-act="cps-go" data-id="${l.id}">Start skill practice</button>` : dn ? `<button class="btn ok seen" data-act="cp-lgot" data-id="${l.id}">${TICK}<span>${fin ? 'Marked as completed' : 'Marked as done'}</span></button>` : `<button class="btn" data-act="cp-lgot" data-id="${l.id}">${fin ? 'Mark as completed' : 'Got it'}</button>`;
     const extra = `<div class="cpp-end">${btn}</div>`, showNow = dn;   // Final: the button appears at the end of the text once Read more is opened
     const segs = audio ? segsOf(l) : null;
     const ctl = audio ? `<div class="cpm-foot"><div class="cpm-ctl"><button type="button" class="cpm-pp" data-act="cpm-toggle" aria-label="Play or pause">${I_PLAY}</button><div class="cpm-bar"><i></i></div><span class="cpm-n">1 / ${segs.length}</span></div></div>` : '';
@@ -684,13 +684,12 @@
     }, 1000));
   })();
   /* Skills Final / Journaling Final tabs: jump straight to those screens */
-  const SKILLS = [['square-breathing', 'Square Breathing', 'Slow your breathing to calm the urge in your body.', 'onb-2.jpg'], ['urge-surfing', 'Urge Surfing', 'Ride the craving like a wave until it passes.', 'onb-3.jpg'], ['distract', 'Distracting Activities', 'Move your mind to something else while the urge fades.', 'onb-4.jpg'], ['support', 'Reaching for Social Support', 'Reach out to someone you trust when a craving hits.', 'onb-1.jpg'], ['good-bad', 'The Good and the Bad', 'Weigh what using gives you against what it costs you.', 'onb-7.jpg']];
+  const SKILLS = [['square-breathing', 'Pause and Breathe – Square Breathing', 'Slow your breathing to calm your nervous system and ease stress.', 'onb-2.jpg'], ['urge-surfing', 'Urge Surfing', 'Ride the craving like a wave until it passes.', 'onb-3.jpg'], ['distract', 'Distracting Activities', 'Move your mind to something else while the urge fades.', 'onb-4.jpg'], ['support', 'Reaching for Social Support', 'Reach out to someone you trust when a craving hits.', 'onb-1.jpg'], ['good-bad', 'The Good and the Bad', 'Weigh what using gives you against what it costs you.', 'onb-7.jpg']];
   function skillsHTML() {   // always the same skills in the same order; each shows Completed or Pending
     const A = id => ACTS.find(x => x.id === id);
-    const LES = ['m1', 'What Cravings Can Look Like', 'Notice how a craving shows up in your body, thoughts and feelings.', 'onb-3.jpg'];
-    const done = id => id === 'm1' ? !!((S.skillDone && S.skillDone.m1) || INTRO.opened.m1 || (S.cpOpened && S.cpOpened.m1)) : !!A(id) && entries(id).length > 0;
-    const all = [LES].concat(SKILLS.filter(x => A(x[0]))), cur = all[0], others = all.slice(1);
-    const icOf = id => id === 'm1' ? 'eye' : A(id).ic;
+    const done = id => !!((S.skillDone && S.skillDone[id]) || INTRO.opened[id] || (S.cpOpened && S.cpOpened[id])) || (!!A(id) && entries(id).length > 0);
+    const all = SKILLS.filter(x => A(x[0])), cur = all[0], others = all.slice(1);
+    const icOf = id => A(id).ic;
     const chip = d => `<em class="cpf-chip ${d ? 'ok' : 'pd'}">${d ? SVG('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 15) + 'Completed' : SVG('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', 15) + 'Pending'}</em>`;
     const card = `<div class="cpf-card"><div class="cpf-art ph"><img src="assets/${cur[3]}" alt="">${chip(done(cur[0]))}</div><div class="cpf-body"><h4>${cur[1]}</h4><p>${cur[2]}</p><div class="cpf-act"><button class="btn cpf-start" data-act="cps-start" data-id="${cur[0]}">${done(cur[0]) ? 'View again' : 'Start'}</button>${mediaBtns(cur[0])}</div></div></div>`;
     const list = `<h3 class="cpv-h">More Skills</h3><div class="cpf-list">${others.map((x, k) => { const t = FTINT[k % FTINT.length]; return `<button type="button" class="cpf-row" data-act="cps-start" data-id="${x[0]}"><span class="cpf-i" style="background:${t[0]};color:${t[1]}">${ic(icOf(x[0]), 24, 1.8)}</span><span class="cpf-t"><b>${x[1]}</b>${chip(done(x[0]))}</span><span class="cpv-go">${ic('chev', 16, 2.2)}</span></button>`; }).join('')}</div>`;
@@ -701,6 +700,14 @@
   const SKCACHE = {};
   window.CP_SKILL_PAGE = id => {
     const sk = SKILLS.find(x => x[0] === id), A = ACTS.find(x => x.id === id); if (!sk || !A) return null;
+    if (!SKCACHE[id] && id === 'square-breathing') { LPHOTO[id] = sk[3]; SKCACHE[id] = { id, skill: true, sbl: true, t: sk[1], mins: A.mins, blocks: [
+      ['p', 'Box breathing, or square breathing, is a deep breathing technique that can help you slow down your breathing. It works by distracting your mind as you count to four, calming your nervous system, and decreasing stress in your body. This simple relaxation technique helps you return your breathing to a relaxed rhythm which calms your mind and improves your ability to focus your thoughts.'],
+      ['p', 'You can do the box breathing exercise where ever you are when you start to feel tense or overwhelmed. You can practice it at work, at home, or in public.'],
+      ['p', 'Box breathing is easy and quick to learn. Anyone can practice this technique and it\u2019s useful in stressful situations when you want to re-center yourself or improve concentration. However, you don\u2019t have to practice box breathing only when you are stressed. You can do it to calm your mind and body, allowing yourself to reset and stay fresh.'],
+      ['p', 'To get started \u2013 sit, stand or lie down on your back. If you are sitting make sure your back is supported and your feet are on the floor. As you breathe, notice the rise and fall of your chest and stomach. If you notice that your chest is rising but not your stomach, you are shallow breathing. Adjust your breathing so that you allow your stomach to rise too. The instructions below are for four second rounds \u2013 if that feels too long, start with two or three seconds until you are comfortable.'],
+      ['h', 'Four Steps to Master Box Breathing'],
+      ['ul', ['<b>Step 1:</b> Breathe in, counting to four slowly in your head, roughly 1 second per count. Feel the air enter your lungs.', '<b>Step 2:</b> Hold your breath for 4 seconds. Try to avoid inhaling or exhaling.', '<b>Step 3:</b> Slowly exhale through your mouth for 4 seconds.', '<b>Step 4:</b> Wait for another 4 seconds before you breathe in again.']],
+      ['p', 'Repeat this exercise for approximately 30 seconds - until you feel re-centered, more relaxed, and in control.']] }; }
     if (!SKCACHE[id]) { LPHOTO[id] = sk[3]; SKCACHE[id] = { id, skill: true, t: sk[1], mins: A.mins, blocks: [['p', (A.intro || sk[2]) + ' ' + (SKMORE[id] || '')], ['h', 'What you will do'], ['ol', (A.steps || []).map(st => `<b>${st.t}.</b> ${st.d || ''}`)], ['p', `It takes about ${A.mins} minutes. Your answers are saved to your Journaling, so you can come back to them any time.`]] }; }
     return SKCACHE[id];
   };
