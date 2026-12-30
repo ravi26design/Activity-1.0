@@ -445,6 +445,14 @@
     let n = 0; const sp = t => `<span class="cpm-s" data-act="cpm-seek" data-i="${n++}">${esc(t)} </span>`;
     return l.blocks.map(b => b[0] === 'h' ? `<h3 class="cp-h3">${sp(plain(b[1]))}</h3>` : (b[0] === 'ul' || b[0] === 'ol') ? `<${b[0]} class="cp-ls">${b[1].map(x => `<li>${sp(plain(x))}</li>`).join('')}</${b[0]}>` : `<p class="cp-lp">${plain(b[1]).split(/(?<=[.!?])\s+/).filter(Boolean).map(sp).join('')}</p>`).join('');
   }
+  function lessonDoneScreen(id) {   // confirmation after a lesson is marked complete, then back to Home
+    const l = LESSONS.find(x => x.id === id), n = Object.keys(S.cpOpened || {}).length;
+    pushLayer(`<div class="cpc-ok"><div class="cpc-top"><span class="cpc-tick">${ic('check', 46, 2.8)}</span><h1>Lesson complete</h1><p>${l ? esc(l.t) : 'Nice work.'}</p></div>
+      <div class="cpc-card"><div class="cpc-lv"><div><b>Great work</b><small>${n ? n + ' of ' + LESSONS.length + ' lessons done' : 'Keep going, one lesson at a time'}</small></div></div></div>
+      <div class="cpc-go"><small>Taking you home…</small><i><u></u></i></div></div>`, 'cpc-layer');
+    if (typeof celebrate === 'function') try { celebrate(); } catch (e) { }
+    setTimeout(() => { $$('.layer').forEach(x => popLayer(x)); go('home'); renderHome(); }, 2800);
+  }
   function openLessonPage(l, audio) {   // lesson opens as a full page with a back arrow (audio = the same page, read aloud)
     const dn = !l.skill && !!INTRO.opened[l.id], fin = isFinalOpt();
     const btn = l.skill && document.documentElement.dataset.tab === 'c' ? `<button class="btn" data-act="cpc-done" data-id="${l.id}">Mark as done</button>` : l.skill ? `<button class="btn" data-act="cps-go" data-id="${l.id}">Start skill practice</button>` : dn ? `<button class="btn ok seen" data-act="cp-lgot" data-id="${l.id}">${TICK}<span>${fin ? 'Marked as completed' : 'Marked as done'}</span></button>` : `<button class="btn" data-act="cp-lgot" data-id="${l.id}">${fin ? 'Mark as completed' : 'Got it'}</button>`;
@@ -567,7 +575,7 @@
       el.classList.add('ld'); el.innerHTML = '<svg class="cps-ring" viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>';
       setTimeout(() => {
         el.classList.remove('ld'); el.classList.add('ok'); el.innerHTML = TICK + '<span>' + (fin ? 'Marked as completed' : 'Marked as done') + '</span>';
-        setTimeout(() => { if (id) { INTRO.opened[id] = 1; (S.cpOpened = S.cpOpened || {})[id] = 1; save(); } popLayer(lay); introPaint(); }, 1000);
+        setTimeout(() => { if (id) { INTRO.opened[id] = 1; (S.cpOpened = S.cpOpened || {})[id] = 1; save(); } introPaint(); lessonDoneScreen(id); }, 1000);
       }, 750);
     },
     'cp-more': el => { const r = $('.cps-rest', el.parentNode); if (!r) return; r.hidden = false; el.remove(); setTimeout(() => r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50); },
@@ -578,7 +586,7 @@
       setTimeout(() => {
         el.classList.remove('ld'); el.classList.add('ok');
         el.innerHTML = '<svg class="cps-tick" viewBox="0 0 28 28" width="26" height="26"><circle class="cps-tc" cx="14" cy="14" r="11" fill="none" stroke="#fff" stroke-width="2.4"/><path class="cps-tp" d="M8.5 14.5l3.8 3.8 7.2-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + (isFinalOpt() ? 'Marked as completed' : 'Marked as done') + '</span>';
-        setTimeout(() => { if (id) { INTRO.opened[id] = 1; (S.cpOpened = S.cpOpened || {})[id] = 1; save(); } closeTopic(); introPaint(); }, 1000);
+        setTimeout(() => { if (id) { INTRO.opened[id] = 1; (S.cpOpened = S.cpOpened || {})[id] = 1; save(); } introPaint(); lessonDoneScreen(id); }, 1000);
       }, 750);
     },
     'cp-istart': () => introDone(),
