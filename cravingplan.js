@@ -761,7 +761,7 @@
     e = e || {}; const val = e.intensity || 50;
     const sec = (n, q, inner) => `<section class="cpj-sec"><h3 class="cpj-q"><i class="cpj-n">${n}</i>${q}</h3>${inner}</section>`;
     const ex = `<div class="uj-ex">${EXLOG.map(d => { const t = urgeTone(d[2]); return `<div class="uj-exc"><div class="uj-exh"><small>${d[0]}</small><em style="background:${t[0]};color:${t[1]}">${d[2]}</em></div><b>${d[1]}</b><p>${d[3]}</p></div>`; }).join('')}</div>`;
-    const lay = pushLayer(`${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf cpj"><div class="uj-top"><h1 class="cpv-title">Urges Log</h1><button type="button" class="cpf-ic" data-act="cp-media" data-k="audio" data-id="urges-log" aria-label="Audio">${SVG(I_HEAD)}</button></div>
+    const lay = pushLayer(`${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf cpj"><div class="uj-top"><h1 class="cpv-title">Urges Log</h1><button type="button" class="cpf-ic uj-aud" data-act="uj-read" aria-label="Read this page aloud" aria-pressed="false">${SVG(I_HEAD)}</button></div>
       <p class="uj-p">We’ve talked before about how urges and cravings are common in the recovery process. They are not a sign of failure. Instead, try to learn from them and from your craving triggers. Your urges are like ocean waves: they get stronger only to a certain point, then they start subsiding and fading away. You win every time you defeat an urge by not using in response. Urges only get stronger if you give in and feed them.</p>
       <p class="uj-p">To see your effort and success, keep a log of your urges and how you handle them. Here is an example log for someone who has quit using alcohol.</p>
       <h3 class="uj-h">Example log</h3>${ex}
@@ -785,6 +785,21 @@
   window.CP_JOURNAL = () => { try { JL.layer = pushLayer(journalHTML(), 'md-layer cp-layer cps-layer cpj-layer'); } catch (e) { } };
   const jFind = id => jAll().find(x => x.id === id);
   Object.assign(ACT, {
+    'uj-read': el => {   // reads this page aloud in place, one block at a time, and highlights it
+      const lay = el.closest('.layer'), syn = window.speechSynthesis; if (!syn) return toast('Audio is not available on this device');
+      const stop = () => { try { syn.cancel(); } catch (e) { } lay._ujOn = 0; el.classList.remove('on'); el.setAttribute('aria-pressed', 'false'); el.innerHTML = SVG(I_HEAD); $$('.uj-say', lay).forEach(x => x.classList.remove('uj-say')); };
+      if (lay._ujOn) return stop();
+      const els = $$('.uj-p, .uj-h, .uj-exc, .cpj-q', lay); let k = 0; lay._ujOn = 1; lay._ujStop = stop;
+      el.classList.add('on'); el.setAttribute('aria-pressed', 'true'); el.innerHTML = SVG('<path d="M9 5v14M15 5v14"/>');
+      const next = () => {
+        $$('.uj-say', lay).forEach(x => x.classList.remove('uj-say'));
+        if (!lay._ujOn || !lay.isConnected || k >= els.length) return stop();
+        const e = els[k++]; e.classList.add('uj-say'); e.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        const u = new SpeechSynthesisUtterance(e.innerText.replace(/\s+/g, ' ').trim()); u.rate = 0.95; u.onend = next; u.onerror = next; syn.speak(u);
+      };
+      const iv = setInterval(() => { if (!lay._ujOn) clearInterval(iv); else if (!lay.isConnected) { clearInterval(iv); stop(); } }, 400);
+      try { syn.cancel(); } catch (e) { } next();
+    },
     'cpj-new': () => jEditor(null),
     'cpj-open': el => { const e = nb().find(x => x.id === el.dataset.id), a = e && actOf(e.type); if (a) { openAct(a); load(e); } },
     'cpj-view': el => { const e = jFind(el.dataset.id); if (e) jView(e); },

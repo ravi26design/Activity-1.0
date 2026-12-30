@@ -1627,3 +1627,8 @@ html[data-tab="c"] #ci-root .em-row .s-range::-webkit-slider-thumb{width:28px!im
 
 .uj-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
 .uj-top .cpv-title{margin:0!important}
+
+.uj-aud.on{background:#3B6794!important;color:#fff!important}
+.uj-aud.on svg{stroke:#fff}
+.uj-say{background:linear-gradient(transparent 55%,#CFE0F5 55%);border-radius:6px;transition:background .2s}
+.uj-exc.uj-say{background:#EAF1FA!important;box-shadow:0 0 0 2px #3B6794 inset}
