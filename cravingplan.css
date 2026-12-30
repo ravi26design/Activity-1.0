@@ -1590,3 +1590,6 @@ html[data-tab="c"] #ci-root .em-row .s-range::-webkit-slider-thumb{width:28px!im
 .cpf-art .cpf-chip{position:absolute;top:12px;left:12px;z-index:2;margin:0;box-shadow:0 3px 12px rgba(20,28,36,.18)}
 .cpf-art .cpf-chip.ok{background:#fff;color:#1F6B43}
 .cpf-art .cpf-chip.pd{background:#fff;color:#8A5E14}
+
+/* Completed tag on the lesson details: outlined */
+.cps-done{background:transparent!important;color:#1E7A4B!important;border:1.5px solid #2E9B63;padding:3px 11px!important;font-weight:700!important}
