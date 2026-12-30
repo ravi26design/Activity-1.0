@@ -1101,8 +1101,8 @@ Object.assign(ACT, {
   'pf-theme': el => { applyTheme(el.dataset.k); renderMe(); },
   'pf-lang': el => { S.profile.lang = el.dataset.k; save(); renderMe(); toast(el.dataset.k === 'es' ? 'Idioma: Español' : 'Language: English'); },
   'ci-exit': () => {
-    const l = pushLayer(`<div class="sheet cx-sheet"><span class="grab"></span><h2>Are you sure you want to close?</h2><p>Your answers for today’s reflection won’t be saved, and you’ll miss out on today’s reward.</p>
-      <button class="btn" data-act="cx-stay">Keep going</button><button class="btn ghost cx-yes" data-act="cx-yes">Yes, close</button></div>`, 'sheet-wrap');
+    const l = pushLayer(`<div class="sheet cx-sheet"><span class="grab"></span><span class="cx-ic">${ic('x', 26, 2.2)}</span><h2>Are you sure you want to close?</h2><p>Your answers for today’s reflection won’t be saved, and you’ll miss out on today’s reward.</p>
+      <div class="cx-row"><button class="btn ghost cx-yes" data-act="cx-yes">Yes, close</button><button class="btn" data-act="cx-stay">Keep going</button></div></div>`, 'sheet-wrap');
     l.addEventListener('click', e => { if (e.target === l) popLayer(l); });
   },
   'cx-stay': el => popLayer(layerOf(el)),

@@ -639,3 +639,11 @@
 .rq-core{transform-origin:center;animation:rqBreath 4s ease-in-out infinite}
 @keyframes rqBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 .q-wrap .scard .rq-mid{padding-top:0}
+/* close-reflection sheet: icon, both buttons in one row */
+.cx-sheet .cx-ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:#FBE9E5;color:#C0584A;margin:14px 0 2px}
+.cx-sheet h2{margin:14px 0 8px!important;font-size:21px!important;line-height:1.25}
+.cx-sheet p{margin:0 6px 24px!important;font-size:15.5px!important}
+.cx-sheet .cx-row{display:flex;gap:12px;width:100%}
+.cx-sheet .cx-row .btn{flex:1 1 0;width:auto!important;height:52px!important;border-radius:26px!important;margin:0!important;font-size:16px;font-weight:650}
+.cx-sheet .cx-row .btn.ghost{background:#fff!important;color:#B5604F!important;border:1.5px solid #EBC9C2!important;box-shadow:none!important}
+.cx-sheet .cx-row .btn:not(.ghost){background:#3E6393!important;color:#fff!important;box-shadow:0 8px 18px rgba(62,99,147,.28)!important}
