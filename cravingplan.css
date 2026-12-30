@@ -1727,3 +1727,11 @@ html[data-tab="c"] #ci-root .s-last{width:auto!important;align-self:center;displ
 html[data-tab="c"] #ci-root .s-last .sl-k{gap:6px;font:500 13.5px/1 'Inter',system-ui,sans-serif;color:#8A93A0}
 html[data-tab="c"] #ci-root .s-last .sl-k svg{width:14px;height:14px}
 html[data-tab="c"] #ci-root .s-last .sl-v{display:inline-flex;align-items:center;font:700 13px/1 'Inter',system-ui,sans-serif;color:#3B6794;background:#EAF1FA;border-radius:999px;padding:7px 12px}
+/* analysing checklist: deep blue card, white text */
+html[data-tab="c"] #ci-root .prepb .px-list{background:linear-gradient(160deg,#3E6393 0%,#2F4F7D 55%,#4A4F9A 100%)!important;box-shadow:0 18px 40px rgba(47,79,125,.35)!important;padding:8px 0!important}
+html[data-tab="c"] #ci-root .prepb .px-list span{color:rgba(255,255,255,.55)!important}
+html[data-tab="c"] #ci-root .prepb .px-list span.now,html[data-tab="c"] #ci-root .prepb .px-list span.on{color:#fff!important}
+html[data-tab="c"] #ci-root .prepb .px-list span+span{border-top:1px solid rgba(255,255,255,.12)!important}
+html[data-tab="c"] #ci-root .prepb .px-list .px-s{border-color:rgba(255,255,255,.35)}
+html[data-tab="c"] #ci-root .prepb .px-list span.now .px-s{border-color:rgba(255,255,255,.3);border-top-color:#fff}
+html[data-tab="c"] #ci-root .prepb .px-list span.on .px-s{background-color:#34C77B;border-color:#34C77B}
