@@ -177,7 +177,7 @@ function bodyHTML(s) {
       const L = lvl(CI.a, it.k), lab = labelsFor(it.k), last = raw && raw[it.k] != null ? lab[Math.round(raw[it.k] / 2.5)] : null;
       return `<div class="scard"><div class="rq-mid">${rqArt(it.k)}</div><b class="s-q">${it.q}</b><div class="s-val" id="sv-${it.k}">${lab[L - 1]}</div>
         <div class="s-row"><input class="s-range" type="range" min="1" max="5" step="1" value="${L}" data-k="${it.k}" data-s="${s.id}" style="--p:${(L - 1) * 25}%" aria-label="${esc(it.q)}"></div>
-        <div class="s-lab"><span>${lab[0]}</span><span>${lab[4]}</span></div>${last != null ? `<div class="s-last">Last time: ${last}</div>` : ''}</div>`;
+        <div class="s-lab"><span>${lab[0]}</span><span>${lab[4]}</span></div>${last != null ? `<div class="s-last"><span class="sl-k"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg>Last time</span><b class="sl-v">${last}</b></div>` : ''}</div>`;
     }).join('')}</div>`;
   }
   if (s.id === 'unreported') {
@@ -251,7 +251,12 @@ function prepScreenB(root) {
   const layers = [[40, 90, 140, 190], [25, 65, 105, 145, 185], [65, 115, 165], [90, 140]], xs = [26, 96, 164, 234];
   const lines = []; layers.forEach((a, li) => { if (li < layers.length - 1) a.forEach((y1, i) => layers[li + 1].forEach((y2, j) => lines.push(`<line class="l${li}" x1="${xs[li]}" y1="${y1}" x2="${xs[li + 1]}" y2="${y2}" style="--d:${((i * 3 + j * 5 + li * 2) % 9) * .3}s"/>`))); });
   const nodes = layers.map((a, li) => a.map((y, i) => `<circle class="l${li}" cx="${xs[li]}" cy="${y}" r="${li === 0 || li === layers.length - 1 ? 7 : 5.5}" style="--d:${(li * 1.1 + i * .35).toFixed(2)}s"/>`).join('')).join('');
-  root.innerHTML = `<div class="prepb"><h1>Analyzing your reflection</h1><p class="pb-sub" id="pb-stage">Reading your 7 signals</p><span class="pb-tag"><i></i>Rudra Insights is analyzing</span>
+  const cTab = document.documentElement.dataset.tab === 'c';
+  if (cTab) root.innerHTML = `<div class="prepb prepx"><i class="px-glow"></i>
+    <div class="px-orb"><span class="px-ring"></span><span class="px-in"><b id="pb-pct">0</b><small>%</small></span></div>
+    <h1>Analyzing your reflection</h1><p class="pb-sub" id="pb-stage">Reading your 7 signals</p>
+    <div class="pb-chips px-list">${sig.map((t, i) => `<span class="c${i}" style="--i:${i}"><i class="px-s"></i>${t}</span>`).join('')}</div></div>`;
+  else root.innerHTML = `<div class="prepb"><h1>Analyzing your reflection</h1><p class="pb-sub" id="pb-stage">Reading your 7 signals</p><span class="pb-tag"><i></i>Rudra Insights is analyzing</span>
     <div class="pb-net"><svg viewBox="0 0 260 230" aria-hidden="true"><g class="pb-lines">${lines.join('')}</g><g class="pb-nodes">${nodes}</g><rect class="pb-scan" x="0" y="0" width="38" height="230"/></svg></div>
     <div class="pb-chips">${sig.map((t, i) => `<span class="c${i}" style="--i:${i}">${t}</span>`).join('')}</div>
     </div>`;
@@ -263,6 +268,8 @@ function prepScreenB(root) {
     const p = Math.min(1, (Date.now() - t0) / total), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
     stg.textContent = stages[Math.min(stages.length - 1, Math.floor(p * stages.length))];
     chips.forEach((c, i) => c.classList.toggle('on', p > (i + 1) / (chips.length + 1)));
+    if (pct) pct.textContent = Math.round(e * 100);
+    const nowI = chips.findIndex(c => !c.classList.contains('on')); chips.forEach((c, i) => c.classList.toggle('now', i === nowI));
     if (p >= 1) clearInterval(tick);
   }, 120);
   setTimeout(() => { if (CI && CI.layer === lay && CI.prepared && !CI.saved) renderScore(root); }, total + 400);
