@@ -361,15 +361,13 @@
   const I_HEAD = '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15.5a1.5 1.5 0 0 1 1.5-1.5H7v5H5.5A1.5 1.5 0 0 1 4 17.5z"/><path d="M20 15.5a1.5 1.5 0 0 0-1.5-1.5H17v5h1.5a1.5 1.5 0 0 0 1.5-1.5z"/>';
   const I_VID = '<rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-2.5v8l-5-2.5z"/>';
   const FTINT = [['#DDEBDF', '#3F6B4E'], ['#F4DCD8', '#A4453B'], ['#E1E9F5', '#3B6794'], ['#F6E8C9', '#8A5E14'], ['#E8E2F5', '#5B47B8']];
-  function lessonsHTML2() {
-    const ls = LESSONS, idx = ls.findIndex(l => !INTRO.opened[l.id]), allDone = idx < 0, cur = allDone ? null : ls[idx];
-    const others = ls.map((l, k) => ({ l, k })).filter(x => !cur || x.l.id !== cur.id).reverse();
-    const card = allDone
-      ? `<div class="cpf-card"><div class="cpf-art ph"><img src="assets/onb-5.jpg" alt=""></div><div class="cpf-body"><em class="cpf-chip ok">${SVG('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 15)}Completed</em><h4>All lessons complete</h4><p>Great work. Open any lesson below to read it again.</p></div></div>`
-      : `<div class="cpf-card"><div class="cpf-art ph"><img src="assets/${LPHOTO[cur.id] || 'onb-1.jpg'}" alt=""></div><div class="cpf-body"><h4>${cur.t}</h4><p>${VDESC[cur.id] || SHORT[cur.id][1]}</p><div class="cpf-act"><button class="btn cpf-start" data-act="cp-itopic" data-id="${cur.id}">Start</button><button type="button" class="cpf-ic" data-act="cp-media" data-k="audio" data-id="${cur.id}" aria-label="Audio">${SVG(I_HEAD)}</button><button type="button" class="cpf-ic" data-act="cp-media" data-k="video" data-id="${cur.id}" aria-label="Video">${SVG(I_VID)}</button></div></div></div>`;
-    const list = others.length ? `<h3 class="cpv-h">${allDone ? 'Lessons' : 'Previous Lessons'}</h3><div class="cpf-list">${others.map((x, pi) => { const t = FTINT[x.k % FTINT.length], dn = !!INTRO.opened[x.l.id] || pi > 0; return `<button type="button" class="cpf-row" data-act="cp-itopic" data-id="${x.l.id}"><span class="cpf-i" style="background:${t[0]};color:${t[1]}">${ic(MICON[x.l.id], 24, 1.8)}</span><span class="cpf-t"><b>${x.l.t}</b><em class="cpf-chip ${dn ? 'ok' : 'pd'}">${dn ? SVG('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 15) + 'Done' : SVG('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', 15) + 'Pending'}</em></span><span class="cpv-go">${ic('chev', 16, 2.2)}</span></button>`; }).join('')}</div>` : '';
+  function lessonsHTML2() {   // always the same lesson on top; Completed chip once it is done
+    const ls = LESSONS, cur = ls[0], dn0 = !!INTRO.opened[cur.id];
+    const others = ls.map((l, k) => ({ l, k })).filter(x => x.l.id !== cur.id).reverse();
+    const card = `<div class="cpf-card"><div class="cpf-art ph"><img src="assets/${LPHOTO[cur.id] || 'onb-1.jpg'}" alt=""></div><div class="cpf-body">${dn0 ? `<em class="cpf-chip ok">${SVG('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 15)}Completed</em>` : ''}<h4>${cur.t}</h4><p>${VDESC[cur.id] || SHORT[cur.id][1]}</p><div class="cpf-act"><button class="btn cpf-start" data-act="cp-itopic" data-id="${cur.id}">${dn0 ? 'View again' : 'Start'}</button><button type="button" class="cpf-ic" data-act="cp-media" data-k="audio" data-id="${cur.id}" aria-label="Audio">${SVG(I_HEAD)}</button><button type="button" class="cpf-ic" data-act="cp-media" data-k="video" data-id="${cur.id}" aria-label="Video">${SVG(I_VID)}</button></div></div></div>`;
+    const list = others.length ? `<h3 class="cpv-h">Previous Lessons</h3><div class="cpf-list">${others.map((x, pi) => { const t = FTINT[x.k % FTINT.length], dn = !!INTRO.opened[x.l.id] || pi > 0; return `<button type="button" class="cpf-row" data-act="cp-itopic" data-id="${x.l.id}"><span class="cpf-i" style="background:${t[0]};color:${t[1]}">${ic(MICON[x.l.id], 24, 1.8)}</span><span class="cpf-t"><b>${x.l.t}</b><em class="cpf-chip ${dn ? 'ok' : 'pd'}">${dn ? SVG('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 15) + 'Done' : SVG('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', 15) + 'Pending'}</em></span><span class="cpv-go">${ic('chev', 16, 2.2)}</span></button>`; }).join('')}</div>` : '';
     const skip = '';
-    return `<div class="cp-wrap cpv cpf"><h1 class="cpv-title">Cravings</h1><h3 class="cpv-h">${allDone ? 'Your progress' : 'Today’s Lesson'}</h3>${card}${list}${skip}</div>`;
+    return `<div class="cp-wrap cpv cpf"><h1 class="cpv-title">Cravings</h1><h3 class="cpv-h">Today’s Lesson</h3>${card}${list}${skip}</div>`;
   }
   function lessonsHTML() {
     const ls = LESSONS, idx = ls.findIndex(l => !INTRO.opened[l.id]), allDone = idx < 0, cur = allDone ? null : ls[idx];
@@ -677,6 +675,7 @@
   });
   /* remember the page the person is on, so a refresh (or coming back) lands on the same page */
   (function () {
+    S.cpOpened = {}; S.skillDone = {}; S.lessonsRead = {}; S.notebook = []; S.cpDrafts = {}; save();   // a refresh starts every lesson and skill fresh
     const saved = S.cpPos || null;
     const place = () => { const ls = $$('.layer'), top = ls[ls.length - 1]; if (!top) return null; if (top.classList.contains('cps-layer')) return null; if (top.classList.contains('cpi-layer')) return { v: 'intro' }; if (CP.layer && top === CP.layer && CP.act) return { v: 'act', id: CP.act.id }; return null; };
     const track = () => setInterval(() => { try { const p = place(), a = p ? JSON.stringify(p) : '', b = S.cpPos ? JSON.stringify(S.cpPos) : ''; if (a !== b) { S.cpPos = p; save(); } } catch (e) { } }, 400);
