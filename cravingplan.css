@@ -1933,3 +1933,23 @@ html[data-tab="n"] #ci-root .prepb .px-list span.now{background:rgba(255,255,255
 html[data-tab="n"] #ci-root .prepb .px-list span:not(.on):not(.now){color:rgba(255,255,255,.62)!important}
 /* New Check-in tab: check-in only, so hide the skill-practice step on the result page */
 html[data-tab="n"] .rd-result .rd-prog{display:none!important}
+/* New Check-in only: medication question (1/12) */
+html[data-tab="n"] #ci-root .choices{gap:12px!important;margin-top:8px}
+html[data-tab="n"] #ci-root .choices .choice{min-height:76px!important;padding:14px 16px!important;border-radius:22px!important;background:#fff!important;border:1.5px solid transparent!important;box-shadow:0 1px 2px rgba(20,30,50,.04),0 8px 22px rgba(40,60,100,.07)!important;gap:14px!important;transition:transform .15s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
+html[data-tab="n"] #ci-root .choices .choice:active{transform:scale(.985)}
+html[data-tab="n"] #ci-root .choices .choice .c-ic{flex:none;width:48px;height:48px;border-radius:15px!important;display:grid;place-items:center;background:#E7EFF9;color:#3B6794}
+html[data-tab="n"] #ci-root .choices .choice:nth-child(1) .c-ic{background:#E1F3E8;color:#2E8B57}
+html[data-tab="n"] #ci-root .choices .choice:nth-child(2) .c-ic{background:#FBF0DA;color:#B7791F}
+html[data-tab="n"] #ci-root .choices .choice:nth-child(3) .c-ic{background:#FBE5E1;color:#C0463A}
+html[data-tab="n"] #ci-root .choices .choice:nth-child(4) .c-ic{background:#E7EFF9;color:#3B6794}
+html[data-tab="n"] #ci-root .choices .choice .c-ic svg{width:24px;height:24px}
+html[data-tab="n"] #ci-root .choices .choice b{font:650 17px/1.25 'Inter',system-ui,sans-serif!important;color:#15181D;letter-spacing:-.15px}
+html[data-tab="n"] #ci-root .choices .choice.sel{background:#F0F6FD!important;border-color:#3B6794!important;box-shadow:0 0 0 4px rgba(59,103,148,.12),0 8px 22px rgba(40,60,100,.08)!important}
+html[data-tab="n"] #ci-root .q-wrap .q-text{font-size:27px!important;line-height:33px!important;padding:0 6px;margin-bottom:22px!important}
+html[data-tab="n"] #ci-root .choices .choice .c-ic{width:48px!important;height:48px!important;min-width:48px!important;border-radius:15px!important;background:#E7EFF9!important;color:#3B6794!important}
+html[data-tab="n"] #ci-root .choices .choice:nth-child(1) .c-ic{background:#E1F3E8!important;color:#2E8B57!important}
+html[data-tab="n"] #ci-root .choices .choice:nth-child(2) .c-ic{background:#FBF0DA!important;color:#B7791F!important}
+html[data-tab="n"] #ci-root .choices .choice:nth-child(3) .c-ic{background:#FBE5E1!important;color:#C0463A!important}
+html[data-tab="n"] #ci-root .choices .choice b{flex:1 1 auto;min-width:0;padding-right:8px;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}
+html[data-tab="n"] #ci-root .choices .choice .c-ic svg{stroke:currentColor}
+html[data-tab="n"] #ci-root .choices .choice .c-ic svg,html[data-tab="n"] #ci-root .choices .choice .c-ic svg *{stroke:currentColor!important;opacity:1!important}
