@@ -121,7 +121,7 @@
       ['p', 'Remember: triggers affect your brain and cause cravings even if you’ve decided to stop. Changing your behavior and limiting exposure to triggers is essential to maintaining sobriety. Take some time to reflect and think about:'],
       ['ul', ['What are some of the strongest triggers for you?', 'What particular triggers might be a problem in the near future?', 'What strategies could you use to prevent exposure to or cope with these triggers?']]] }
   ];
-  const lessonOf = id => LESSONS.find(x => x.id === id) || (window.CP_SKILL_PAGE && window.CP_SKILL_PAGE(id));
+  const lessonOf = id => LESSONS.find(x => x.id === id) || (id === 'urges-log' && window.CP_URGE_LESSON) || (window.CP_SKILL_PAGE && window.CP_SKILL_PAGE(id));
   /* Only these activities are shown for now. The other worksheets stay in ACTS and come back by adding their ids here. */
   const ENABLED = ['craving-plan', 'triggers', 'track'];
   const VIS = ACTS.filter(a => ENABLED.includes(a.id));
@@ -733,6 +733,11 @@
   const CRAV = ['No craving', 'Mild', 'Strong'];
   const CRAVS = [['No craving', '#DDEBDF', '#2E7D4F', 'Feeling steady'], ['Mild', '#F6E8C9', '#8A5E14', 'A small urge'], ['Strong', '#F4DCD8', '#A4453B', 'Hard to resist']];
   const jbook = () => (S.urges = S.urges || []);
+  window.CP_URGE_LESSON = { id: 'urges-log', t: 'Urges Log', mins: 2, blocks: [
+    ['p', 'We\u2019ve talked before about how urges and cravings are common in the recovery process. They are not a sign of failure. Instead, try to learn from them and from your craving triggers. Your urges are like ocean waves: they get stronger only to a certain point, then they start subsiding and fading away. You win every time you defeat an urge by not using in response. Urges only get stronger if you give in and feed them.'],
+    ['p', 'To see your effort and success, keep a log of your urges and how you handle them. Record the date, the situation, how strong the urge was from 1 to 100, and what you did to cope.'],
+    ['p', 'In the situation space, include any thoughts or feelings that seemed to trigger the urge to use. After recording the coping behavior you used, say whether it helped and how long it took for the urge to go away.']] };
+  LPHOTO['urges-log'] = 'onb-4.jpg';
   const EXLOG = [['4/16/26', 'Feeling stressed after disagreement with boss', 75, 'Shut myself in office and relaxed. Felt better after 20 minutes.'], ['4/17/26', 'Antsy at bedtime, trouble getting ready to sleep', 60, 'Took a hot shower and listened to a relaxation tape. Shower worked better.'], ['4/18/26', 'Went to Andy’s Diner where I used to drink', 80, 'Ordered tonic with lime. Close call. Should have prepared in advance.'], ['4/19/26', 'Payday, coworker suggested partying', 68, 'Suggested going for coffee instead. Coworker agreed.']];
   const JDEMO = () => EXLOG.map((d, n) => ({ id: 'demo' + n, demo: 1, dtxt: d[0], situation: d[1], intensity: d[2], coping: d[3] }));
   const jAll = () => { const own = jbook().map(e => Object.assign({ kind: 'j' }, e)), sk = nb().map(e => ({ kind: 'n', id: e.id, date: e.date, type: e.type, a: e.a })); const all = own.concat(sk); return all.length ? all.sort((a, b) => String(b.date).localeCompare(String(a.date))) : JDEMO(); };
@@ -747,7 +752,7 @@
   };
   function journalHTML() {
     const list = jAll();
-    const card = `<div class="cpf-card"><div class="cpf-art ph"><img src="assets/onb-4.jpg" alt=""></div><div class="cpf-body"><h4>Urges Log</h4><p>Keep a log of your urges and how you handle them. Urges rise like a wave, then fade.</p><div class="cpf-act"><button class="btn cpf-start" data-act="cpj-new">Add to my log</button></div></div></div>`;
+    const card = `<div class="cpf-card"><div class="cpf-art ph"><img src="assets/onb-4.jpg" alt=""></div><div class="cpf-body"><h4>Urges Log</h4><p>Keep a log of your urges and how you handle them. Urges rise like a wave, then fade.</p><div class="cpf-act"><button class="btn cpf-start" data-act="cpj-new">Add to my log</button><button type="button" class="cpf-ic" data-act="cp-media" data-k="audio" data-id="urges-log" aria-label="Audio">${SVG(I_HEAD)}</button></div></div></div>`;
     return `${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf cpj"><h1 class="cpv-title">Journaling</h1><h3 class="cpv-h">Today’s Entry</h3>${card}<h3 class="cpv-h">Previous Entries</h3><div class="cpf-list">${list.map(jRow).join('')}</div></div></div>`;
   }
   const jRepaint = () => { if (JL.layer && JL.layer.isConnected) { const b = $('.layer-body', JL.layer); if (b) b.parentElement.innerHTML = journalHTML(); } };
@@ -756,7 +761,7 @@
     e = e || {}; const val = e.intensity || 50;
     const sec = (n, q, inner) => `<section class="cpj-sec"><h3 class="cpj-q"><i class="cpj-n">${n}</i>${q}</h3>${inner}</section>`;
     const ex = `<div class="uj-ex">${EXLOG.map(d => { const t = urgeTone(d[2]); return `<div class="uj-exc"><div class="uj-exh"><small>${d[0]}</small><em style="background:${t[0]};color:${t[1]}">${d[2]}</em></div><b>${d[1]}</b><p>${d[3]}</p></div>`; }).join('')}</div>`;
-    const lay = pushLayer(`${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf cpj"><h1 class="cpv-title">Urges Log</h1>
+    const lay = pushLayer(`${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf cpj"><div class="uj-top"><h1 class="cpv-title">Urges Log</h1><button type="button" class="cpf-ic" data-act="cp-media" data-k="audio" data-id="urges-log" aria-label="Audio">${SVG(I_HEAD)}</button></div>
       <p class="uj-p">We’ve talked before about how urges and cravings are common in the recovery process. They are not a sign of failure. Instead, try to learn from them and from your craving triggers. Your urges are like ocean waves: they get stronger only to a certain point, then they start subsiding and fading away. You win every time you defeat an urge by not using in response. Urges only get stronger if you give in and feed them.</p>
       <p class="uj-p">To see your effort and success, keep a log of your urges and how you handle them. Here is an example log for someone who has quit using alcohol.</p>
       <h3 class="uj-h">Example log</h3>${ex}
