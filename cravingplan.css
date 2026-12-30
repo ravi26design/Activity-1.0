@@ -1634,3 +1634,48 @@ html[data-tab="c"] #ci-root .em-row .s-range::-webkit-slider-thumb{width:28px!im
 .uj-exc.uj-say{background:#EAF1FA!important;box-shadow:0 0 0 2px #3B6794 inset}
 
 .uj-save{width:100%;margin-top:6px;background:#3B6794!important;color:#fff!important;border-radius:999px;font:700 16px/1 'Inter',system-ui,sans-serif}
+
+/* ===== Daily Check-in: Apple HIG pass (44pt targets, 20pt margins, 17pt body, large-title tracking) ===== */
+html[data-tab="c"] #ci-root .fin-head .plain-btn{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 2px 10px rgba(30,40,60,.08);display:grid;place-items:center;transition:transform .15s ease}
+html[data-tab="c"] #ci-root .fin-head .plain-btn:active{transform:scale(.94)}
+html[data-tab="c"] #ci-root .fh-t{font:600 17px/22px 'Inter',system-ui,-apple-system,sans-serif;color:#15181D;letter-spacing:-.2px;display:flex;flex-direction:column;align-items:center;gap:1px}
+html[data-tab="c"] #ci-root .fh-t small{font:500 12.5px/1 'Inter',system-ui,sans-serif;color:#8A93A0;letter-spacing:0}
+html[data-tab="c"] #ci-root .pline{margin:10px 20px 0!important;height:4px!important;border-radius:2px;background:#DEE4EC!important;overflow:hidden}
+html[data-tab="c"] #ci-root .pline i{display:block;height:100%;border-radius:2px;background:#3B6794!important;transition:width .45s cubic-bezier(.32,.72,0,1)}
+html[data-tab="c"] #ci-root .q-wrap{padding:30px 20px 0!important;box-sizing:border-box;width:100%}
+html[data-tab="c"] #ci-root .q-ctx{font:500 15px/20px 'Inter',system-ui,sans-serif!important;color:#6B7480!important;margin:0 0 8px!important}
+html[data-tab="c"] #ci-root .q-ctx strong{color:#3B6794;font-weight:600}
+html[data-tab="c"] #ci-root .q-text{font:800 28px/34px 'Inter',system-ui,-apple-system,sans-serif!important;letter-spacing:-.5px;color:#15181D!important;margin:0 0 26px!important}
+html[data-tab="c"] #ci-root .scards{width:100%}
+html[data-tab="c"] #ci-root .scard{width:100%!important;box-sizing:border-box;margin:0!important;background:#fff!important;border-radius:28px!important;padding:30px 22px 24px!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(30,40,60,.07)!important}
+html[data-tab="c"] #ci-root .scard .s-val{font:800 26px/1.15 'Inter',system-ui,sans-serif;letter-spacing:-.4px;color:#15181D;text-align:center;margin:16px 0 22px}
+html[data-tab="c"] #ci-root .s-lab{font:500 13px/1 'Inter',system-ui,sans-serif;color:#8A93A0;margin-top:12px}
+html[data-tab="c"] #ci-root .choices{display:flex;flex-direction:column;gap:12px}
+html[data-tab="c"] #ci-root .choices .choice{min-height:72px!important;border-radius:22px!important;font:600 17px/22px 'Inter',system-ui,sans-serif!important;letter-spacing:-.2px;color:#15181D;transition:transform .15s ease,box-shadow .2s ease}
+html[data-tab="c"] #ci-root .choices .choice:active{transform:scale(.985)}
+html[data-tab="c"] #ci-root .ci-foot{padding:12px 20px calc(env(safe-area-inset-bottom,0px) + 26px)!important;background:linear-gradient(180deg,rgba(244,246,250,0),#F4F6FA 30%)}
+html[data-tab="c"] #ci-root .ci-foot .btn{height:54px;min-height:54px;border-radius:27px;font:600 17px/1 'Inter',system-ui,sans-serif;letter-spacing:-.2px;background:#3B6794;color:#fff;box-shadow:0 6px 18px rgba(59,103,148,.28);transition:transform .15s ease}
+html[data-tab="c"] #ci-root .ci-foot .btn:active{transform:scale(.98)}
+html[data-tab="c"] #ci-root button:focus-visible,html[data-tab="c"] #ci-root .s-range:focus-visible{outline:3px solid rgba(59,103,148,.45);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html[data-tab="c"] #ci-root *{transition:none!important;animation:none!important}}
+html[data-tab="c"] #ci-root .choices .choice b{font:600 17px/22px 'Inter',system-ui,sans-serif!important;letter-spacing:-.2px}
+html[data-tab="c"] #ci-root .choices .choice .c-ic{width:32px;height:32px;display:grid;place-items:center;flex:none}
+html[data-tab="c"] #ci-root .choices .choice .c-ic svg{width:24px;height:24px}
+html[data-tab="c"] #ci-root .choices{display:flex!important;flex-direction:column!important;grid-template-columns:1fr!important;gap:12px}
+html[data-tab="c"] #ci-root .choices .choice{width:100%!important;box-sizing:border-box}
+html[data-tab="c"] #ci-root .yn{display:flex!important;flex-direction:column!important;gap:12px!important;width:100%}
+html[data-tab="c"] #ci-root .yn .choice{width:100%!important;box-sizing:border-box;min-height:72px!important;border-radius:22px!important}
+html[data-tab="c"] #ci-root .yn .choice b{font:600 17px/22px 'Inter',system-ui,sans-serif!important}
+html[data-tab="c"] #ci-root .q-wrap{padding-bottom:120px!important}
+html[data-tab="c"] #ci-root .choice b{font:600 16px/21px 'Inter',system-ui,sans-serif!important;letter-spacing:-.15px}
+html[data-tab="c"] #ci-root .subs{display:flex;flex-direction:column;gap:10px}
+html[data-tab="c"] #ci-root .sub{min-height:64px!important;border-radius:20px!important;padding-top:12px!important;padding-bottom:12px!important;transition:transform .15s ease}
+html[data-tab="c"] #ci-root .sub:active{transform:scale(.985)}
+html[data-tab="c"] #ci-root .sub b{font:600 16px/21px 'Inter',system-ui,sans-serif!important;color:#15181D}
+/* Check-in: analysing screen in the same system */
+html[data-tab="c"] #ci-root .prepb{background:radial-gradient(120% 60% at 50% 0%,#E6EEF9 0%,#F4F6FA 60%)!important}
+html[data-tab="c"] #ci-root .prepb h1{font:800 28px/34px 'Inter',system-ui,-apple-system,sans-serif!important;letter-spacing:-.5px;color:#15181D!important}
+html[data-tab="c"] #ci-root .prepb .pb-sub{font:500 17px/22px 'Inter',system-ui,sans-serif!important;color:#6B7480!important}
+html[data-tab="c"] #ci-root .pb-tag{font:600 13.5px/1 'Inter',system-ui,sans-serif!important;color:#2E5E8E!important;background:#E3ECF8!important;border-radius:999px;padding:9px 14px}
+html[data-tab="c"] #ci-root .pb-chips span{font:600 14px/1 'Inter',system-ui,sans-serif!important;color:#6B7480!important;background:#fff!important;border-radius:999px;padding:11px 16px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+html[data-tab="c"] #ci-root .pb-chips span.on{color:#fff!important;background:#3B6794!important}
