@@ -673,7 +673,7 @@
   });
   /* remember the page the person is on, so a refresh (or coming back) lands on the same page */
   (function () {
-    S.cpOpened = {}; S.skillDone = {}; S.lessonsRead = {}; S.notebook = []; S.cpDrafts = {}; save();   // a refresh starts every lesson and skill fresh
+    S.cpOpened = {}; S.skillDone = {}; S.lessonsRead = {}; S.notebook = []; S.cpDrafts = {}; S.urges = []; save();   // a refresh starts every lesson and skill fresh
     const saved = S.cpPos || null;
     const place = () => { const ls = $$('.layer'), top = ls[ls.length - 1]; if (!top) return null; if (top.classList.contains('cps-layer')) return null; if (top.classList.contains('cpi-layer')) return { v: 'intro' }; if (CP.layer && top === CP.layer && CP.act) return { v: 'act', id: CP.act.id }; return null; };
     const track = () => setInterval(() => { try { const p = place(), a = p ? JSON.stringify(p) : '', b = S.cpPos ? JSON.stringify(S.cpPos) : ''; if (a !== b) { S.cpPos = p; save(); } } catch (e) { } }, 400);
@@ -732,63 +732,68 @@
   const face = (m, w) => { const x = mood(m); return `<svg viewBox="0 0 24 24" width="${w || 26}" height="${w || 26}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="9.8" r=".5" fill="currentColor"/><circle cx="15" cy="9.8" r=".5" fill="currentColor"/><path d="${x[4]}"/></svg>`; };
   const CRAV = ['No craving', 'Mild', 'Strong'];
   const CRAVS = [['No craving', '#DDEBDF', '#2E7D4F', 'Feeling steady'], ['Mild', '#F6E8C9', '#8A5E14', 'A small urge'], ['Strong', '#F4DCD8', '#A4453B', 'Hard to resist']];
-  const jbook = () => (S.journal = S.journal || []);
-  const JDEMO = () => [['good', 'Had a calm evening after the walk. Used square breathing when the urge showed up around 5pm and it passed in a few minutes.', 'Mild', 'Breathing and a short walk', 1], ['okay', 'Work was stressful and I felt tense. Texted Sam, which helped more than I expected.', 'Strong', 'Talking to Sam', 3], ['great', 'First full week without using. Proud of myself and sleeping better.', 'No craving', 'Routine and sleep', 6]].map((d, n) => ({ id: 'demo' + n, demo: 1, title: ['A calm evening after the walk', 'A stressful day at work', 'First full week without using'][n], mood: d[0], text: d[1], crav: d[2], helped: d[3], date: daysAgo(d[4]) }));
+  const jbook = () => (S.urges = S.urges || []);
+  const EXLOG = [['4/16/26', 'Feeling stressed after disagreement with boss', 75, 'Shut myself in office and relaxed. Felt better after 20 minutes.'], ['4/17/26', 'Antsy at bedtime, trouble getting ready to sleep', 60, 'Took a hot shower and listened to a relaxation tape. Shower worked better.'], ['4/18/26', 'Went to Andy’s Diner where I used to drink', 80, 'Ordered tonic with lime. Close call. Should have prepared in advance.'], ['4/19/26', 'Payday, coworker suggested partying', 68, 'Suggested going for coffee instead. Coworker agreed.']];
+  const JDEMO = () => EXLOG.map((d, n) => ({ id: 'demo' + n, demo: 1, dtxt: d[0], situation: d[1], intensity: d[2], coping: d[3] }));
   const jAll = () => { const own = jbook().map(e => Object.assign({ kind: 'j' }, e)), sk = nb().map(e => ({ kind: 'n', id: e.id, date: e.date, type: e.type, a: e.a })); const all = own.concat(sk); return all.length ? all.sort((a, b) => String(b.date).localeCompare(String(a.date))) : JDEMO(); };
   const JL = { layer: null };
-  const jTitle = e => e.title || mood(e.mood)[1] + ' day';
+  const urgeTone = n => n >= 70 ? ['#F4DCD8', '#A4453B', 'Strong'] : n >= 40 ? ['#F6E8C9', '#8A5E14', 'Medium'] : ['#DDEBDF', '#2E7D4F', 'Mild'];
+  const jDate = e => e.dtxt || dateWord(e.date);
   const jRow = e => {
     const go = `<span class="cpv-go">${ic('chev', 16, 2.2)}</span>`;
     if (e.kind === 'n') { const a = actOf(e.type) || VIS[0]; return `<button type="button" class="cpf-row" data-act="cpj-open" data-id="${e.id}"><span class="cpf-i" style="background:#E1E9F5;color:#3B6794">${ic(a.ic, 24, 1.8)}</span><span class="cpf-t"><b>${esc(a.t)}</b><em class="cpf-chip ok">${SVG('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 15)}Skill practice · ${dateWord(e.date)}</em></span>${go}</button>`; }
-    const m = mood(e.mood); return `<button type="button" class="cpf-row" data-act="cpj-view" data-id="${e.id}"><span class="cpf-i" style="background:${m[2]};color:${m[3]}">${face(e.mood, 26)}</span><span class="cpf-t"><b>${esc(jTitle(e))}</b><em class="cpf-chip" style="background:${m[2]};color:${m[3]}">${m[1]} · ${dateWord(e.date)}</em></span>${go}</button>`;
+    const t = urgeTone(e.intensity);
+    return `<button type="button" class="cpf-row" data-act="cpj-view" data-id="${e.id}"><span class="cpf-i" style="background:${t[0]};color:${t[1]}">${ic('wave', 24, 1.9)}</span><span class="cpf-t"><b>${esc(e.situation)}</b><em class="cpf-chip" style="background:${t[0]};color:${t[1]}">Intensity ${e.intensity} · ${jDate(e)}</em></span>${go}</button>`;
   };
   function journalHTML() {
-    const list = jAll(), tdy = jbook().find(e => e.date === today());
-    const card = `<div class="cpf-card"><div class="cpf-art ph"><img src="assets/onb-4.jpg" alt=""></div><div class="cpf-body"><h4>How are you feeling today?</h4><p>${tdy ? 'You already wrote today. Add another note if you like.' : 'Pick a mood, then write a few words about your day.'}</p><div class="cpj-moods cpj-mini">${MOODS.map(m => `<button type="button" class="cpj-mb" data-act="cpj-new" data-m="${m[0]}" style="background:${m[2]};color:${m[3]}" aria-label="${m[1]}">${face(m[0], 28)}<span>${m[1]}</span></button>`).join('')}</div><div class="cpf-act"><button class="btn cpf-start" data-act="cpj-new">Write an entry</button></div></div></div>`;
+    const list = jAll();
+    const card = `<div class="cpf-card"><div class="cpf-art ph"><img src="assets/onb-4.jpg" alt=""></div><div class="cpf-body"><h4>Urges Log</h4><p>Keep a log of your urges and how you handle them. Urges rise like a wave, then fade.</p><div class="cpf-act"><button class="btn cpf-start" data-act="cpj-new">Add to my log</button></div></div></div>`;
     return `${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf cpj"><h1 class="cpv-title">Journaling</h1><h3 class="cpv-h">Today’s Entry</h3>${card}<h3 class="cpv-h">Previous Entries</h3><div class="cpf-list">${list.map(jRow).join('')}</div></div></div>`;
   }
   const jRepaint = () => { if (JL.layer && JL.layer.isConnected) { const b = $('.layer-body', JL.layer); if (b) b.parentElement.innerHTML = journalHTML(); } };
-  function jEditor(e, m0) {
-    e = e || {}; const cur = { mood: e.mood || m0 || 'good', crav: e.crav || 'No craving' };
-    const sec = (n, q, opt, inner) => `<section class="cpj-sec"><h3 class="cpj-q"><i class="cpj-n">${n}</i>${q}${opt ? ' <em>(optional)</em>' : ''}</h3>${inner}</section>`;
-    const starters = ['Today I felt…', 'Something I noticed…', 'I am grateful for…'];
-    const lay = pushLayer(`${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf cpj"><h1 class="cpv-title">${e.id ? 'Edit entry' : 'New entry'}</h1><span class="cpj-date">${ic('clock', 15, 2)}${dateWord(e.date || today())}</span>
-      ${sec(1, 'How are you feeling?', 0, `<div class="cpj-moods cpj-pick">${MOODS.map(m => `<button type="button" class="cpj-mb${m[0] === cur.mood ? ' on' : ''}" data-act="cpj-mood" data-m="${m[0]}" style="--bg:${m[2]};--fg:${m[3]}">${face(m[0], 32)}<span>${m[1]}</span></button>`).join('')}</div>`)}
-      ${sec(2, 'Write about your day', 0, `<input class="cpj-in" id="cpj-title" maxlength="60" placeholder="Title (optional)" value="${esc(e.title || '')}"><textarea class="cpj-ta" id="cpj-text" rows="6" placeholder="What is on your mind? Write about your day, what you felt and what you noticed.">${esc(e.text || '')}</textarea><div class="cpj-chips cpj-st">${starters.map(t => `<button type="button" class="cpj-chip sm" data-act="cpj-starter" data-t="${t}">${t}</button>`).join('')}</div>`)}
-      ${sec(3, 'Any cravings today?', 0, `<div class="cpj-cvs">${CRAVS.map(c => `<button type="button" class="cpj-cv${c[0] === cur.crav ? ' on' : ''}" data-act="cpj-crav" data-c="${c[0]}" style="--bg:${c[1]};--fg:${c[2]}"><span class="cpj-cvi">${c[0] === 'No craving' ? SVG('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 22) : ic(c[0] === 'Mild' ? 'wave' : 'flame', 22, 1.9)}</span><b>${c[0] === 'No craving' ? 'None' : c[0]}</b><small>${c[3]}</small></button>`).join('')}</div>`)}
-      ${sec(4, 'What helped?', 1, `<textarea class="cpj-ta" id="cpj-help" rows="3" placeholder="e.g. a walk, calling a friend, breathing">${esc(e.helped || '')}</textarea>`)}<div class="cpj-gap"></div></div></div>
-      <div class="cpj-foot"><button class="btn" data-act="cpj-save">Save entry</button></div>`, 'md-layer cp-layer cps-layer cpj-layer cpj-edit');
-    lay._j = { cur, id: e.id && !e.demo ? e.id : null, date: e.date || today() }; return lay;
+  const isoToday = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  function jEditor(e) {
+    e = e || {}; const val = e.intensity || 50;
+    const sec = (n, q, inner) => `<section class="cpj-sec"><h3 class="cpj-q"><i class="cpj-n">${n}</i>${q}</h3>${inner}</section>`;
+    const ex = `<div class="uj-ex">${EXLOG.map(d => { const t = urgeTone(d[2]); return `<div class="uj-exc"><div class="uj-exh"><small>${d[0]}</small><em style="background:${t[0]};color:${t[1]}">${d[2]}</em></div><b>${d[1]}</b><p>${d[3]}</p></div>`; }).join('')}</div>`;
+    const lay = pushLayer(`${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf cpj"><h1 class="cpv-title">Urges Log</h1>
+      <p class="uj-p">We’ve talked before about how urges and cravings are common in the recovery process. They are not a sign of failure. Instead, try to learn from them and from your craving triggers. Your urges are like ocean waves: they get stronger only to a certain point, then they start subsiding and fading away. You win every time you defeat an urge by not using in response. Urges only get stronger if you give in and feed them.</p>
+      <p class="uj-p">To see your effort and success, keep a log of your urges and how you handle them. Here is an example log for someone who has quit using alcohol.</p>
+      <h3 class="uj-h">Example log</h3>${ex}
+      <h3 class="uj-h">My Urge Log</h3><p class="uj-p">Record the date, situation, intensity and coping behaviors for your urge today. In the situation space, include any thoughts or feelings that seemed to trigger the urge to use. After recording the coping behavior you used, say whether it helped and how long it took for the urge to go away. This log is saved to your Journaling, so you can review it and add to it.</p>
+      ${sec(1, 'Date', `<input class="cpj-in" id="uj-date" type="date" value="${esc(e.date || isoToday())}">`)}
+      ${sec(2, 'Situation / Trigger <em>(thoughts &amp; feelings)</em>', `<textarea class="cpj-ta" id="uj-sit" rows="4" placeholder="What was happening? What were you thinking or feeling?">${esc(e.situation || '')}</textarea>`)}
+      ${sec(3, 'Urge Intensity <em>(1–100)</em>', `<div class="uj-int"><output id="uj-val">${val}</output><input class="uj-range" id="uj-int" type="range" min="1" max="100" value="${val}" style="--p:${val}%"><div class="uj-rl"><span>Mild</span><span>Strong</span></div></div>`)}
+      ${sec(4, 'Coping Behaviors', `<textarea class="cpj-ta" id="uj-cope" rows="4" placeholder="What did you do? Did it help, and how long did it take for the urge to pass?">${esc(e.coping || '')}</textarea>`)}<div class="cpj-gap"></div></div></div>
+      <div class="cpj-foot"><button class="btn" data-act="cpj-save">Save to my log</button></div>`, 'md-layer cp-layer cps-layer cpj-layer cpj-edit');
+    lay._j = { id: e.id && !e.demo ? e.id : null }; return lay;
   }
   function jView(e) {
-    const m = mood(e.mood), cv = { 'No craving': ['#DDEBDF', '#2E7D4F', 'No craving today'], Mild: ['#F6E8C9', '#8A5E14', 'Mild craving'], Strong: ['#F4DCD8', '#A4453B', 'Strong craving'] }[e.crav || 'No craving'];
+    const t = urgeTone(e.intensity);
     const foot = e.demo ? '' : `<div class="cpj-foot cpj-acts"><button class="btn" data-act="cpj-edit" data-id="${e.id}">Edit entry</button><button class="btn ghost cpj-del" data-act="cpj-del" data-id="${e.id}">Delete</button></div>`;
-    const tile = (cls, ico, k, v, bg, fg) => `<div class="cpj-tile ${cls}"><span class="cpj-ti" style="background:${bg};color:${fg}">${ico}</span><small>${k}</small><b>${v}</b></div>`;
+    const tile = (ico, k, v, bg, fg) => `<div class="cpj-tile"><span class="cpj-ti" style="background:${bg};color:${fg}">${ico}</span><small>${k}</small><b>${v}</b></div>`;
     return pushLayer(`${mdHead('')}<div class="layer-body md-body cp-body"><div class="cp-wrap cpv cpf cpj">
-      <div class="cpj-vhero" style="--bg:${m[2]};--fg:${m[3]}"><span class="cpj-vf">${face(e.mood, 46)}</span><small>Feeling ${m[1].toLowerCase()}</small><h1>${esc(jTitle(e))}</h1><span class="cpj-vd">${ic('clock', 14, 2)}${dateWord(e.date)}</span></div>
-      <div class="cpj-card cpj-quote"><h3 class="cpj-q">What you wrote</h3><p class="cpj-body">${esc(e.text).replace(/\n/g, '<br>')}</p></div>
-      <div class="cpj-tiles">${tile('', ic('wave', 22, 1.9), 'Cravings', cv[2], cv[0], cv[1])}${e.helped ? tile('', ic('heart', 22, 1.9), 'What helped', esc(e.helped), '#E1E9F5', '#3B6794') : ''}</div>
+      <div class="cpj-vhero" style="--bg:${t[0]};--fg:${t[1]}"><span class="uj-big">${e.intensity}</span><small>${t[2]} urge · intensity out of 100</small><h1>${esc(e.situation)}</h1><span class="cpj-vd">${ic('clock', 14, 2)}${jDate(e)}</span></div>
+      <div class="cpj-card cpj-quote"><h3 class="cpj-q">Coping behaviors</h3><p class="cpj-body">${esc(e.coping || 'Nothing added.').replace(/\n/g, '<br>')}</p></div>
       ${e.demo ? '<p class="cpj-note">This is an example entry.</p>' : ''}<div class="cpj-gap"></div></div></div>${foot}`, 'md-layer cp-layer cps-layer cpj-layer');
   }
   window.CP_JOURNAL = () => { try { JL.layer = pushLayer(journalHTML(), 'md-layer cp-layer cps-layer cpj-layer'); } catch (e) { } };
   const jFind = id => jAll().find(x => x.id === id);
   Object.assign(ACT, {
-    'cpj-new': el => jEditor(null, el && el.dataset && el.dataset.m),
+    'cpj-new': () => jEditor(null),
     'cpj-open': el => { const e = nb().find(x => x.id === el.dataset.id), a = e && actOf(e.type); if (a) { openAct(a); load(e); } },
     'cpj-view': el => { const e = jFind(el.dataset.id); if (e) jView(e); },
     'cpj-edit': el => { const e = jbook().find(x => x.id === el.dataset.id); if (e) { popLayer(el.closest('.layer')); jEditor(e); } },
-    'cpj-del': el => { S.journal = jbook().filter(x => x.id !== el.dataset.id); save(); popLayer(el.closest('.layer')); jRepaint(); toast('Entry deleted'); },
-    'cpj-mood': el => { const l = el.closest('.layer'); l._j.cur.mood = el.dataset.m; $$('.cpj-pick .cpj-mb', l).forEach(b => b.classList.toggle('on', b === el)); },
-    'cpj-starter': el => { const l = el.closest('.layer'), t = $('#cpj-text', l); t.value = (t.value ? t.value.replace(/\s*$/, ' ') : '') + el.dataset.t + ' '; t.focus(); },
-    'cpj-crav': el => { const l = el.closest('.layer'); l._j.cur.crav = el.dataset.c; $$('.cpj-cv', l).forEach(b => b.classList.toggle('on', b === el)); },
+    'cpj-del': el => { S.urges = jbook().filter(x => x.id !== el.dataset.id); save(); popLayer(el.closest('.layer')); jRepaint(); toast('Entry deleted'); },
     'cpj-save': el => {
-      const l = el.closest('.layer'), v = l._j, text = $('#cpj-text', l).value.trim();
-      if (!text) { toast('Write a few words first'); $('#cpj-text', l).focus(); return; }
-      const rec = { id: v.id || 'j' + Date.now().toString(36), date: v.date, mood: v.cur.mood, crav: v.cur.crav, title: $('#cpj-title', l).value.trim(), text, helped: $('#cpj-help', l).value.trim() };
-      const b = jbook(), k = b.findIndex(x => x.id === rec.id); if (k >= 0) b[k] = rec; else b.push(rec);
-      save(); popLayer(l); jRepaint(); toast('Saved to Journaling');
+      const l = el.closest('.layer'), v = l._j, sit = $('#uj-sit', l).value.trim();
+      if (!sit) { toast('Add the situation first'); $('#uj-sit', l).focus(); return; }
+      const rec = { id: v.id || 'u' + Date.now().toString(36), date: $('#uj-date', l).value || isoToday(), situation: sit, intensity: +$('#uj-int', l).value || 50, coping: $('#uj-cope', l).value.trim() };
+      const bk = jbook(), k = bk.findIndex(x => x.id === rec.id); if (k >= 0) bk[k] = rec; else bk.push(rec);
+      save(); popLayer(l); jRepaint(); toast('Saved to your urges log');
     }
   });
+  document.addEventListener('input', e => { const t = e.target; if (t && t.id === 'uj-int') { t.style.setProperty('--p', t.value + '%'); const o = document.getElementById('uj-val'); if (o) o.textContent = t.value; } });
   window.focusKey = () => 'cravings';   // today's activity is always Managing Cravings
   window.CP_ACTIVITIES = ACTS;
 })();
