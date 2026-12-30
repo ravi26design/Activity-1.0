@@ -894,6 +894,7 @@ function renderScore(root) {
     <div class="rd-card rr-next"><div class="rr-nh"><span class="rr-nic t-${f.tone}">${ic(f.icon, 32, 1.7)}</span><div><h2>${document.documentElement.dataset.tab === 'c' ? 'What Cravings Can Look Like' : f.page}</h2><p class="rr-why">${document.documentElement.dataset.tab === 'c' ? 'A short lesson on how urges show up.' : f.why + '.'}</p></div></div>
       <div class="rr-meta"><span>${ic('check', 14, 2.4)}${f.steps.length} short steps</span></div>
       <button class="btn" data-act="${fin ? 'ci-later' : 'fpr-go'}" data-k="${focusKey({ vals })}">${fin ? 'Back to Home' : document.documentElement.dataset.tab === 'c' ? 'Start lesson' : 'Start skill practice'} ${ic('next', 18, 2.4)}</button></div></div></div>`;
+  if (document.documentElement.dataset.tab === 'n') { const nx = $('.rr-next', root); if (nx) { nx.className = 'rr-home'; nx.innerHTML = `<button class="btn" data-act="ci-later">Back to Home ${ic('next', 18, 2.4)}</button>`; } }
   setTimeout(() => {
     const p = $('.rr-fill', root); if (p) { p.style.transition = 'stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)'; p.style.strokeDashoffset = p.dataset.off; }
     const n = $('#g-num', root); if (n) countUp(n, overall, 1200, 0);

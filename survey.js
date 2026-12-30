@@ -251,7 +251,7 @@ function prepScreenB(root) {
   const layers = [[40, 90, 140, 190], [25, 65, 105, 145, 185], [65, 115, 165], [90, 140]], xs = [26, 96, 164, 234];
   const lines = []; layers.forEach((a, li) => { if (li < layers.length - 1) a.forEach((y1, i) => layers[li + 1].forEach((y2, j) => lines.push(`<line class="l${li}" x1="${xs[li]}" y1="${y1}" x2="${xs[li + 1]}" y2="${y2}" style="--d:${((i * 3 + j * 5 + li * 2) % 9) * .3}s"/>`))); });
   const nodes = layers.map((a, li) => a.map((y, i) => `<circle class="l${li}" cx="${xs[li]}" cy="${y}" r="${li === 0 || li === layers.length - 1 ? 7 : 5.5}" style="--d:${(li * 1.1 + i * .35).toFixed(2)}s"/>`).join('')).join('');
-  const cTab = document.documentElement.dataset.tab === 'c';
+  const cTab = ['c', 'n'].includes(document.documentElement.dataset.tab);
   if (cTab) root.innerHTML = `<div class="prepb prepx"><i class="px-glow"></i>
     <div class="px-orb"><span class="px-ring"></span><span class="px-in"><b id="pb-pct">0</b><small>%</small></span></div>
     <h1>Analyzing your reflection</h1><p class="pb-sub" id="pb-stage">Reading your 7 signals</p>
